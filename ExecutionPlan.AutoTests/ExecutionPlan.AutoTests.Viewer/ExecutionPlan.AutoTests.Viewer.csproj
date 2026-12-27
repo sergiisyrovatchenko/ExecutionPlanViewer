@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <!-- The tests of ExecutionPlan.Viewer.exe (MSTest, DevExpress): the window-less parts (grids in VirtualMode, the
+       Overview, the XML tree, the RichTextBox RTF, settings, the update check, the designer's files) in ViewerTests and
+       the others, and, in category Live, the windows on screen (MainFormTests) and the real application started on a
+       sample (LiveTests, Browser\TheApp.cs).
+       Built into Bin\Tests\ with the other test projects (not into Bin\ itself: the application folder stays what ships).
+       Run with Tools\CheckAll.cmd (Tools\TestReport.ps1), Test Explorer in Visual Studio, or
+         vstest.console.exe Bin\Tests\ExecutionPlan.AutoTests.Viewer.dll /TestAdapterPath:Bin\Tests
+       Few, broad tests: one per area, each with many assertions and a message that says what is wrong; the fixtures are
+       the plans in ..\..\samples. -->
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C4D5E6F7-0819-4A2B-9C3D-4E5F60718293}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ExecutionPlan.Tests</RootNamespace>
+    <AssemblyName>ExecutionPlan.AutoTests.Viewer</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <!-- Directory.Build.props puts every project into Bin\; the test assemblies and their MSTest adapter go one level down -->
+    <OutputPath>$(SolutionRoot)Bin\Tests\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ExecutionPlan.Core\ExecutionPlan.Core.csproj">
+      <Project>{2F6B8E41-7C3A-4D5E-9B0F-6A1C2D3E4F50}</Project>
+      <Name>ExecutionPlan.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ExecutionPlan.Render\ExecutionPlan.Render.csproj">
+      <Project>{5A8E2C71-3D4B-4F6E-A1C9-7B0D2E3F4A51}</Project>
+      <Name>ExecutionPlan.Render</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ExecutionPlan.Viewer\ExecutionPlan.Viewer.csproj">
+      <Project>{7D2A5C1E-9B3F-4E6A-8C0D-1F2E3A4B5C6D}</Project>
+      <Name>ExecutionPlan.Viewer</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\ExecutionPlan.AutoTests.Core\Samples.cs">
+      <Link>Shared\Samples.cs</Link>
+    </Compile>
+    <Compile Include="..\ExecutionPlan.AutoTests.Core\Perf\LargeFixture.cs">
+      <Link>Shared\LargeFixture.cs</Link>
+    </Compile>
+    <Compile Include="..\ExecutionPlan.AutoTests.Render\StaThread.cs">
+      <Link>Shared\StaThread.cs</Link>
+    </Compile>
+    <Compile Include="FormProbe.cs" />
+    <Compile Include="WindowProbe.cs" />
+    <Compile Include="ViewerTests.cs" />
+    <Compile Include="MainFormTests.cs" />
+    <Compile Include="SyntaxRtfTests.cs" />
+    <Compile Include="UpdateCheckTests.cs" />
+    <Compile Include="DesignerTests.cs" />
+    <Compile Include="DeadlockTabTests.cs" />
+    <Compile Include="LiveTests.cs" />
+    <Compile Include="Browser\TheApp.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="..\..\Version.cs">
+      <Link>Properties\Version.cs</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MSTest.TestFramework">
+      <Version>3.6.3</Version>
+    </PackageReference>
+    <PackageReference Include="MSTest.TestAdapter">
+      <Version>3.6.3</Version>
+    </PackageReference>
+  </ItemGroup>
+  <!-- the DevExpress packages -->
+  <Import Project="..\..\DevExpress.props" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,72 @@
+<deadlock>
+  <victim-list>
+    <victimProcess id="process2094a4428c8" />
+  </victim-list>
+  <process-list>
+    <process id="process2094a4428c8" taskpriority="0" logused="256" waitresource="RID: 9:1:536:2" waittime="2108" ownerId="85754" transactionname="user_transaction" lasttranstarted="2026-12-18T12:43:01.987" XDES="0x20957f00470" lockMode="U" schedulerid="10" kpid="13812" status="suspended" spid="59" sbid="0" ecid="0" priority="0" trancount="2" lastbatchstarted="2026-12-18T12:43:01.983" lastbatchcompleted="2026-12-18T12:43:01.987" lastattention="1900-01-01T00:00:00.987" clientapp="DeadlockDemo 4-ThreeSessions" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="read committed (2)" xactid="85754" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="673316896" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DB0BE4" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0xA0BE4" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="DeadlockDemo.dbo.TakeTask" line="9" stmtstart="596" stmtend="704" sqlhandle="0x03000900d365f345a17bd10024b5000001000000000000000000000000000000000000000000000000000000">
+UPDATE dbo.Queue SET Worker = @@SPID WHERE Id = @secon    </frame>
+        <frame procname="adhoc" line="1" stmtend="42" sqlhandle="0x010009002439d60d60aa09620902000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.TakeTask 2,    </frame>
+      </executionStack>
+      <inputbuf>
+EXEC dbo.TakeTask 2, 3   </inputbuf>
+    </process>
+    <process id="process2094a443848" taskpriority="0" logused="256" waitresource="RID: 9:1:536:0" waittime="1790" ownerId="85759" transactionname="user_transaction" lasttranstarted="2026-12-18T12:43:02.303" XDES="0x20962380470" lockMode="U" schedulerid="11" kpid="8040" status="suspended" spid="61" sbid="0" ecid="0" priority="0" trancount="2" lastbatchstarted="2026-12-18T12:43:02.300" lastbatchcompleted="2026-12-18T12:43:02.303" lastattention="1900-01-01T00:00:00.303" clientapp="DeadlockDemo 4-ThreeSessions" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="read committed (2)" xactid="85759" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="673316896" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DAD574" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0x9D574" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="DeadlockDemo.dbo.TakeTask" line="9" stmtstart="596" stmtend="704" sqlhandle="0x03000900d365f345a17bd10024b5000001000000000000000000000000000000000000000000000000000000">
+UPDATE dbo.Queue SET Worker = @@SPID WHERE Id = @secon    </frame>
+        <frame procname="adhoc" line="1" stmtend="42" sqlhandle="0x01000900a5ceac02906388670902000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.TakeTask 3,    </frame>
+      </executionStack>
+      <inputbuf>
+EXEC dbo.TakeTask 3, 1   </inputbuf>
+    </process>
+    <process id="process20963b20108" taskpriority="0" logused="256" waitresource="RID: 9:1:536:1" waittime="2425" ownerId="85749" transactionname="user_transaction" lasttranstarted="2026-12-18T12:43:01.667" XDES="0x20956580470" lockMode="U" schedulerid="9" kpid="16728" status="suspended" spid="56" sbid="0" ecid="0" priority="0" trancount="2" lastbatchstarted="2026-12-18T12:43:01.660" lastbatchcompleted="2026-12-18T12:43:01.660" lastattention="1900-01-01T00:00:00.660" clientapp="DeadlockDemo 4-ThreeSessions" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="read committed (2)" xactid="85749" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="673316896" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DB0BE4" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0xA0BE4" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="DeadlockDemo.dbo.TakeTask" line="9" stmtstart="596" stmtend="704" sqlhandle="0x03000900d365f345a17bd10024b5000001000000000000000000000000000000000000000000000000000000">
+UPDATE dbo.Queue SET Worker = @@SPID WHERE Id = @secon    </frame>
+        <frame procname="adhoc" line="1" stmtend="42" sqlhandle="0x01000900ebc0992ca05ddc630902000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.TakeTask 1,    </frame>
+      </executionStack>
+      <inputbuf>
+EXEC dbo.TakeTask 1, 2   </inputbuf>
+    </process>
+  </process-list>
+  <resource-list>
+    <ridlock fileid="1" pageid="536" dbid="9" objectname="DeadlockDemo.dbo.Queue" id="lock2094abf1380" mode="X" associatedObjectId="72057594046709760">
+      <owner-list>
+        <owner id="process2094a443848" mode="X" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process2094a4428c8" mode="U" requestType="wait" />
+      </waiter-list>
+    </ridlock>
+    <ridlock fileid="1" pageid="536" dbid="9" objectname="DeadlockDemo.dbo.Queue" id="lock2096167aa00" mode="X" associatedObjectId="72057594046709760">
+      <owner-list>
+        <owner id="process20963b20108" mode="X" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process2094a443848" mode="U" requestType="wait" />
+      </waiter-list>
+    </ridlock>
+    <ridlock fileid="1" pageid="536" dbid="9" objectname="DeadlockDemo.dbo.Queue" id="lock20963a69a00" mode="X" associatedObjectId="72057594046709760">
+      <owner-list>
+        <owner id="process2094a4428c8" mode="X" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process20963b20108" mode="U" requestType="wait" />
+      </waiter-list>
+    </ridlock>
+  </resource-list>
+</deadlock>

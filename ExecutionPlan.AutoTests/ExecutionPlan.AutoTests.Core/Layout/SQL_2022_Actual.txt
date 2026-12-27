@@ -1,0 +1,822 @@
+statement 0: canvas 1104x266, rows 133 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | SELECT |  |  | 0 ms | 0 ms |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 110,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 1 @2/0 box 232,18 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0.007 io 0 dur 0 cpu 0 toggle
+  node 2 @3/0 box 366,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0.016 io 0 dur 0 cpu 0 toggle
+  node 3 @4/0 box 500,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.136 io 0 dur 0 cpu 0 toggle
+  node 5 @5/0 box 608,18 232x71 wide 232 lines 2 | IndexSeek | NonClustered Index Seek | [SalesOrderHeader].[IX_SalesOrderHead… | [h] | 0 ms | 0 ms | 2 reads beside | cost 2.249 io 2.326 dur 0 cpu 0
+  node 7 @5/1 box 677,151 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0.003 io 0 dur 0 cpu 0 toggle
+  node 8 @6/1 box 866,151 232x71 wide 232 lines 2 | KeyLookup | Key Lookup | [SalesOrderHeader].[PK_SalesOrderHead… | [h] | 0 ms | 0 ms | 84 reads beside | cost 97.589 io 97.674 dur 0 cpu 0
+  arrow 0 width 1 rows 1 [1] [31 B] div 0 tip 55,36 shaft 61 end 131,36 bend 61..61 route 131,36 61,36
+  arrow 1 width 1 rows 1 [1] [31 B] div 0 tip 183,36 shaft 189 end 259,36 bend 189..189 route 259,36 189,36
+  arrow 2 width 7 rows 48 [48] [1.08 KB] div 0 tip 311,36 shaft 322 end 387,36 bend 322..322 route 387,36 322,36
+  arrow 3 width 7 rows 48 [48] [1.13 KB] div 0 tip 439,36 shaft 450 end 515,36 bend 450..450 route 515,36 450,36
+  arrow 5 width 7 rows 48 [48] [528 B] div 0 tip 567,36 shaft 578 end 698,36 bend 578..578 route 698,36 578,36 covered
+  arrow 7 width 7 rows 48 [48] [1.13 KB] div 0 tip 567,36 shaft 578 end 698,169 bend 590..602 route 698,169 602,169 590,36 578,36 toggle 574.079,120
+  arrow 8 width 7 rows 48 [48] [1.88 KB] div 0 tip 750,169 shaft 761 end 956,169 bend 761..761 route 956,169 761,169
+statement 0 skeleton: canvas 846x281, rows 133 148
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | SELECT |  |  | 0 ms | 0 ms |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 110,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 1 @2/0 box 232,18 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0.007 io 0 dur 0 cpu 0 toggle
+  node 2 @3/0 box 366,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0.016 io 0 dur 0 cpu 0 toggle
+  node 3 @4/0 box 500,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.136 io 0 dur 0 cpu 0 toggle
+  node 5 @5/0 box 608,18 232x71 wide 232 lines 2 | IndexSeek | NonClustered Index Seek | [SalesOrderHeader].[IX_SalesOrderHead… | [h] | 0 ms | 0 ms | 2 reads beside | cost 2.249 io 2.326 dur 0 cpu 0
+  node stub:7 @5/1 box 680,151 88x71 wide 88 lines 3 | Collapsed | 2 operators | Compute Scalar |  | 0 ms | 0 ms | 84 reads | cost 97.592 io 97.674 dur 0 cpu 0 stub 2 toggle
+  arrow 0 width 1 rows 1 [1] [31 B] div 0 tip 55,36 shaft 61 end 131,36 bend 61..61 route 131,36 61,36
+  arrow 1 width 1 rows 1 [1] [31 B] div 0 tip 183,36 shaft 189 end 259,36 bend 189..189 route 259,36 189,36
+  arrow 2 width 7 rows 48 [48] [1.08 KB] div 0 tip 311,36 shaft 322 end 387,36 bend 322..322 route 387,36 322,36
+  arrow 3 width 7 rows 48 [48] [1.13 KB] div 0 tip 439,36 shaft 450 end 515,36 bend 450..450 route 515,36 450,36
+  arrow 5 width 7 rows 48 [48] [528 B] div 0 tip 567,36 shaft 578 end 698,36 bend 578..578 route 698,36 578,36 covered
+  arrow stub:7 width 7 rows 48 [48] [1.13 KB] div 0 tip 567,36 shaft 578 end 698,169 bend 590..602 route 698,169 602,169 590,36 578,36 toggle 574.079,120
+statement 1: canvas 822x133, rows 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | INSERT |  |  | 13 ms | 13 ms |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 78,18 232x71 wide 232 lines 2 | ClusteredIndexInsert | Clustered Index Insert | [#Orders].[PK__#Orders___B14003C2060C… |  | +1 ms = 13 ms | +1 ms = 13 ms |  | cost 26.679 io 0 dur 7.692 cpu 7.692 toggle
+  node 1 @2/0 box 336,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 12 ms | 12 ms |  | cost 8.515 io 0 dur 0 cpu 0 toggle
+  node 2 @3/0 box 464,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 12 ms | 12 ms |  | cost 0.714 io 0 dur 0 cpu 0 toggle
+  node 3 @4/0 box 584,18 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [SalesOrderHeader].[PK_SalesOrderHead… | [h] | 12 ms | 12 ms | 333 reads beside | cost 64.091 io 100 dur 92.308 cpu 92.308 warnings 1
+  arrow 0 width 7 rows 1426 [1,426] [12.53 KB] div 0 tip 55,36 shaft 66 end 168,36 bend 66..66 route 168,36 66,36
+  arrow 1 width 7 rows 1426 [1,426] [48.74 KB] div 0 tip 220,36 shaft 231 end 357,36 bend 231..231 route 357,36 231,36
+  arrow 2 width 7 rows 1426 [1,426] [48.74 KB] div 0 tip 409,36 shaft 420 end 485,36 bend 420..420 route 485,36 420,36
+  arrow 3 width 7 rows 1426 [1,426] [71.02 KB] [31,465] div 1 tip 537,36 shaft 548 end 674,36 bend 548..548 route 674,36 548,36
+statement 1 skeleton: canvas 822x133, rows 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | INSERT |  |  | 13 ms | 13 ms |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 78,18 232x71 wide 232 lines 2 | ClusteredIndexInsert | Clustered Index Insert | [#Orders].[PK__#Orders___B14003C2060C… |  | +1 ms = 13 ms | +1 ms = 13 ms |  | cost 26.679 io 0 dur 7.692 cpu 7.692 toggle
+  node 1 @2/0 box 336,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 12 ms | 12 ms |  | cost 8.515 io 0 dur 0 cpu 0 toggle
+  node 2 @3/0 box 464,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 12 ms | 12 ms |  | cost 0.714 io 0 dur 0 cpu 0 toggle
+  node 3 @4/0 box 584,18 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [SalesOrderHeader].[PK_SalesOrderHead… | [h] | 12 ms | 12 ms | 333 reads beside | cost 64.091 io 100 dur 92.308 cpu 92.308 warnings 1
+  arrow 0 width 7 rows 1426 [1,426] [12.53 KB] div 0 tip 55,36 shaft 66 end 168,36 bend 66..66 route 168,36 66,36
+  arrow 1 width 7 rows 1426 [1,426] [48.74 KB] div 0 tip 220,36 shaft 231 end 357,36 bend 231..231 route 357,36 231,36
+  arrow 2 width 7 rows 1426 [1,426] [48.74 KB] div 0 tip 409,36 shaft 420 end 485,36 bend 420..420 route 485,36 420,36
+  arrow 3 width 7 rows 1426 [1,426] [71.02 KB] [31,465] div 1 tip 537,36 shaft 548 end 674,36 bend 548..548 route 674,36 548,36
+statement 2: canvas 688x133, rows 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | INSERT |  |  | 1 ms | 1 ms |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 78,18 232x71 wide 232 lines 2 | IndexInsert | Index Insert | [#Orders_____________________________… |  | +1 ms = 1 ms | +1 ms = 1 ms |  | cost 45.311 io 0 dur 100 cpu 100 toggle
+  node 1 @2/0 box 336,18 88x71 wide 88 lines 2 | Sort | Sort | TerritoryID, … |  | 0 ms | 0 ms |  | cost 43.127 io 0 dur 0 cpu 0 toggle
+  node 2 @3/0 box 450,18 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [#Orders_____________________________… |  | 0 ms | 0 ms | 9 reads beside | cost 11.562 io 100 dur 0 cpu 0
+  arrow 0 width 1 rows 0 [0] [] div -3 tip 55,36 shaft 61 end 168,36 bend 61..61 route 168,36 61,36 skew
+  arrow 1 width 7 rows 1426 [1,426] [37.6 KB] div 0 tip 220,36 shaft 231 end 354,36 bend 231..231 route 354,36 231,36
+  arrow 2 width 7 rows 1426 [1,426] [37.6 KB] div 0 tip 406,36 shaft 417 end 540,36 bend 417..417 route 540,36 417,36
+statement 2 skeleton: canvas 688x133, rows 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | INSERT |  |  | 1 ms | 1 ms |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 78,18 232x71 wide 232 lines 2 | IndexInsert | Index Insert | [#Orders_____________________________… |  | +1 ms = 1 ms | +1 ms = 1 ms |  | cost 45.311 io 0 dur 100 cpu 100 toggle
+  node 1 @2/0 box 336,18 88x71 wide 88 lines 2 | Sort | Sort | TerritoryID, … |  | 0 ms | 0 ms |  | cost 43.127 io 0 dur 0 cpu 0 toggle
+  node 2 @3/0 box 450,18 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [#Orders_____________________________… |  | 0 ms | 0 ms | 9 reads beside | cost 11.562 io 100 dur 0 cpu 0
+  arrow 0 width 1 rows 0 [0] [] div -3 tip 55,36 shaft 61 end 168,36 bend 61..61 route 168,36 61,36 skew
+  arrow 1 width 7 rows 1426 [1,426] [37.6 KB] div 0 tip 220,36 shaft 231 end 354,36 bend 231..231 route 354,36 231,36
+  arrow 2 width 7 rows 1426 [1,426] [37.6 KB] div 0 tip 406,36 shaft 417 end 540,36 bend 417..417 route 540,36 417,36
+statement 3: canvas 2032x281, rows 148 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | INSERT |  |  | 1 ms | 1 ms |  | cost 0 io - dur - cpu - warnings 1
+  node 0 @1/0 box 78,18 232x71 wide 232 lines 3 | ClusteredIndexInsert | Clustered Index Insert | [@Territories].[PK__#ABFBEFA__2BECD2E… |  | +1 ms = 1 ms | +1 ms = 1 ms | 11 reads | cost 14.131 io 28.947 dur 100 cpu 100 toggle warnings 1
+  node 1 @2/0 box 336,18 46x56 wide 46 lines 2 | Filter | Filter |  |  | 0 ms | 0 ms |  | cost 0.007 io 0 dur 0 cpu 0 toggle
+  node 2 @3/0 box 434,18 106x71 wide 106 lines 2 | SequenceProject | Sequence Project | (Compute Scalar) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 3 @4/0 box 589,18 52x56 wide 52 lines 2 | Segment | Segment |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 4 @5/0 box 696,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 5 @6/0 box 836,18 70x71 wide 70 lines 2 | Sort | Sort | st.Group, … |  | 0 ms | 0 ms |  | cost 16.123 io 0 dur 0 cpu 0 toggle
+  node 7 @7/0 box 958,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.059 io 0 dur 0 cpu 0 toggle
+  node 9 @8/0 box 1135,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 10 @9/0 box 1324,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 11 @10/0 box 1446,18 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0.987 io 0 dur 0 cpu 0 toggle
+  node 12 @11/0 box 1578,18 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 2.025 io 0 dur 0 cpu 0 toggle
+  node 13 @12/0 box 1710,18 100x71 wide 100 lines 2 | Sort | Sort | o.TerritoryID, … |  | 0 ms | 0 ms |  | cost 48.977 io 0 dur 0 cpu 0 toggle
+  node 14 @13/0 box 1836,18 190x71 wide 190 lines 2 | IndexScan | Index Scan | [#Orders].[IX_Orders_Territory] | [o] | 0 ms | 0 ms | 7 reads beside | cost 11.038 io 18.421 dur 0 cpu 0
+  node 15 @8/1 box 1066,166 232x71 wide 232 lines 2 | ClusteredIndexSeek | Clustered Index Seek | [SalesTerritory].[PK_SalesTerritory_T… | [st] | 0 ms | 0 ms | 20 reads beside | cost 6.648 io 52.632 dur 0 cpu 0
+  arrow 0 width 1 rows 5 [5] [45 B] div 0 tip 55,36 shaft 61 end 168,36 bend 61..61 route 168,36 61,36
+  arrow 1 width 1 rows 5 [5] [435 B] div 0 tip 220,36 shaft 226 end 333,36 bend 226..226 route 333,36 226,36
+  arrow 2 width 2 rows 10 [10] [950 B] div 0 tip 385,36 shaft 391 end 461,36 bend 391..391 route 461,36 391,36
+  arrow 3 width 2 rows 10 [10] [950 B] div 0 tip 513,36 shaft 519 end 589,36 bend 519..519 route 589,36 519,36
+  arrow 4 width 2 rows 10 [10] [870 B] div 0 tip 641,36 shaft 647 end 717,36 bend 647..647 route 717,36 647,36
+  arrow 5 width 2 rows 10 [10] [810 B] div 0 tip 769,36 shaft 775 end 845,36 bend 775..775 route 845,36 775,36
+  arrow 7 width 2 rows 10 [10] [810 B] div 0 tip 897,36 shaft 903 end 973,36 bend 903..903 route 973,36 903,36
+  arrow 9 width 2 rows 10 [10] [270 B] div 0 tip 1025,36 shaft 1031 end 1156,36 bend 1031..1031 route 1156,36 1031,36 covered
+  arrow 10 width 2 rows 10 [10] [310 B] div 0 tip 1208,36 shaft 1214 end 1345,36 bend 1214..1214 route 1345,36 1214,36
+  arrow 11 width 2 rows 10 [10] [310 B] div 0 tip 1397,36 shaft 1403 end 1473,36 bend 1403..1403 route 1473,36 1403,36
+  arrow 15 width 2 rows 10 [10] [610 B] div 0 tip 1025,36 shaft 1031 end 1156,184 bend 1043..1129 route 1156,184 1129,184 1043,36 1031,36
+  arrow 12 width 5 rows 272 [272] [7.17 KB] div 0 tip 1525,36 shaft 1534 end 1605,36 bend 1534..1534 route 1605,36 1534,36
+  arrow 13 width 7 rows 1426 [1,426] [32.03 KB] div 0 tip 1657,36 shaft 1668 end 1734,36 bend 1668..1668 route 1734,36 1668,36
+  arrow 14 width 7 rows 1426 [1,426] [32.03 KB] div 0 tip 1786,36 shaft 1797 end 1905,36 bend 1797..1797 route 1905,36 1797,36
+statement 3 skeleton: canvas 1304x281, rows 148 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | INSERT |  |  | 1 ms | 1 ms |  | cost 0 io - dur - cpu - warnings 1
+  node 0 @1/0 box 78,18 232x71 wide 232 lines 3 | ClusteredIndexInsert | Clustered Index Insert | [@Territories].[PK__#ABFBEFA__2BECD2E… |  | +1 ms = 1 ms | +1 ms = 1 ms | 11 reads | cost 14.131 io 28.947 dur 100 cpu 100 toggle warnings 1
+  node 1 @2/0 box 336,18 46x56 wide 46 lines 2 | Filter | Filter |  |  | 0 ms | 0 ms |  | cost 0.007 io 0 dur 0 cpu 0 toggle
+  node 2 @3/0 box 434,18 106x71 wide 106 lines 2 | SequenceProject | Sequence Project | (Compute Scalar) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 3 @4/0 box 589,18 52x56 wide 52 lines 2 | Segment | Segment |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 4 @5/0 box 696,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 5 @6/0 box 836,18 70x71 wide 70 lines 2 | Sort | Sort | st.Group, … |  | 0 ms | 0 ms |  | cost 16.123 io 0 dur 0 cpu 0 toggle
+  node 7 @7/0 box 958,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.059 io 0 dur 0 cpu 0 toggle
+  node stub:9 @8/0 box 1138,18 88x71 wide 88 lines 3 | Collapsed | 6 operators | Compute Scalar |  | 0 ms | 0 ms | 7 reads | cost 63.029 io 18.421 dur 0 cpu 0 stub 6 toggle
+  node 15 @8/1 box 1066,166 232x71 wide 232 lines 2 | ClusteredIndexSeek | Clustered Index Seek | [SalesTerritory].[PK_SalesTerritory_T… | [st] | 0 ms | 0 ms | 20 reads beside | cost 6.648 io 52.632 dur 0 cpu 0
+  arrow 0 width 4 rows 5 [5] [45 B] div 0 tip 55,36 shaft 63 end 168,36 bend 63..63 route 168,36 63,36
+  arrow 1 width 4 rows 5 [5] [435 B] div 0 tip 220,36 shaft 228 end 333,36 bend 228..228 route 333,36 228,36
+  arrow 2 width 7 rows 10 [10] [950 B] div 0 tip 385,36 shaft 396 end 461,36 bend 396..396 route 461,36 396,36
+  arrow 3 width 7 rows 10 [10] [950 B] div 0 tip 513,36 shaft 524 end 589,36 bend 524..524 route 589,36 524,36
+  arrow 4 width 7 rows 10 [10] [870 B] div 0 tip 641,36 shaft 652 end 717,36 bend 652..652 route 717,36 652,36
+  arrow 5 width 7 rows 10 [10] [810 B] div 0 tip 769,36 shaft 780 end 845,36 bend 780..780 route 845,36 780,36
+  arrow 7 width 7 rows 10 [10] [810 B] div 0 tip 897,36 shaft 908 end 973,36 bend 908..908 route 973,36 908,36
+  arrow 15 width 7 rows 10 [10] [610 B] div 0 tip 1025,36 shaft 1036 end 1156,184 bend 1048..1132 route 1156,184 1132,184 1048,36 1036,36 covered
+  arrow stub:9 width 7 rows 10 [10] [270 B] div 0 tip 1025,36 shaft 1036 end 1156,36 bend 1036..1036 route 1156,36 1036,36
+statement 4: canvas 2252x266, rows 133 133
+  node statement @0/0 box 34,18 46x56 wide 102 lines 2 | Statement | INSERT |  |  | +1 ms = 47 ms | +216 ms = 434 ms |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 134,18 232x71 wide 232 lines 2 | ClusteredIndexInsert | Clustered Index Insert | [#ProductSales].[PK__#Product__E6B20B… |  | 46 ms | 218 ms |  | cost 3.419 io 0 dur 0 cpu 0 toggle
+  node 1 @2/0 box 392,18 100x71 wide 100 lines 2 | GatherStreams | Parallelism | (Gather Streams) |  | +1 ms = 46 ms | +1 ms = 218 ms |  | cost 1.461 io 0 dur 2.174 cpu 0.459 toggle parallel
+  node 2 @3/0 box 526,18 88x71 wide 88 lines 2 | Sort | Sort | d.ProductID, … |  | 45 ms | 217 ms |  | cost 0.333 io 0 dur 0 cpu 0 toggle parallel
+  node 3 @4/0 box 651,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 45 ms | 217 ms |  | cost 0.002 io 0 dur 0 cpu 0 toggle parallel
+  node 4 @5/0 box 791,18 70x71 wide 96 lines 2 | HashMatch | Hash Match | (Aggregate) |  | +3 ms = 45 ms | +39 ms = 217 ms |  | cost 6.386 io 0 dur 6.522 cpu 17.89 toggle parallel
+  node 5 @6/0 box 900,18 130x71 wide 130 lines 2 | RepartitionStreams | Parallelism | (Repartition Streams) |  | +5 ms = 42 ms | 178 ms |  | cost 6.195 io 0 dur 10.87 cpu 0 toggle parallel
+  node 6 @7/0 box 1069,18 70x71 wide 96 lines 2 | HashMatch | Hash Match | (Aggregate) |  | +7 ms = 37 ms | +83 ms = 178 ms |  | cost 35.81 io 0 dur 15.217 cpu 38.073 toggle parallel
+  node 7 @8/0 box 1178,18 130x71 wide 130 lines 2 | RepartitionStreams | Parallelism | (Repartition Streams) |  | +6 ms = 30 ms | 95 ms |  | cost 5.588 io 0 dur 13.043 cpu 0 toggle parallel
+  node 8 @9/0 box 1338,18 76x71 wide 84 lines 2 | HashMatch | Hash Match | (Inner Join) |  | +4 ms = 24 ms | 95 ms |  | cost 9.348 io 0 dur 8.696 cpu 0 toggle parallel
+  node 9 @10/0 box 1444,18 130x71 wide 130 lines 2 | RepartitionStreams | Parallelism | (Repartition Streams) |  | +1 ms = 6 ms | 12 ms |  | cost 1.672 io 0 dur 2.174 cpu 0 toggle parallel
+  node 10 @11/0 box 1600,18 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [SalesOrderHeader].[PK_SalesOrderHead… | [h] | 5 ms | 12 ms | 994 reads beside | cost 8.643 io 60.795 dur 10.87 cpu 5.505 parallel
+  node 11 @10/1 box 1462,151 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 14 ms | 83 ms |  | cost 0.069 io 0 dur 0 cpu 0 toggle parallel
+  node 12 @11/1 box 1669,151 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 14 ms | 83 ms |  | cost 0.069 io 0 dur 0 cpu 0 toggle parallel
+  node 13 @12/1 box 1858,151 130x71 wide 130 lines 2 | RepartitionStreams | Parallelism | (Repartition Streams) |  | +5 ms = 14 ms | 83 ms |  | cost 5.004 io 0 dur 10.87 cpu 0 toggle parallel
+  node 14 @13/1 box 2014,151 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [SalesOrderDetail].[PK_SalesOrderDeta… | [d] | 9 ms | 83 ms | 641 reads beside | cost 16.001 io 39.205 dur 19.565 cpu 38.073 parallel
+  arrow 0 width 4 rows 2446 [2,446] [21.5 KB] div 0 tip 83,36 shaft 91 end 224,36 bend 91..91 route 224,36 91,36
+  arrow 1 width 4 rows 2446 [2,446] [102.71 KB] div 0 tip 276,36 shaft 284 end 416,36 bend 284..284 route 416,36 284,36
+  arrow 2 width 4 rows 2446 [2,446] [102.71 KB] div 0 tip 468,36 shaft 476 end 544,36 bend 476..476 route 544,36 476,36
+  arrow 3 width 4 rows 2446 [2,446] [102.71 KB] div 0 tip 596,36 shaft 604 end 672,36 bend 604..604 route 672,36 604,36
+  arrow 4 width 4 rows 2446 [2,446] [124.21 KB] div 0 tip 724,36 shaft 732 end 800,36 bend 732..732 route 800,36 732,36
+  arrow 9 width 6 rows 31465 [31,465] [583.82 KB] div 0 tip 1402,36 shaft 1412 end 1483,36 bend 1412..1412 route 1483,36 1412,36 covered
+  arrow 10 width 6 rows 31465 [31,465] [583.82 KB] div 0 tip 1535,36 shaft 1545 end 1690,36 bend 1545..1545 route 1690,36 1545,36
+  arrow 5 width 7 rows 79433 [79,433] [3.64 MB] div 0 tip 852,36 shaft 863 end 939,36 bend 863..863 route 939,36 863,36
+  arrow 6 width 7 rows 79433 [79,433] [3.64 MB] div 0 tip 991,36 shaft 1002 end 1078,36 bend 1002..1002 route 1078,36 1002,36
+  arrow 7 width 7 rows 121317 [121,317] [4.4 MB] div 0 tip 1130,36 shaft 1141 end 1217,36 bend 1141..1141 route 1217,36 1141,36
+  arrow 8 width 7 rows 121317 [121,317] [4.4 MB] div 0 tip 1269,36 shaft 1280 end 1350,36 bend 1280..1280 route 1350,36 1280,36
+  arrow 11 width 7 rows 121317 [121,317] [3.93 MB] div 0 tip 1402,36 shaft 1413 end 1483,169 bend 1425..1432 route 1483,169 1432,169 1425,36 1413,36 toggle 1405.921,120
+  arrow 12 width 7 rows 121317 [121,317] [3.93 MB] div 0 tip 1535,169 shaft 1546 end 1690,169 bend 1546..1546 route 1690,169 1546,169
+  arrow 13 width 7 rows 121317 [121,317] [3.82 MB] div 0 tip 1742,169 shaft 1753 end 1897,169 bend 1753..1753 route 1897,169 1753,169
+  arrow 14 width 7 rows 121317 [121,317] [3.82 MB] div 0 tip 1949,169 shaft 1960 end 2104,169 bend 1960..1960 route 2104,169 1960,169
+statement 4 skeleton: canvas 1652x296, rows 148 148
+  node statement @0/0 box 34,18 46x56 wide 102 lines 2 | Statement | INSERT |  |  | +1 ms = 47 ms | +216 ms = 434 ms |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 134,18 232x71 wide 232 lines 2 | ClusteredIndexInsert | Clustered Index Insert | [#ProductSales].[PK__#Product__E6B20B… |  | 46 ms | 218 ms |  | cost 3.419 io 0 dur 0 cpu 0 toggle
+  node 1 @2/0 box 392,18 100x71 wide 100 lines 2 | GatherStreams | Parallelism | (Gather Streams) |  | +1 ms = 46 ms | +1 ms = 218 ms |  | cost 1.461 io 0 dur 2.174 cpu 0.459 toggle parallel
+  node 2 @3/0 box 526,18 88x71 wide 88 lines 2 | Sort | Sort | d.ProductID, … |  | 45 ms | 217 ms |  | cost 0.333 io 0 dur 0 cpu 0 toggle parallel
+  node 3 @4/0 box 651,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 45 ms | 217 ms |  | cost 0.002 io 0 dur 0 cpu 0 toggle parallel
+  node 4 @5/0 box 791,18 70x71 wide 96 lines 2 | HashMatch | Hash Match | (Aggregate) |  | +3 ms = 45 ms | +39 ms = 217 ms |  | cost 6.386 io 0 dur 6.522 cpu 17.89 toggle parallel
+  node 5 @6/0 box 900,18 130x71 wide 130 lines 2 | RepartitionStreams | Parallelism | (Repartition Streams) |  | +5 ms = 42 ms | 178 ms |  | cost 6.195 io 0 dur 10.87 cpu 0 toggle parallel
+  node 6 @7/0 box 1069,18 70x71 wide 96 lines 2 | HashMatch | Hash Match | (Aggregate) |  | +7 ms = 37 ms | +83 ms = 178 ms |  | cost 35.81 io 0 dur 15.217 cpu 38.073 toggle parallel
+  node 7 @8/0 box 1178,18 130x71 wide 130 lines 2 | RepartitionStreams | Parallelism | (Repartition Streams) |  | +6 ms = 30 ms | 95 ms |  | cost 5.588 io 0 dur 13.043 cpu 0 toggle parallel
+  node 8 @9/0 box 1338,18 76x71 wide 84 lines 2 | HashMatch | Hash Match | (Inner Join) |  | +4 ms = 24 ms | 95 ms |  | cost 9.348 io 0 dur 8.696 cpu 0 toggle parallel
+  node stub:9 @10/0 box 1444,18 202x71 wide 202 lines 3 | Collapsed | 2 operators | Parallelism (Repartition Streams) |  | 6 ms | 12 ms | 994 reads | cost 10.315 io 60.795 dur 13.043 cpu 5.505 stub 2 toggle
+  node stub:11 @10/1 box 1501,166 88x71 wide 88 lines 3 | Collapsed | 4 operators | Compute Scalar |  | 14 ms | 83 ms | 641 reads | cost 21.144 io 39.205 dur 30.435 cpu 38.073 stub 4 toggle
+  arrow 0 width 4 rows 2446 [2,446] [21.5 KB] div 0 tip 83,36 shaft 91 end 224,36 bend 91..91 route 224,36 91,36
+  arrow 1 width 4 rows 2446 [2,446] [102.71 KB] div 0 tip 276,36 shaft 284 end 416,36 bend 284..284 route 416,36 284,36
+  arrow 2 width 4 rows 2446 [2,446] [102.71 KB] div 0 tip 468,36 shaft 476 end 544,36 bend 476..476 route 544,36 476,36
+  arrow 3 width 4 rows 2446 [2,446] [102.71 KB] div 0 tip 596,36 shaft 604 end 672,36 bend 604..604 route 672,36 604,36
+  arrow 4 width 4 rows 2446 [2,446] [124.21 KB] div 0 tip 724,36 shaft 732 end 800,36 bend 732..732 route 800,36 732,36
+  arrow stub:9 width 6 rows 31465 [31,465] [583.82 KB] div 0 tip 1402,36 shaft 1412 end 1519,36 bend 1412..1412 route 1519,36 1412,36 covered
+  arrow 5 width 7 rows 79433 [79,433] [3.64 MB] div 0 tip 852,36 shaft 863 end 939,36 bend 863..863 route 939,36 863,36
+  arrow 6 width 7 rows 79433 [79,433] [3.64 MB] div 0 tip 991,36 shaft 1002 end 1078,36 bend 1002..1002 route 1078,36 1002,36
+  arrow 7 width 7 rows 121317 [121,317] [4.4 MB] div 0 tip 1130,36 shaft 1141 end 1217,36 bend 1141..1141 route 1217,36 1141,36
+  arrow 8 width 7 rows 121317 [121,317] [4.4 MB] div 0 tip 1269,36 shaft 1280 end 1350,36 bend 1280..1280 route 1350,36 1280,36
+  arrow stub:11 width 7 rows 121317 [121,317] [3.93 MB] div 0 tip 1402,36 shaft 1413 end 1519,184 bend 1425..1438 route 1519,184 1438,184 1425,36 1413,36 toggle 1408.878,120
+statement 5: canvas 2127x266, rows 133 133
+  node statement @0/0 box 31,18 40x56 wide 90 lines 2 | Statement | MERGE |  |  | 102 ms | +1 ms = 102 ms |  | cost 0 io - dur - cpu - warnings 1
+  node 1 @1/0 box 122,18 232x71 wide 232 lines 2 | ClusteredIndexMerge | Clustered Index Merge | [#ProductSales].[PK__#Product__E6B20B… |  | +3 ms = 102 ms | +3 ms = 101 ms |  | cost 0.925 io 0 dur 2.941 cpu 2.97 toggle
+  node 2 @2/0 box 380,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 99 ms | 98 ms |  | cost 0.02 io 0 dur 0 cpu 0 toggle
+  node 3 @3/0 box 532,18 46x56 wide 78 lines 2 | Filter | Filter |  |  | +1 ms = 99 ms | 98 ms |  | cost 0.109 io 0 dur 0.98 cpu 0 toggle warnings 1
+  node 4 @4/0 box 636,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 98 ms | 98 ms |  | cost 0.022 io 0 dur 0 cpu 0 toggle
+  node 5 @5/0 box 758,18 106x71 wide 106 lines 2 | MergeJoin | Merge Join | (Full Outer Join) |  | 98 ms | +1 ms = 98 ms |  | cost 1.471 io 0 dur 0 cpu 0.99 toggle
+  node 6 @6/0 box 892,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 98 ms | 97 ms |  | cost 0.021 io 0 dur 0 cpu 0 toggle
+  node 7 @7/0 box 1075,18 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | +6 ms = 98 ms | +5 ms = 97 ms |  | cost 0.425 io 0 dur 5.882 cpu 4.95 toggle
+  node 8 @8/0 box 1271,18 88x71 wide 90 lines 2 | Sort | Sort | d.ProductID, … |  | +65 ms = 92 ms | +65 ms = 92 ms |  | cost 14.027 io 0 dur 63.725 cpu 64.356 toggle warnings 2
+  node 9 @9/0 box 1405,18 76x71 wide 84 lines 2 | MergeJoin | Merge Join | (Inner Join) |  | +4 ms = 27 ms | +4 ms = 27 ms |  | cost 24.468 io 0 dur 3.922 cpu 3.96 toggle
+  node 10 @10/0 box 1511,18 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [#Orders].[PK__#Orders___B14003C2060C… | [o] | 0 ms | 0 ms | 9 reads beside | cost 0.859 io 1.505 dur 0 cpu 0
+  node 11 @10/1 box 1580,151 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 23 ms | 23 ms |  | cost 1.122 io 0 dur 0 cpu 0 toggle
+  node 12 @11/1 box 1769,151 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 23 ms | 23 ms |  | cost 1.122 io 0 dur 0 cpu 0 toggle
+  node 13 @12/1 box 1889,151 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [SalesOrderDetail].[PK_SalesOrderDeta… | [d] | 23 ms | 23 ms | 569 reads beside | cost 53.669 io 95.151 dur 22.549 cpu 22.772 warnings 1
+  node 14 @6/1 box 892,151 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0.023 io 0 dur 0 cpu 0 toggle
+  node 15 @7/1 box 1012,151 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [#ProductSales].[PK__#Product__E6B20B… |  | 0 ms | 0 ms | 20 reads beside | cost 1.717 io 3.344 dur 0 cpu 0
+  arrow 10 width 3 rows 1426 [1,426] [20.89 KB] div 0 tip 1469,36 shaft 1476 end 1601,36 bend 1476..1476 route 1601,36 1476,36 covered
+  arrow 6 width 4 rows 2139 [2,139] [100.27 KB] div 0 tip 837,36 shaft 845 end 913,36 bend 845..845 route 913,36 845,36 covered
+  arrow 7 width 4 rows 2139 [2,139] [75.2 KB] div 0 tip 965,36 shaft 973 end 1102,36 bend 973..973 route 1102,36 973,36
+  arrow 1 width 4 rows 2234 [2,234] [19.63 KB] div 0 tip 77,36 shaft 85 end 212,36 bend 85..85 route 212,36 85,36
+  arrow 2 width 4 rows 2234 [2,234] [148.35 KB] div 0 tip 264,36 shaft 272 end 401,36 bend 272..272 route 401,36 272,36
+  arrow 3 width 4 rows 2234 [2,234] [211.62 KB] div 0 tip 453,36 shaft 461 end 529,36 bend 461..461 route 529,36 461,36
+  arrow 4 width 4 rows 2446 [2,446] [231.7 KB] div 0 tip 581,36 shaft 589 end 657,36 bend 589..589 route 657,36 589,36
+  arrow 5 width 4 rows 2446 [2,446] [260.37 KB] div 0 tip 709,36 shaft 717 end 785,36 bend 717..717 route 785,36 717,36
+  arrow 14 width 4 rows 2446 [2,446] [181.54 KB] div 0 tip 837,36 shaft 845 end 913,169 bend 857..874 route 913,169 874,169 857,36 845,36 toggle 845.737,120
+  arrow 15 width 4 rows 2446 [2,446] [131.38 KB] div 0 tip 965,169 shaft 973 end 1102,169 bend 973..973 route 1102,169 973,169
+  arrow 8 width 6 rows 46142 [46,142] [1.5 MB] div 0 tip 1154,36 shaft 1164 end 1289,36 bend 1164..1164 route 1289,36 1164,36
+  arrow 9 width 6 rows 46142 [46,142] [1.5 MB] div 0 tip 1341,36 shaft 1351 end 1417,36 bend 1351..1351 route 1417,36 1351,36
+  arrow 11 width 7 rows 113564 [113,564] [3.68 MB] div 0 tip 1469,36 shaft 1480 end 1601,169 bend 1492..1505 route 1601,169 1505,169 1492,36 1480,36 toggle 1476.711,120
+  arrow 12 width 7 rows 113564 [113,564] [3.68 MB] div 0 tip 1653,169 shaft 1664 end 1790,169 bend 1664..1664 route 1790,169 1664,169
+  arrow 13 width 7 rows 113564 [113,564] [3.57 MB] div 0 tip 1842,169 shaft 1853 end 1979,169 bend 1853..1853 route 1979,169 1853,169
+statement 5 skeleton: canvas 989x296, rows 148 148
+  node statement @0/0 box 31,18 40x56 wide 90 lines 2 | Statement | MERGE |  |  | 102 ms | +1 ms = 102 ms |  | cost 0 io - dur - cpu - warnings 1
+  node 1 @1/0 box 122,18 232x71 wide 232 lines 2 | ClusteredIndexMerge | Clustered Index Merge | [#ProductSales].[PK__#Product__E6B20B… |  | +3 ms = 102 ms | +3 ms = 101 ms |  | cost 0.925 io 0 dur 2.941 cpu 2.97 toggle
+  node 2 @2/0 box 380,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 99 ms | 98 ms |  | cost 0.02 io 0 dur 0 cpu 0 toggle
+  node 3 @3/0 box 532,18 46x56 wide 78 lines 2 | Filter | Filter |  |  | +1 ms = 99 ms | 98 ms |  | cost 0.109 io 0 dur 0.98 cpu 0 toggle warnings 1
+  node 4 @4/0 box 636,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 98 ms | 98 ms |  | cost 0.022 io 0 dur 0 cpu 0 toggle
+  node 5 @5/0 box 758,18 106x71 wide 106 lines 2 | MergeJoin | Merge Join | (Full Outer Join) |  | 98 ms | +1 ms = 98 ms |  | cost 1.471 io 0 dur 0 cpu 0.99 toggle
+  node stub:6 @6/0 box 895,18 88x71 wide 88 lines 3 | Collapsed | 8 operators | Compute Scalar |  | 98 ms | 97 ms | 578 reads | cost 95.713 io 96.656 dur 96.078 cpu 96.04 stub 8 toggle warnings 3
+  node stub:14 @6/1 box 895,166 88x71 wide 88 lines 3 | Collapsed | 2 operators | Compute Scalar |  | 0 ms | 0 ms | 20 reads | cost 1.739 io 3.344 dur 0 cpu 0 stub 2 toggle
+  arrow stub:6 width 7 rows 2139 [2,139] [100.27 KB] div 0 tip 837,36 shaft 848 end 913,36 bend 848..848 route 913,36 848,36 covered
+  arrow 1 width 7 rows 2234 [2,234] [19.63 KB] div 0 tip 77,36 shaft 88 end 212,36 bend 88..88 route 212,36 88,36
+  arrow 2 width 7 rows 2234 [2,234] [148.35 KB] div 0 tip 264,36 shaft 275 end 401,36 bend 275..275 route 401,36 275,36
+  arrow 3 width 7 rows 2234 [2,234] [211.62 KB] div 0 tip 453,36 shaft 464 end 529,36 bend 464..464 route 529,36 464,36
+  arrow 4 width 7 rows 2446 [2,446] [231.7 KB] div 0 tip 581,36 shaft 592 end 657,36 bend 592..592 route 657,36 592,36
+  arrow 5 width 7 rows 2446 [2,446] [260.37 KB] div 0 tip 709,36 shaft 720 end 785,36 bend 720..720 route 785,36 720,36
+  arrow stub:14 width 7 rows 2446 [2,446] [181.54 KB] div 0 tip 837,36 shaft 848 end 913,184 bend 860..874 route 913,184 874,184 860,36 848,36 toggle 844.446,120
+statement 6: canvas 2015x562, rows 148 148 133 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | SELECT |  |  | 5.6 s | 5.6 s |  | cost 0 io - dur - cpu - warnings 1
+  node 0 @1/0 box 110,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 5.6 s | 5.6 s |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 1 @2/0 box 244,18 82x71 wide 84 lines 2 | Sort | TopN Sort | Expr1007 DESC |  | +2 ms = 5.6 s | +2 ms = 5.6 s |  | cost 0.553 io 0 dur 0.036 cpu 0.036 toggle
+  node 2 @3/0 box 366,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 5.6 s | 5.6 s |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 3 @4/0 box 488,18 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | +8 ms = 5.6 s | +8 ms = 5.6 s |  | cost 0 io 0 dur 0.143 cpu 0.144 toggle
+  node 4 @5/0 box 628,18 82x71 wide 90 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +1.9 s = 5.6 s | +1.9 s = 5.6 s |  | cost 0.606 io 0 dur 34.756 cpu 34.994 toggle
+  node 5 @6/0 box 762,18 70x71 wide 96 lines 2 | HashMatch | Hash Match | (Aggregate) |  | +11 ms = 111 ms | +11 ms = 111 ms |  | cost 2.02 io 0 dur 0.196 cpu 0.198 toggle warnings 1
+  node 6 @7/0 box 878,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 100 ms | 100 ms |  | cost 0.014 io 0 dur 0 cpu 0 toggle
+  node 8 @8/0 box 1012,18 82x71 wide 96 lines 3 | TableSpool | Table Spool | (Eager Spool) |  | +63 ms = 100 ms | +63 ms = 100 ms | 42.9K reads | cost 0 io 13.76 dur 1.125 cpu 1.133 toggle warnings 1
+  node 9 @9/0 box 1143,18 76x71 wide 84 lines 2 | HashMatch | Hash Match | (Inner Join) |  | +5 ms = 37 ms | +5 ms = 37 ms |  | cost 2.447 io 0 dur 0.089 cpu 0.09 toggle
+  node 10 @10/0 box 1249,18 166x71 wide 166 lines 2 | IndexScan | NonClustered Index Scan | [Product].[AK_Product_Name] | [p] | 0 ms | 0 ms | 4 reads beside | cost 0.223 io 0.001 dur 0 cpu 0
+  node 11 @10/1 box 1294,166 76x71 wide 84 lines 2 | HashMatch | Hash Match | (Inner Join) |  | +8 ms = 32 ms | +8 ms = 32 ms |  | cost 29.32 io 0 dur 0.143 cpu 0.144 toggle
+  node 12 @11/1 box 1447,166 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.145 io 0 dur 0 cpu 0 toggle
+  node 13 @12/1 box 1615,166 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 14 @13/1 box 1777,166 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [@Territories].[PK__#ABFBEFA__2BECD2E… | [t] | 0 ms | 0 ms | 2 reads beside | cost 0.16 io 0.001 dur 0 cpu 0
+  node 15 @13/2 box 1777,314 232x71 wide 232 lines 2 | ClusteredIndexSeek | Clustered Index Seek | [SalesTerritory].[PK_SalesTerritory_T… | [st] | 0 ms | 0 ms | 10 reads beside | cost 0.191 io 0.003 dur 0 cpu 0
+  node 16 @12/2 box 1561,314 190x71 wide 190 lines 2 | IndexSeek | Index Seek | [#Orders].[IX_Orders_Territory] | [o] | 0 ms | 0 ms | 12 reads beside | cost 0.526 io 0.004 dur 0 cpu 0
+  node 17 @11/3 box 1441,447 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 24 ms | 24 ms |  | cost 0.591 io 0 dur 0 cpu 0 toggle
+  node 18 @12/3 box 1609,447 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 24 ms | 24 ms |  | cost 0.591 io 0 dur 0 cpu 0 toggle
+  node 19 @13/3 box 1777,447 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [SalesOrderDetail].[PK_SalesOrderDeta… | [d] | 24 ms | 24 ms | 606 reads beside | cost 28.268 io 0.194 dur 0.429 cpu 0.432 warnings 1
+  node 20 @6/1 box 759,166 76x71 wide 90 lines 3 | TableSpool | Table Spool | (Lazy Spool) |  | +3.5 s = 3.5 s | +3.5 s = 3.5 s | 268K reads | cost 0.728 io 85.998 dur 61.993 cpu 62.417 toggle warnings 1
+  node 21 @7/1 box 878,166 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 61 ms | 23 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 22 @8/1 box 1018,166 70x71 wide 90 lines 3 | HashMatch | Hash Match | (Aggregate) |  | +58 ms = 61 ms | +20 ms = 23 ms | 120 reads | cost 2.022 io 0.038 dur 1.036 cpu 0.36 toggle warnings 4
+  node 24 @9/1 box 1140,166 82x71 wide 82 lines 2 | TableSpool | Table Spool | (Eager Spool) |  | 3 ms | 3 ms |  | cost 31.594 io 0 dur 0.054 cpu 0.054 warnings 1
+  arrow 13 width 1 rows 5 [5] [365 B] div 0 tip 1514,184 shaft 1520 end 1630,184 bend 1520..1520 route 1630,184 1520,184 covered
+  arrow 14 width 1 rows 5 [5] [95 B] div 0 tip 1682,184 shaft 1688 end 1867,184 bend 1688..1688 route 1867,184 1688,184 covered
+  arrow 15 width 1 rows 5 [5] [325 B] div 0 tip 1682,184 shaft 1688 end 1867,332 bend 1755..1771 route 1867,332 1771,332 1755,184 1688,184
+  arrow 0 width 1 rows 20 [20] [2.85 KB] div 0 tip 55,36 shaft 61 end 131,36 bend 61..61 route 131,36 61,36
+  arrow 1 width 1 rows 20 [20] [2.85 KB] div 0 tip 183,36 shaft 189 end 259,36 bend 189..189 route 259,36 189,36
+  arrow 10 width 2 rows 504 [504] [31.99 KB] div 0 tip 1207,36 shaft 1213 end 1306,36 bend 1213..1213 route 1306,36 1213,36 covered
+  arrow 12 width 2 rows 666 [666] [47.48 KB] div 0 tip 1358,184 shaft 1364 end 1462,184 bend 1364..1364 route 1462,184 1364,184 covered
+  arrow 16 width 2 rows 666 [666] [7.15 KB] div 0 tip 1514,184 shaft 1520 end 1630,332 bend 1532..1603 route 1630,332 1603,332 1532,184 1520,184
+  arrow 2 width 2 rows 1094 [1,094] [155.98 KB] div 3 tip 311,36 shaft 317 end 387,36 bend 317..317 route 387,36 317,36 skew
+  arrow 3 width 2 rows 1094 [1,094] [155.98 KB] div 3 tip 439,36 shaft 445 end 515,36 bend 445..445 route 515,36 445,36 skew
+  arrow 5 width 2 rows 1094 [1,094] [151.71 KB] div 1 tip 695,36 shaft 701 end 771,36 bend 701..701 route 771,36 701,36 skew covered
+  arrow 4 width 3 rows 20474 [20,474] [4.8 MB] div 3 tip 567,36 shaft 574 end 643,36 bend 574..574 route 643,36 574,36 skew
+  arrow 6 width 3 rows 20474 [20,474] [2.73 MB] div 0 tip 823,36 shaft 830 end 899,36 bend 830..830 route 899,36 830,36
+  arrow 8 width 3 rows 20474 [20,474] [3.22 MB] div 0 tip 951,36 shaft 958 end 1027,36 bend 958..958 route 1027,36 958,36
+  arrow 9 width 3 rows 20474 [20,474] [3.22 MB] div 0 tip 1079,36 shaft 1086 end 1155,36 bend 1086..1086 route 1155,36 1086,36
+  arrow 11 width 3 rows 20474 [20,474] [2.28 MB] div 0 tip 1207,36 shaft 1214 end 1306,184 bend 1226..1243 route 1306,184 1243,184 1226,36 1214,36 toggle 1214.149,120
+  arrow 21 width 3 rows 20474 [20,474] [2.21 MB] div 2 tip 823,184 shaft 830 end 899,184 bend 830..830 route 899,184 830,184 skew
+  arrow 22 width 3 rows 20474 [20,474] [2.21 MB] div 2 tip 951,184 shaft 958 end 1027,184 bend 958..958 route 1027,184 958,184 skew
+  arrow 24 width 3 rows 20474 [20,474] [3.22 MB] div 0 tip 1079,184 shaft 1086 end 1155,184 bend 1086..1086 route 1155,184 1086,184
+  arrow 17 width 4 rows 121317 [121,317] [5.9 MB] div 0 tip 1358,184 shaft 1366 end 1462,465 bend 1378..1411 route 1462,465 1411,465 1378,184 1366,184 toggle 1365.865,268
+  arrow 18 width 4 rows 121317 [121,317] [3.93 MB] div 0 tip 1514,465 shaft 1522 end 1630,465 bend 1522..1522 route 1630,465 1522,465
+  arrow 19 width 4 rows 121317 [121,317] [3.82 MB] div 0 tip 1682,465 shaft 1690 end 1867,465 bend 1690..1690 route 1867,465 1690,465
+  arrow 20 width 7 rows 22398556 [22,398,556] [2.36 GB] div 3 tip 695,36 shaft 706 end 771,184 bend 718..718 route 771,184 718,184 718,36 706,36 skew toggle 694.5,120
+statement 6 skeleton: canvas 894x296, rows 148 148
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | SELECT |  |  | 5.6 s | 5.6 s |  | cost 0 io - dur - cpu - warnings 1
+  node 0 @1/0 box 110,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 5.6 s | 5.6 s |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 1 @2/0 box 244,18 82x71 wide 84 lines 2 | Sort | TopN Sort | Expr1007 DESC |  | +2 ms = 5.6 s | +2 ms = 5.6 s |  | cost 0.553 io 0 dur 0.036 cpu 0.036 toggle
+  node 2 @3/0 box 366,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 5.6 s | 5.6 s |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 3 @4/0 box 488,18 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | +8 ms = 5.6 s | +8 ms = 5.6 s |  | cost 0 io 0 dur 0.143 cpu 0.144 toggle
+  node 4 @5/0 box 628,18 82x71 wide 90 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +1.9 s = 5.6 s | +1.9 s = 5.6 s |  | cost 0.606 io 0 dur 34.756 cpu 34.994 toggle
+  node stub:5 @6/0 box 746,18 136x71 wide 136 lines 3 | Collapsed | 14 operators | Hash Match (Aggregate) |  | 111 ms | 111 ms | 43.6K reads | cost 64.497 io 13.964 dur 1.982 cpu 1.996 stub 14 toggle warnings 3
+  node stub:20 @6/1 box 740,166 148x71 wide 148 lines 3 | Collapsed | 4 operators | Table Spool (Lazy Spool) |  | 3.5 s | 3.5 s | 268K reads | cost 34.344 io 86.036 dur 63.083 cpu 62.83 stub 4 toggle warnings 6
+  arrow 0 width 1 rows 20 [20] [2.85 KB] div 0 tip 55,36 shaft 61 end 131,36 bend 61..61 route 131,36 61,36
+  arrow 1 width 1 rows 20 [20] [2.85 KB] div 0 tip 183,36 shaft 189 end 259,36 bend 189..189 route 259,36 189,36
+  arrow 2 width 2 rows 1094 [1,094] [155.98 KB] div 3 tip 311,36 shaft 317 end 387,36 bend 317..317 route 387,36 317,36 skew
+  arrow 3 width 2 rows 1094 [1,094] [155.98 KB] div 3 tip 439,36 shaft 445 end 515,36 bend 445..445 route 515,36 445,36 skew
+  arrow stub:5 width 2 rows 1094 [1,094] [151.71 KB] div 1 tip 695,36 shaft 701 end 788,36 bend 701..701 route 788,36 701,36 skew covered
+  arrow 4 width 3 rows 20474 [20,474] [4.8 MB] div 3 tip 567,36 shaft 574 end 643,36 bend 574..574 route 643,36 574,36 skew
+  arrow stub:20 width 7 rows 22398556 [22,398,556] [2.36 GB] div 3 tip 695,36 shaft 706 end 788,184 bend 718..719 route 788,184 719,184 718,36 706,36 skew toggle 695.068,120
+statement 7: canvas 6036x4966, rows 133 133 133 133 133 133 133 133 133 133 133 133 133 133 133 133 133 133 133 133 133 148 133 133 148 133 133 148 133 133 133 133 133 133 133 133 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | SELECT |  |  | 171 ms | 171 ms |  | cost 0 io - dur - cpu - warnings 2
+  node 0 @1/0 box 110,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 171 ms | 171 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 1 @2/0 box 267,18 36x71 wide 42 lines 2 | Top | Top | 20 |  | 171 ms | 171 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 2 @3/0 box 360,18 106x71 wide 106 lines 2 | NestedLoops | Nested Loops | (Left Outer Join) |  | +1 ms = 171 ms | +1 ms = 171 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 3 @4/0 box 492,18 106x71 wide 106 lines 2 | NestedLoops | Nested Loops | (Left Outer Join) |  | 170 ms | 170 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 4 @5/0 box 624,18 106x71 wide 106 lines 2 | NestedLoops | Nested Loops | (Left Outer Join) |  | +1 ms = 170 ms | +1 ms = 170 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 5 @6/0 box 765,18 82x71 wide 90 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +1 ms = 169 ms | +1 ms = 169 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 6 @7/0 box 894,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 168 ms | 168 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 7 @8/0 box 1065,18 82x71 wide 90 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +1 ms = 167 ms | +1 ms = 167 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 8 @9/0 box 1275,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 166 ms | 166 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 9 @10/0 box 1446,18 82x71 wide 90 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +1 ms = 166 ms | +1 ms = 166 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 10 @11/0 box 1617,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 165 ms | 165 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 11 @12/0 box 1827,18 82x71 wide 90 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +1 ms = 165 ms | +1 ms = 165 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 12 @13/0 box 2013,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 164 ms | 164 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 13 @14/0 box 2199,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 164 ms | 164 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 14 @15/0 box 2409,18 82x71 wide 90 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +1 ms = 164 ms | +1 ms = 164 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 15 @16/0 box 2619,18 82x71 wide 90 lines 2 | Sort | Sort | Expr1003 DESC |  | +8 ms = 163 ms | +8 ms = 163 ms |  | cost 0 io 0 dur 4.678 cpu 4.678 toggle
+  node 16 @17/0 box 2829,18 82x71 wide 90 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +1 ms = 155 ms | +1 ms = 155 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 17 @18/0 box 3039,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 152 ms | 152 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 18 @19/0 box 3249,18 82x71 wide 90 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +1 ms = 149 ms | +1 ms = 149 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 19 @20/0 box 3459,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 146 ms | 146 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 20 @21/0 box 3681,18 106x71 wide 106 lines 2 | NestedLoops | Nested Loops | (Left Outer Join) |  | +1 ms = 142 ms | +1 ms = 142 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 21 @22/0 box 3945,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 6 ms | 6 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 22 @23/0 box 4209,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +1 ms = 6 ms | +1 ms = 6 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 23 @24/0 box 4467,18 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 5 ms | 5 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 24 @25/0 box 4719,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 3 ms | 3 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 25 @26/0 box 4908,18 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | +1 ms = 3 ms | +1 ms = 3 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 26 @27/0 box 5064,18 58x71 wide 58 lines 2 | Sort | Sort | c.StoreID |  | 2 ms | 2 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 27 @28/0 box 5226,18 76x71 wide 78 lines 2 | HashMatch | Hash Match | (Inner Join) |  | +1 ms = 2 ms | +1 ms = 2 ms |  | cost 0.001 io 0 dur 0.585 cpu 0.585 toggle warnings 1
+  node 28 @29/0 box 5382,18 214x71 wide 214 lines 2 | ClusteredIndexScan | Clustered Index Scan | [Customer].[PK_Customer_CustomerID] | [c] | 1 ms | 1 ms | 123 reads beside | cost 0.001 io 2.391 dur 0.585 cpu 0.585 warnings 1
+  node 29 @29/1 box 5394,151 190x71 wide 190 lines 2 | IndexScan | Index Scan | [#Orders].[IX_Orders_Territory] | [o] | 0 ms | 0 ms | 7 reads beside | cost 0 io 0.136 dur 0 cpu 0
+  node 30 @25/1 box 4650,151 232x71 wide 232 lines 2 | ClusteredIndexSeek | PrimaryXML Index Seek | [xml_index_nodes_862626116_256000].[P… | [StoreSurve… | 2 ms | 2 ms | 837 reads beside | cost 0.001 io 16.271 dur 1.17 cpu 1.17 warnings 1
+  node 31 @24/2 box 4485,284 46x56 wide 46 lines 2 | Filter | Filter |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 32 @25/2 box 4659,284 214x71 wide 214 lines 2 | ClusteredIndexSeek | Clustered Index Seek | [Store].[PK_Store_BusinessEntityID] | [s] | 0 ms | 0 ms | 544 reads beside | cost 0 io 10.575 dur 0 cpu 0
+  node 33 @22/3 box 3945,417 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 135 ms | 135 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 34 @23/3 box 4203,417 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 135 ms | 135 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 35 @24/3 box 4455,417 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 135 ms | 135 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 36 @25/3 box 4743,417 46x56 wide 46 lines 2 | Filter | Filter |  |  | 135 ms | 135 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 37 @26/3 box 4920,417 82x71 wide 90 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +2 ms = 135 ms | +2 ms = 135 ms |  | cost 0 io 0 dur 1.17 cpu 1.17 toggle
+  node 38 @27/3 box 5070,417 46x56 wide 84 lines 2 | Filter | Filter |  |  | +5 ms = 10 ms | +5 ms = 10 ms |  | cost 0 io 0 dur 2.924 cpu 2.924 toggle
+  node 39 @28/3 box 5172,417 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 5 ms | 5 ms |  | cost 0.168 io 0 dur 2.924 cpu 2.924
+  node 40 @27/4 box 5040,550 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | +33 ms = 123 ms | +33 ms = 123 ms |  | cost 0 io 0 dur 19.298 cpu 19.298 toggle
+  node 41 @28/4 box 5246,550 36x56 wide 84 lines 2 | UDX | UDX |  |  | +2 ms = 90 ms | +2 ms = 90 ms |  | cost 0 io 0 dur 1.17 cpu 1.17 toggle
+  node 42 @29/4 box 5442,550 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 88 ms | 88 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 43 @30/4 box 5623,550 82x71 wide 84 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | +3 ms = 88 ms | +3 ms = 88 ms |  | cost 0.207 io 0 dur 1.754 cpu 1.754 toggle
+  node 44 @31/4 box 5753,550 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 43 ms | 43 ms |  | cost 0.003 io 0 dur 0 cpu 0 toggle
+  node 45 @32/4 box 5894,550 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 43 ms | 43 ms |  | cost 30.703 io 0 dur 25.146 cpu 25.146 warnings 1
+  node 46 @31/5 box 5732,683 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 42 ms | 42 ms |  | cost 31.152 io 0 dur 24.561 cpu 24.561 warnings 1
+  node 47 @21/4 box 3681,550 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | +1 ms = 4 ms | +1 ms = 4 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 48 @22/4 box 3974,550 36x71 wide 36 lines 2 | Top | Top | 1 |  | 3 ms | 3 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 49 @23/4 box 4203,550 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 3 ms | 3 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 51 @24/4 box 4392,550 232x71 wide 232 lines 2 | ClusteredIndexSeek | PrimaryXML Index Seek | [xml_index_nodes_862626116_256000].[P… | [AnnualSale… | 3 ms | 3 ms | 819 reads beside | cost 0 io 15.921 dur 1.754 cpu 1.754
+  node 52 @20/5 box 3447,683 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 2 ms | 2 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 53 @21/5 box 3716,683 36x71 wide 36 lines 2 | Top | Top | 1 |  | 2 ms | 2 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 54 @22/5 box 3945,683 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 2 ms | 2 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 56 @23/5 box 4134,683 232x71 wide 232 lines 2 | ClusteredIndexSeek | PrimaryXML Index Seek | [xml_index_nodes_862626116_256000].[P… | [YearOpened… | 2 ms | 2 ms | 827 reads beside | cost 0 io 16.077 dur 1.17 cpu 1.17 warnings 1
+  node 57 @19/6 box 3237,816 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | +1 ms = 3 ms | +1 ms = 3 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node 58 @20/6 box 3482,816 36x71 wide 36 lines 2 | Top | Top | 1 |  | 2 ms | 2 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 59 @21/6 box 3687,816 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 2 ms | 2 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 61 @22/6 box 3876,816 232x71 wide 232 lines 2 | ClusteredIndexSeek | PrimaryXML Index Seek | [xml_index_nodes_862626116_256000].[P… | [NumberEmpl… | 2 ms | 2 ms | 836 reads beside | cost 0 io 16.252 dur 1.17 cpu 1.17 warnings 1
+  node 62 @18/7 box 3027,949 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 2 ms | 2 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 63 @19/7 box 3272,949 36x71 wide 36 lines 2 | Top | Top | 1 |  | 2 ms | 2 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 64 @20/7 box 3453,949 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 2 ms | 2 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 66 @21/7 box 3618,949 232x71 wide 232 lines 2 | ClusteredIndexSeek | PrimaryXML Index Seek | [xml_index_nodes_862626116_256000].[P… | [Specialty:… | 2 ms | 2 ms | 829 reads beside | cost 0 io 16.116 dur 1.17 cpu 1.17 warnings 1
+  node 67 @16/8 box 2607,1082 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 68 @17/8 box 2852,1082 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 69 @18/8 box 3039,1082 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 70 @19/8 box 3272,1082 36x71 wide 36 lines 2 | Top | Top | 1 |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 71 @20/8 box 3453,1082 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 72 @21/8 box 3642,1082 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0
+  node 73 @19/9 box 3222,1215 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 0.173 io 0 dur 0 cpu 0 warnings 1
+  node 74 @15/10 box 2397,1348 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 75 @16/10 box 2642,1348 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 76 @17/10 box 2829,1348 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 77 @18/10 box 3062,1348 36x71 wide 36 lines 2 | Top | Top | 1 |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 78 @19/10 box 3243,1348 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 79 @20/10 box 3408,1348 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0
+  node 80 @18/11 box 3012,1481 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 0.173 io 0 dur 0 cpu 0 warnings 1
+  node 81 @14/12 box 2187,1614 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 82 @15/12 box 2432,1614 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 83 @16/12 box 2619,1614 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 84 @17/12 box 2852,1614 36x71 wide 36 lines 2 | Top | Top | 1 |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 85 @18/12 box 3033,1614 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 86 @19/12 box 3198,1614 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0
+  node 87 @17/13 box 2802,1747 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 0.173 io 0 dur 0 cpu 0 warnings 1
+  node 88 @13/14 box 2001,1880 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 89 @14/14 box 2222,1880 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 90 @15/14 box 2409,1880 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 91 @16/14 box 2642,1880 36x71 wide 36 lines 2 | Top | Top | 1 |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 92 @17/14 box 2823,1880 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 93 @18/14 box 2988,1880 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0
+  node 94 @16/15 box 2592,2013 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 0.173 io 0 dur 0 cpu 0 warnings 1
+  node 95 @12/16 box 1815,2146 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 96 @13/16 box 2036,2146 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 97 @14/16 box 2199,2146 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 98 @15/16 box 2432,2146 36x71 wide 36 lines 2 | Top | Top | 1 |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 99 @16/16 box 2613,2146 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 100 @17/16 box 2778,2146 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0
+  node 101 @15/17 box 2382,2279 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 0.173 io 0 dur 0 cpu 0 warnings 1
+  node 102 @11/18 box 1605,2412 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 103 @12/18 box 1850,2412 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 104 @13/18 box 2013,2412 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 105 @14/18 box 2222,2412 36x71 wide 36 lines 2 | Top | Top | 1 |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 106 @15/18 box 2403,2412 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 107 @16/18 box 2568,2412 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0
+  node 108 @14/19 box 2172,2545 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 0.173 io 0 dur 0 cpu 0 warnings 1
+  node 109 @10/19 box 1434,2545 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 110 @11/19 box 1605,2545 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 111 @12/19 box 1776,2545 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.168 io 0 dur 0 cpu 0 warnings 1
+  node 112 @9/20 box 1263,2678 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 113 @10/20 box 1443,2678 88x56 wide 88 lines 2 | Concatenation | Concatenation |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 114 @11/20 box 1605,2678 106x71 wide 106 lines 2 | NestedLoops | Nested Loops | (Left Outer Join) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 115 @12/20 box 1818,2678 100x71 wide 100 lines 2 | RowCountSpool | Row Count Spool | (Eager Spool) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 116 @13/20 box 2010,2678 88x56 wide 88 lines 2 | ConstantScan | Constant Scan |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0
+  node 117 @12/21 box 1827,2811 82x71 wide 82 lines 3 | TableSpool | Table Spool | (Eager Spool) |  | 0 ms | 0 ms | 81 reads | cost 0 io 1.575 dur 0 cpu 0 toggle warnings 1
+  node 118 @13/21 box 2007,2811 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 119 @14/21 box 2222,2811 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 120 @15/21 box 2409,2811 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 121 @16/21 box 2642,2811 36x71 wide 36 lines 2 | Top | Top | 1 |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 122 @17/21 box 2823,2811 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 123 @18/21 box 2988,2811 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0
+  node 124 @16/22 box 2592,2959 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 0.13 io 0 dur 0 cpu 0 warnings 1
+  node 125 @11/22 box 1593,2959 130x71 wide 130 lines 2 | NestedLoops | Nested Loops | (Left Anti Semi Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 126 @12/22 box 1827,2959 82x71 wide 82 lines 2 | TableSpool | Table Spool | (Eager Spool) |  | 0 ms | 0 ms |  | cost 0.067 io 0 dur 0 cpu 0 warnings 1
+  node 127 @12/23 box 1818,3092 100x71 wide 100 lines 2 | RowCountSpool | Row Count Spool | (Eager Spool) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0
+  node 128 @8/24 box 1053,3225 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 1 ms | 1 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 129 @9/24 box 1272,3225 88x56 wide 88 lines 2 | Concatenation | Concatenation |  |  | 1 ms | 1 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 130 @10/24 box 1434,3225 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 1 ms | 1 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 131 @11/24 box 1605,3225 106x71 wide 106 lines 2 | NestedLoops | Nested Loops | (Left Outer Join) |  | +1 ms = 1 ms | +1 ms = 1 ms |  | cost 0.001 io 0 dur 0.585 cpu 0.585 toggle warnings 1
+  node 132 @12/24 box 1827,3225 82x71 wide 82 lines 3 | TableSpool | Table Spool | (Eager Spool) |  | 0 ms | 0 ms | 81 reads | cost 0 io 1.575 dur 0 cpu 0 toggle warnings 1
+  node 133 @13/24 box 2001,3225 106x71 wide 106 lines 2 | MergeJoin | Merge Join | (Full Outer Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 134 @14/24 box 2196,3225 88x56 wide 88 lines 2 | ConstantScan | Constant Scan |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0
+  node 135 @14/25 box 2193,3373 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 136 @15/25 box 2432,3373 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 137 @16/25 box 2619,3373 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 138 @17/25 box 2852,3373 36x71 wide 36 lines 2 | Top | Top | 1 |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 139 @18/25 box 3033,3373 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 140 @19/25 box 3198,3373 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0
+  node 141 @17/26 box 2802,3506 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 0.13 io 0 dur 0 cpu 0 warnings 1
+  node 142 @12/27 box 1830,3639 76x71 wide 76 lines 3 | TableSpool | Table Spool | (Lazy Spool) |  | 0 ms | 0 ms | 79 reads | cost 0.002 io 1.536 dur 0 cpu 0 toggle warnings 2
+  node 143 @13/27 box 2013,3639 82x71 wide 82 lines 3 | TableSpool | Table Spool | (Eager Spool) |  | 0 ms | 0 ms | 81 reads | cost 0 io 1.575 dur 0 cpu 0 toggle warnings 1
+  node 144 @14/27 box 2193,3639 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 145 @15/27 box 2432,3639 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 146 @16/27 box 2619,3639 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 147 @17/27 box 2852,3639 36x71 wide 36 lines 2 | Top | Top | 1 |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 148 @18/27 box 3033,3639 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 149 @19/27 box 3198,3639 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0
+  node 150 @17/28 box 2802,3787 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 0.13 io 0 dur 0 cpu 0 warnings 1
+  node 151 @10/28 box 1434,3787 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 152 @11/28 box 1611,3787 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 153 @12/28 box 1803,3787 130x71 wide 130 lines 2 | NestedLoops | Nested Loops | (Left Anti Semi Join) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 154 @13/28 box 2013,3787 82x71 wide 82 lines 2 | TableSpool | Table Spool | (Eager Spool) |  | 0 ms | 0 ms |  | cost 0.067 io 0 dur 0 cpu 0 warnings 1
+  node 155 @13/29 box 2004,3920 100x71 wide 100 lines 2 | RowCountSpool | Row Count Spool | (Lazy Spool) |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle
+  node 156 @14/29 box 2222,3920 36x71 wide 36 lines 2 | Top | Top | 1 |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 157 @15/29 box 2409,3920 82x71 wide 82 lines 2 | TableSpool | Table Spool | (Eager Spool) |  | 0 ms | 0 ms |  | cost 0.067 io 0 dur 0 cpu 0 warnings 1
+  node 158 @7/25 box 882,3373 106x71 wide 106 lines 2 | StreamAggregate | Stream Aggregate | (Aggregate) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 159 @8/25 box 1053,3373 106x71 wide 106 lines 2 | NestedLoops | Nested Loops | (Left Outer Join) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 160 @9/25 box 1272,3373 88x56 wide 88 lines 2 | ConstantScan | Constant Scan |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0
+  node 161 @9/29 box 1269,3920 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 162 @10/29 box 1455,3920 64x71 wide 64 lines 2 | Sort | TopN Sort | id DESC |  | 0 ms | 0 ms |  | cost 0.002 io 0 dur 0 cpu 0 toggle
+  node 163 @11/29 box 1566,3920 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.168 io 0 dur 0 cpu 0 warnings 1
+  node 164 @6/30 box 759,4053 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 165 @7/30 box 885,4053 100x71 wide 100 lines 2 | NestedLoops | Nested Loops | (Left Semi Join) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 166 @8/30 box 1083,4053 46x56 wide 46 lines 2 | Filter | Filter |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 167 @9/30 box 1272,4053 88x56 wide 88 lines 2 | ConstantScan | Constant Scan |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0
+  node 168 @8/31 box 1056,4186 100x71 wide 100 lines 2 | NestedLoops | Nested Loops | (Left Semi Join) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 169 @9/31 box 1224,4186 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0
+  node 170 @9/32 box 1293,4319 46x56 wide 46 lines 2 | Filter | Filter |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 171 @10/32 box 1469,4319 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0.01 io 0 dur 0 cpu 0 toggle
+  node 172 @11/32 box 1611,4319 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 173 @12/32 box 1827,4319 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 174 @13/32 box 2031,4319 46x56 wide 46 lines 2 | Filter | Filter |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 175 @14/32 box 2193,4319 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 176 @15/32 box 2358,4319 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.337 io 0 dur 0 cpu 0
+  node 177 @13/33 box 1986,4452 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 0.044 io 0 dur 0 cpu 0 warnings 1
+  node 178 @5/32 box 630,4319 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 179 @6/32 box 756,4319 100x71 wide 100 lines 2 | NestedLoops | Nested Loops | (Left Semi Join) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 180 @7/32 box 912,4319 46x56 wide 46 lines 2 | Filter | Filter |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 181 @8/32 box 1062,4319 88x56 wide 88 lines 2 | ConstantScan | Constant Scan |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0
+  node 182 @7/33 box 885,4452 100x71 wide 100 lines 2 | NestedLoops | Nested Loops | (Left Semi Join) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 183 @8/33 box 1014,4452 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.001 io 0 dur 0 cpu 0
+  node 184 @8/34 box 1083,4585 46x56 wide 46 lines 2 | Filter | Filter |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 185 @9/34 box 1298,4585 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0.005 io 0 dur 0 cpu 0 toggle
+  node 186 @10/34 box 1440,4585 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 187 @11/34 box 1617,4585 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 188 @12/34 box 1845,4585 46x56 wide 46 lines 2 | Filter | Filter |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 189 @13/34 box 2007,4585 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 190 @14/34 box 2148,4585 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.337 io 0 dur 0 cpu 0
+  node 191 @12/35 box 1800,4718 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 0.024 io 0 dur 0 cpu 0 warnings 1
+  node 192 @4/35 box 522,4718 46x56 wide 46 lines 2 | Filter | Filter |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 193 @5/35 box 659,4718 36x56 wide 36 lines 2 | UDX | UDX |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 194 @6/35 box 759,4718 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 195 @7/35 box 894,4718 82x71 wide 82 lines 2 | NestedLoops | Nested Loops | (Inner Join) |  | 0 ms | 0 ms |  | cost 0.23 io 0 dur 0 cpu 0 toggle
+  node 196 @8/35 box 1059,4718 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 197 @9/35 box 1224,4718 184x71 wide 184 lines 2 | TableValuedFunction | Table-valued function | [XML Reader with XPath filter] |  | 0 ms | 0 ms |  | cost 0.168 io 0 dur 0 cpu 0 warnings 1
+  node 198 @8/36 box 1038,4851 136x71 wide 136 lines 2 | TableValuedFunction | Table-valued function | [XML Reader] |  | 0 ms | 0 ms |  | cost 34.613 io 0 dur 0 cpu 0 warnings 1
+  arrow 125 width 1 rows 0 [0] [] div -3 tip 1513,2696 shaft 1519 end 1632,2977 bend 1531..1599 route 1632,2977 1599,2977 1531,2696 1519,2696 skew covered toggle 1527.198,2765
+  arrow 151 width 1 rows 0 [0] [] div 0 tip 1342,3243 shaft 1348 end 1461,3805 bend 1364..1428 route 1461,3805 1428,3805 1364,3243 1348,3243 covered toggle 1351.358,3312
+  arrow 152 width 1 rows 0 [0] [] div -3 tip 1513,3805 shaft 1519 end 1632,3805 bend 1519..1519 route 1632,3805 1519,3805 skew
+  arrow 153 width 1 rows 0 [0] [] div -3 tip 1684,3805 shaft 1690 end 1842,3805 bend 1690..1690 route 1842,3805 1690,3805 skew
+  arrow 116 width 1 rows 1 [1] [9 B] div 0 tip 1894,2696 shaft 1900 end 2028,2696 bend 1900..1900 route 2028,2696 1900,2696
+  arrow 168 width 1 rows 7 [7] [63 B] div 0 tip 961,4071 shaft 967 end 1080,4204 bend 979..1065 route 1080,4204 1065,4204 979,4071 967,4071 covered toggle 1012.816,4155
+  arrow 170 width 1 rows 7 [7] [63 B] div 0 tip 1132,4204 shaft 1138 end 1290,4337 bend 1154..1218 route 1290,4337 1218,4337 1154,4204 1138,4204 covered toggle 1173.921,4288
+  arrow 182 width 1 rows 8 [8] [72 B] div 0 tip 832,4337 shaft 838 end 909,4470 bend 850..894 route 909,4470 894,4470 850,4337 838,4337 covered toggle 857.289,4421
+  arrow 184 width 1 rows 8 [8] [72 B] div 0 tip 961,4470 shaft 967 end 1080,4603 bend 979..1008 route 1080,4603 1008,4603 979,4470 967,4470 covered toggle 976.816,4554
+  arrow 0 width 2 rows 20 [20] [86.6 KB] div 0 tip 55,36 shaft 61 end 131,36 bend 61..61 route 131,36 61,36
+  arrow 1 width 2 rows 20 [20] [86.6 KB] div 0 tip 183,36 shaft 189 end 259,36 bend 189..189 route 259,36 189,36
+  arrow 2 width 2 rows 20 [20] [86.6 KB] div 0 tip 311,36 shaft 317 end 387,36 bend 317..317 route 387,36 317,36
+  arrow 3 width 2 rows 20 [20] [86.6 KB] div 0 tip 439,36 shaft 445 end 519,36 bend 445..445 route 519,36 445,36 covered
+  arrow 4 width 2 rows 20 [20] [86.6 KB] div 0 tip 571,36 shaft 577 end 651,36 bend 577..577 route 651,36 577,36 covered
+  arrow 5 width 2 rows 20 [20] [86.58 KB] div 0 tip 703,36 shaft 709 end 780,36 bend 709..709 route 780,36 709,36 covered
+  arrow 6 width 2 rows 20 [20] [85.57 KB] div 0 tip 832,36 shaft 838 end 909,36 bend 838..838 route 909,36 838,36 covered
+  arrow 7 width 2 rows 20 [20] [83.57 KB] div 0 tip 961,36 shaft 967 end 1080,36 bend 967..967 route 1080,36 967,36 covered
+  arrow 8 width 2 rows 20 [20] [83.48 KB] div 0 tip 1132,36 shaft 1138 end 1290,36 bend 1138..1138 route 1290,36 1138,36 covered
+  arrow 9 width 2 rows 20 [20] [83.4 KB] div 0 tip 1342,36 shaft 1348 end 1461,36 bend 1348..1348 route 1461,36 1348,36 covered
+  arrow 10 width 2 rows 20 [20] [83.16 KB] div 0 tip 1513,36 shaft 1519 end 1632,36 bend 1519..1519 route 1632,36 1519,36 covered
+  arrow 11 width 2 rows 20 [20] [82.93 KB] div 0 tip 1684,36 shaft 1690 end 1842,36 bend 1690..1690 route 1842,36 1690,36 covered
+  arrow 12 width 2 rows 20 [20] [82.85 KB] div 0 tip 1894,36 shaft 1900 end 2028,36 bend 1900..1900 route 2028,36 1900,36 covered
+  arrow 13 width 2 rows 20 [20] [82.66 KB] div 0 tip 2080,36 shaft 2086 end 2214,36 bend 2086..2086 route 2214,36 2086,36 covered
+  arrow 14 width 2 rows 20 [20] [81.64 KB] div 0 tip 2266,36 shaft 2272 end 2424,36 bend 2272..2272 route 2424,36 2272,36 covered
+  arrow 15 width 2 rows 20 [20] [81.48 KB] div 0 tip 2476,36 shaft 2482 end 2634,36 bend 2482..2482 route 2634,36 2482,36 covered
+  arrow 67 width 2 rows 20 [20] [300 B] div 0 tip 2476,36 shaft 2482 end 2634,1100 bend 2494..2613 route 2634,1100 2613,1100 2494,36 2482,36 toggle 2482.395,120
+  arrow 68 width 2 rows 20 [20] [157.13 KB] div -1 tip 2686,1100 shaft 2692 end 2844,1100 bend 2692..2692 route 2844,1100 2692,1100 skew
+  arrow 70 width 2 rows 20 [20] [26.66 KB] div 0 tip 3106,1100 shaft 3112 end 3264,1100 bend 3112..3112 route 3264,1100 3112,1100 covered
+  arrow 71 width 2 rows 20 [20] [26.66 KB] div 0 tip 3316,1100 shaft 3322 end 3474,1100 bend 3322..3322 route 3474,1100 3322,1100
+  arrow 72 width 2 rows 20 [20] [9 KB] div 0 tip 3526,1100 shaft 3532 end 3708,1100 bend 3532..3532 route 3708,1100 3532,1100
+  arrow 74 width 2 rows 20 [20] [1.19 KB] div 0 tip 2266,36 shaft 2272 end 2424,1366 bend 2284..2403 route 2424,1366 2403,1366 2284,36 2272,36 toggle 2270.516,120
+  arrow 75 width 2 rows 20 [20] [157.13 KB] div -1 tip 2476,1366 shaft 2482 end 2634,1366 bend 2482..2482 route 2634,1366 2482,1366 skew
+  arrow 77 width 2 rows 20 [20] [26.66 KB] div 0 tip 2896,1366 shaft 2902 end 3054,1366 bend 2902..2902 route 3054,1366 2902,1366 covered
+  arrow 78 width 2 rows 20 [20] [26.66 KB] div 0 tip 3106,1366 shaft 3112 end 3264,1366 bend 3112..3112 route 3264,1366 3112,1366
+  arrow 79 width 2 rows 20 [20] [9 KB] div 0 tip 3316,1366 shaft 3322 end 3474,1366 bend 3322..3322 route 3474,1366 3322,1366
+  arrow 81 width 2 rows 20 [20] [340 B] div 0 tip 2080,36 shaft 2086 end 2214,1632 bend 2098..2193 route 2214,1632 2193,1632 2098,36 2086,36 toggle 2082,120
+  arrow 82 width 2 rows 20 [20] [157.13 KB] div -1 tip 2266,1632 shaft 2272 end 2424,1632 bend 2272..2272 route 2424,1632 2272,1632 skew
+  arrow 84 width 2 rows 20 [20] [26.66 KB] div 0 tip 2686,1632 shaft 2692 end 2844,1632 bend 2692..2692 route 2844,1632 2692,1632 covered
+  arrow 85 width 2 rows 20 [20] [26.66 KB] div 0 tip 2896,1632 shaft 2902 end 3054,1632 bend 2902..2902 route 3054,1632 2902,1632
+  arrow 86 width 2 rows 20 [20] [9 KB] div 0 tip 3106,1632 shaft 3112 end 3264,1632 bend 3112..3112 route 3264,1632 3112,1632
+  arrow 88 width 2 rows 20 [20] [220 B] div 0 tip 1894,36 shaft 1900 end 2028,1898 bend 1912..2007 route 2028,1898 2007,1898 1912,36 1900,36 toggle 1895.286,120
+  arrow 89 width 2 rows 20 [20] [157.13 KB] div -1 tip 2080,1898 shaft 2086 end 2214,1898 bend 2086..2086 route 2214,1898 2086,1898 skew
+  arrow 91 width 2 rows 20 [20] [26.66 KB] div 0 tip 2476,1898 shaft 2482 end 2634,1898 bend 2482..2482 route 2634,1898 2482,1898 covered
+  arrow 92 width 2 rows 20 [20] [26.66 KB] div 0 tip 2686,1898 shaft 2692 end 2844,1898 bend 2692..2692 route 2844,1898 2692,1898
+  arrow 93 width 2 rows 20 [20] [9 KB] div 0 tip 2896,1898 shaft 2902 end 3054,1898 bend 2902..2902 route 3054,1898 2902,1898
+  arrow 95 width 2 rows 20 [20] [420 B] div 0 tip 1684,36 shaft 1690 end 1842,2164 bend 1702..1821 route 1842,2164 1821,2164 1702,36 1690,36 toggle 1685.697,120
+  arrow 96 width 2 rows 20 [20] [157.13 KB] div -1 tip 1894,2164 shaft 1900 end 2028,2164 bend 1900..1900 route 2028,2164 1900,2164 skew
+  arrow 98 width 2 rows 20 [20] [26.66 KB] div 0 tip 2266,2164 shaft 2272 end 2424,2164 bend 2272..2272 route 2424,2164 2272,2164 covered
+  arrow 99 width 2 rows 20 [20] [26.66 KB] div 0 tip 2476,2164 shaft 2482 end 2634,2164 bend 2482..2482 route 2634,2164 2482,2164
+  arrow 100 width 2 rows 20 [20] [9 KB] div 0 tip 2686,2164 shaft 2692 end 2844,2164 bend 2692..2692 route 2844,2164 2692,2164
+  arrow 102 width 2 rows 20 [20] [420 B] div 0 tip 1513,36 shaft 1519 end 1632,2430 bend 1531..1611 route 1632,2430 1611,2430 1531,36 1519,36 toggle 1512.807,120
+  arrow 103 width 2 rows 20 [20] [157.13 KB] div -1 tip 1684,2430 shaft 1690 end 1842,2430 bend 1690..1690 route 1842,2430 1690,2430 skew
+  arrow 105 width 2 rows 20 [20] [26.66 KB] div 0 tip 2080,2430 shaft 2086 end 2214,2430 bend 2086..2086 route 2214,2430 2086,2430 covered
+  arrow 106 width 2 rows 20 [20] [26.66 KB] div 0 tip 2266,2430 shaft 2272 end 2424,2430 bend 2272..2272 route 2424,2430 2272,2430
+  arrow 107 width 2 rows 20 [20] [9 KB] div 0 tip 2476,2430 shaft 2482 end 2634,2430 bend 2482..2482 route 2634,2430 2482,2430
+  arrow 109 width 2 rows 20 [20] [220 B] div 0 tip 1342,36 shaft 1348 end 1461,2563 bend 1360..1440 route 1461,2563 1440,2563 1360,36 1348,36 toggle 1341.659,120
+  arrow 110 width 2 rows 20 [20] [300 B] div 0 tip 1513,2563 shaft 1519 end 1632,2563 bend 1519..1519 route 1632,2563 1519,2563
+  arrow 112 width 2 rows 20 [20] [220 B] div 0 tip 1132,36 shaft 1138 end 1290,2696 bend 1150..1269 route 1290,2696 1269,2696 1150,36 1138,36 toggle 1132.758,120
+  arrow 113 width 2 rows 20 [20] [80.1 KB] div -1 tip 1342,2696 shaft 1348 end 1461,2696 bend 1348..1348 route 1461,2696 1348,2696 skew
+  arrow 114 width 2 rows 20 [20] [80.1 KB] div -1 tip 1513,2696 shaft 1519 end 1632,2696 bend 1519..1519 route 1632,2696 1519,2696 skew
+  arrow 115 width 2 rows 20 [20] [180 B] div 0 tip 1684,2696 shaft 1690 end 1842,2696 bend 1690..1690 route 1842,2696 1690,2696 covered
+  arrow 117 width 2 rows 20 [20] [245.96 KB] div -1 tip 1684,2696 shaft 1690 end 1842,2829 bend 1702..1812 route 1842,2829 1812,2829 1702,2696 1690,2696 skew toggle 1750.474,2780
+  arrow 118 width 2 rows 20 [20] [245.96 KB] div -1 tip 1894,2829 shaft 1900 end 2028,2829 bend 1900..1900 route 2028,2829 1900,2829 skew
+  arrow 119 width 2 rows 20 [20] [244.67 KB] div -1 tip 2080,2829 shaft 2086 end 2214,2829 bend 2086..2086 route 2214,2829 2086,2829 skew
+  arrow 121 width 2 rows 20 [20] [26.66 KB] div 0 tip 2476,2829 shaft 2482 end 2634,2829 bend 2482..2482 route 2634,2829 2482,2829 covered
+  arrow 122 width 2 rows 20 [20] [26.66 KB] div 0 tip 2686,2829 shaft 2692 end 2844,2829 bend 2692..2692 route 2844,2829 2692,2829
+  arrow 123 width 2 rows 20 [20] [9 KB] div 0 tip 2896,2829 shaft 2902 end 3054,2829 bend 2902..2902 route 3054,2829 2902,2829
+  arrow 126 width 2 rows 20 [20] [245.96 KB] div -1 tip 1684,2977 shaft 1690 end 1842,2977 bend 1690..1690 route 1842,2977 1690,2977 skew covered
+  arrow 127 width 2 rows 20 [20] [180 B] div 0 tip 1684,2977 shaft 1690 end 1842,3110 bend 1702..1821 route 1842,3110 1821,3110 1702,2977 1690,2977
+  arrow 128 width 2 rows 20 [20] [2.17 KB] div 0 tip 961,36 shaft 967 end 1080,3243 bend 979..1059 route 1080,3243 1059,3243 979,36 967,36 toggle 960.095,120
+  arrow 129 width 2 rows 20 [20] [2.17 KB] div 0 tip 1132,3243 shaft 1138 end 1290,3243 bend 1138..1138 route 1290,3243 1138,3243
+  arrow 130 width 2 rows 20 [20] [2.17 KB] div 0 tip 1342,3243 shaft 1348 end 1461,3243 bend 1348..1348 route 1461,3243 1348,3243
+  arrow 131 width 2 rows 20 [20] [160.02 KB] div -3 tip 1513,3243 shaft 1519 end 1632,3243 bend 1519..1519 route 1632,3243 1519,3243 skew
+  arrow 132 width 2 rows 20 [20] [245.96 KB] div -1 tip 1684,3243 shaft 1690 end 1842,3243 bend 1690..1690 route 1842,3243 1690,3243 skew covered
+  arrow 133 width 2 rows 20 [20] [245.96 KB] div -1 tip 1894,3243 shaft 1900 end 2028,3243 bend 1900..1900 route 2028,3243 1900,3243 skew
+  arrow 134 width 2 rows 20 [20] [180 B] div 0 tip 2080,3243 shaft 2086 end 2214,3243 bend 2086..2086 route 2214,3243 2086,3243 covered
+  arrow 135 width 2 rows 20 [20] [245.96 KB] div -1 tip 2080,3243 shaft 2086 end 2214,3391 bend 2098..2190 route 2214,3391 2190,3391 2098,3243 2086,3243 skew toggle 2129.216,3327
+  arrow 136 width 2 rows 20 [20] [244.67 KB] div -1 tip 2266,3391 shaft 2272 end 2424,3391 bend 2272..2272 route 2424,3391 2272,3391 skew
+  arrow 138 width 2 rows 20 [20] [26.66 KB] div 0 tip 2686,3391 shaft 2692 end 2844,3391 bend 2692..2692 route 2844,3391 2692,3391 covered
+  arrow 139 width 2 rows 20 [20] [26.66 KB] div 0 tip 2896,3391 shaft 2902 end 3054,3391 bend 2902..2902 route 3054,3391 2902,3391
+  arrow 140 width 2 rows 20 [20] [9 KB] div 0 tip 3106,3391 shaft 3112 end 3264,3391 bend 3112..3112 route 3264,3391 3112,3391
+  arrow 142 width 2 rows 20 [20] [80.1 KB] div -3 tip 1684,3243 shaft 1690 end 1842,3657 bend 1702..1821 route 1842,3657 1821,3657 1702,3243 1690,3243 skew toggle 1705.145,3327
+  arrow 143 width 2 rows 20 [20] [245.96 KB] div -1 tip 1894,3657 shaft 1900 end 2028,3657 bend 1900..1900 route 2028,3657 1900,3657 skew
+  arrow 144 width 2 rows 20 [20] [245.96 KB] div -1 tip 2080,3657 shaft 2086 end 2214,3657 bend 2086..2086 route 2214,3657 2086,3657 skew
+  arrow 145 width 2 rows 20 [20] [244.67 KB] div -1 tip 2266,3657 shaft 2272 end 2424,3657 bend 2272..2272 route 2424,3657 2272,3657 skew
+  arrow 147 width 2 rows 20 [20] [26.66 KB] div 0 tip 2686,3657 shaft 2692 end 2844,3657 bend 2692..2692 route 2844,3657 2692,3657 covered
+  arrow 148 width 2 rows 20 [20] [26.66 KB] div 0 tip 2896,3657 shaft 2902 end 3054,3657 bend 2902..2902 route 3054,3657 2902,3657
+  arrow 149 width 2 rows 20 [20] [9 KB] div 0 tip 3106,3657 shaft 3112 end 3264,3657 bend 3112..3112 route 3264,3657 3112,3657
+  arrow 154 width 2 rows 20 [20] [245.96 KB] div -1 tip 1894,3805 shaft 1900 end 2028,3805 bend 1900..1900 route 2028,3805 1900,3805 skew covered
+  arrow 155 width 2 rows 20 [20] [180 B] div -1 tip 1894,3805 shaft 1900 end 2028,3938 bend 1912..2007 route 2028,3938 2007,3938 1912,3805 1900,3805 skew toggle 1951,3889
+  arrow 156 width 2 rows 20 [20] [180 B] div 0 tip 2080,3938 shaft 2086 end 2214,3938 bend 2086..2086 route 2214,3938 2086,3938
+  arrow 157 width 2 rows 20 [20] [245.96 KB] div -1 tip 2266,3938 shaft 2272 end 2424,3938 bend 2272..2272 route 2424,3938 2272,3938 skew
+  arrow 158 width 2 rows 20 [20] [1.19 KB] div 0 tip 832,36 shaft 838 end 909,3391 bend 850..888 route 909,3391 888,3391 850,36 838,36 toggle 829.951,120
+  arrow 159 width 2 rows 20 [20] [78.34 KB] div 0 tip 961,3391 shaft 967 end 1080,3391 bend 967..967 route 1080,3391 967,3391
+  arrow 160 width 2 rows 20 [20] [180 B] div 0 tip 1132,3391 shaft 1138 end 1290,3391 bend 1138..1138 route 1290,3391 1138,3391 covered
+  arrow 161 width 2 rows 20 [20] [96 KB] div 0 tip 1132,3391 shaft 1138 end 1290,3938 bend 1150..1266 route 1290,3938 1266,3938 1150,3391 1138,3391 toggle 1146.814,3475
+  arrow 162 width 2 rows 20 [20] [87.17 KB] div 0 tip 1342,3938 shaft 1348 end 1461,3938 bend 1348..1348 route 1461,3938 1348,3938
+  arrow 164 width 2 rows 20 [20] [180 B] div 0 tip 703,36 shaft 709 end 780,4071 bend 721..759 route 780,4071 759,4071 721,36 709,36 toggle 700.791,120
+  arrow 165 width 2 rows 20 [20] [180 B] div 0 tip 832,4071 shaft 838 end 909,4071 bend 838..838 route 909,4071 838,4071
+  arrow 166 width 2 rows 20 [20] [180 B] div 0 tip 961,4071 shaft 967 end 1080,4071 bend 967..967 route 1080,4071 967,4071
+  arrow 167 width 2 rows 20 [20] [180 B] div 0 tip 1132,4071 shaft 1138 end 1290,4071 bend 1138..1138 route 1290,4071 1138,4071
+  arrow 169 width 2 rows 20 [20] [9 KB] div 0 tip 1132,4204 shaft 1138 end 1290,4204 bend 1138..1138 route 1290,4204 1138,4204
+  arrow 171 width 2 rows 20 [20] [78.5 KB] div -1 tip 1342,4337 shaft 1348 end 1461,4337 bend 1348..1348 route 1461,4337 1348,4337 skew
+  arrow 174 width 2 rows 20 [20] [26.66 KB] div 0 tip 1894,4337 shaft 1900 end 2028,4337 bend 1900..1900 route 2028,4337 1900,4337 covered
+  arrow 175 width 2 rows 20 [20] [26.66 KB] div -1 tip 2080,4337 shaft 2086 end 2214,4337 bend 2086..2086 route 2214,4337 2086,4337 skew
+  arrow 176 width 2 rows 20 [20] [9 KB] div -1 tip 2266,4337 shaft 2272 end 2424,4337 bend 2272..2272 route 2424,4337 2272,4337 skew
+  arrow 178 width 2 rows 20 [20] [180 B] div 0 tip 571,36 shaft 577 end 651,4337 bend 589..618 route 651,4337 618,4337 589,36 577,36 toggle 568.566,120
+  arrow 179 width 2 rows 20 [20] [180 B] div 0 tip 703,4337 shaft 709 end 780,4337 bend 709..709 route 780,4337 709,4337
+  arrow 180 width 2 rows 20 [20] [180 B] div 0 tip 832,4337 shaft 838 end 909,4337 bend 838..838 route 909,4337 838,4337
+  arrow 181 width 2 rows 20 [20] [180 B] div 0 tip 961,4337 shaft 967 end 1080,4337 bend 967..967 route 1080,4337 967,4337
+  arrow 183 width 2 rows 20 [20] [9 KB] div 0 tip 961,4470 shaft 967 end 1080,4470 bend 967..967 route 1080,4470 967,4470
+  arrow 185 width 2 rows 20 [20] [157.21 KB] div 0 tip 1132,4603 shaft 1138 end 1290,4603 bend 1138..1138 route 1290,4603 1138,4603
+  arrow 188 width 2 rows 20 [20] [26.66 KB] div 0 tip 1684,4603 shaft 1690 end 1842,4603 bend 1690..1690 route 1842,4603 1690,4603 covered
+  arrow 189 width 2 rows 20 [20] [26.66 KB] div -1 tip 1894,4603 shaft 1900 end 2028,4603 bend 1900..1900 route 2028,4603 1900,4603 skew
+  arrow 190 width 2 rows 20 [20] [9 KB] div -1 tip 2080,4603 shaft 2086 end 2214,4603 bend 2086..2086 route 2214,4603 2086,4603 skew
+  arrow 192 width 2 rows 20 [20] [78.81 KB] div 0 tip 439,36 shaft 445 end 519,4736 bend 457..486 route 519,4736 486,4736 457,36 445,36 toggle 436.518,120
+  arrow 193 width 2 rows 20 [20] [78.81 KB] div 0 tip 571,4736 shaft 577 end 651,4736 bend 577..577 route 651,4736 577,4736
+  arrow 196 width 2 rows 20 [20] [26.66 KB] div -2 tip 961,4736 shaft 967 end 1080,4736 bend 967..967 route 1080,4736 967,4736 skew covered
+  arrow 197 width 2 rows 20 [20] [9 KB] div -2 tip 1132,4736 shaft 1138 end 1290,4736 bend 1138..1138 route 1290,4736 1138,4736 skew
+  arrow 69 width 2 rows 40 [40] [524.8 KB] div -1 tip 2896,1100 shaft 2902 end 3054,1100 bend 2902..2902 route 3054,1100 2902,1100 skew
+  arrow 73 width 2 rows 40 [40] [489.49 KB] div -2 tip 3106,1100 shaft 3112 end 3264,1233 bend 3124..3243 route 3264,1233 3243,1233 3124,1100 3112,1100 skew
+  arrow 76 width 2 rows 40 [40] [524.8 KB] div -1 tip 2686,1366 shaft 2692 end 2844,1366 bend 2692..2692 route 2844,1366 2692,1366 skew
+  arrow 80 width 2 rows 40 [40] [489.49 KB] div -2 tip 2896,1366 shaft 2902 end 3054,1499 bend 2914..3033 route 3054,1499 3033,1499 2914,1366 2902,1366 skew
+  arrow 83 width 2 rows 40 [40] [524.8 KB] div -1 tip 2476,1632 shaft 2482 end 2634,1632 bend 2482..2482 route 2634,1632 2482,1632 skew
+  arrow 87 width 2 rows 40 [40] [489.49 KB] div -2 tip 2686,1632 shaft 2692 end 2844,1765 bend 2704..2823 route 2844,1765 2823,1765 2704,1632 2692,1632 skew
+  arrow 90 width 2 rows 40 [40] [524.8 KB] div -1 tip 2266,1898 shaft 2272 end 2424,1898 bend 2272..2272 route 2424,1898 2272,1898 skew
+  arrow 94 width 2 rows 40 [40] [489.49 KB] div -2 tip 2476,1898 shaft 2482 end 2634,2031 bend 2494..2613 route 2634,2031 2613,2031 2494,1898 2482,1898 skew
+  arrow 97 width 2 rows 40 [40] [524.8 KB] div -1 tip 2080,2164 shaft 2086 end 2214,2164 bend 2086..2086 route 2214,2164 2086,2164 skew
+  arrow 101 width 2 rows 40 [40] [489.49 KB] div -2 tip 2266,2164 shaft 2272 end 2424,2297 bend 2284..2403 route 2424,2297 2403,2297 2284,2164 2272,2164 skew
+  arrow 104 width 2 rows 40 [40] [524.8 KB] div -1 tip 1894,2430 shaft 1900 end 2028,2430 bend 1900..1900 route 2028,2430 1900,2430 skew
+  arrow 108 width 2 rows 40 [40] [489.49 KB] div -2 tip 2080,2430 shaft 2086 end 2214,2563 bend 2098..2193 route 2214,2563 2193,2563 2098,2430 2086,2430 skew
+  arrow 120 width 2 rows 40 [40] [524.8 KB] div -1 tip 2266,2829 shaft 2272 end 2424,2829 bend 2272..2272 route 2424,2829 2272,2829 skew
+  arrow 124 width 2 rows 40 [40] [489.49 KB] div -2 tip 2476,2829 shaft 2482 end 2634,2977 bend 2494..2613 route 2634,2977 2613,2977 2494,2829 2482,2829 skew
+  arrow 137 width 2 rows 40 [40] [524.8 KB] div -1 tip 2476,3391 shaft 2482 end 2634,3391 bend 2482..2482 route 2634,3391 2482,3391 skew
+  arrow 141 width 2 rows 40 [40] [489.49 KB] div -2 tip 2686,3391 shaft 2692 end 2844,3524 bend 2704..2823 route 2844,3524 2823,3524 2704,3391 2692,3391 skew
+  arrow 146 width 2 rows 40 [40] [524.8 KB] div -1 tip 2476,3657 shaft 2482 end 2634,3657 bend 2482..2482 route 2634,3657 2482,3657 skew
+  arrow 150 width 2 rows 40 [40] [489.49 KB] div -2 tip 2686,3657 shaft 2692 end 2844,3805 bend 2704..2823 route 2844,3805 2823,3805 2704,3657 2692,3657 skew
+  arrow 172 width 2 rows 40 [40] [542.5 KB] div 0 tip 1513,4337 shaft 1519 end 1632,4337 bend 1519..1519 route 1632,4337 1519,4337
+  arrow 173 width 2 rows 40 [40] [524.8 KB] div 0 tip 1684,4337 shaft 1690 end 1842,4337 bend 1690..1690 route 1842,4337 1690,4337
+  arrow 177 width 2 rows 40 [40] [489.49 KB] div -2 tip 1894,4337 shaft 1900 end 2028,4470 bend 1912..2007 route 2028,4470 2007,4470 1912,4337 1900,4337 skew
+  arrow 186 width 2 rows 40 [40] [542.5 KB] div 0 tip 1342,4603 shaft 1348 end 1461,4603 bend 1348..1348 route 1461,4603 1348,4603
+  arrow 187 width 2 rows 40 [40] [524.8 KB] div 0 tip 1513,4603 shaft 1519 end 1632,4603 bend 1519..1519 route 1632,4603 1519,4603
+  arrow 191 width 2 rows 40 [40] [489.49 KB] div -1 tip 1684,4603 shaft 1690 end 1842,4736 bend 1702..1821 route 1842,4736 1821,4736 1702,4603 1690,4603 skew
+  arrow 194 width 2 rows 40 [40] [873.36 KB] div -3 tip 703,4736 shaft 709 end 780,4736 bend 709..709 route 780,4736 709,4736 skew
+  arrow 195 width 2 rows 40 [40] [855.2 KB] div -3 tip 832,4736 shaft 838 end 909,4736 bend 838..838 route 909,4736 838,4736 skew
+  arrow 198 width 2 rows 40 [40] [819.88 KB] div -3 tip 961,4736 shaft 967 end 1080,4869 bend 979..1053 route 1080,4869 1053,4869 979,4736 967,4736 skew
+  arrow 111 width 3 rows 200 [200] [1.76 KB] div -1 tip 1684,2563 shaft 1691 end 1842,2563 bend 1691..1691 route 1842,2563 1691,2563 skew
+  arrow 163 width 3 rows 200 [200] [871.68 KB] div -1 tip 1513,3938 shaft 1520 end 1632,3938 bend 1520..1520 route 1632,3938 1520,3938 skew
+  arrow 16 width 4 rows 272 [272] [1.08 MB] div 1 tip 2686,36 shaft 2694 end 2844,36 bend 2694..2694 route 2844,36 2694,36 skew
+  arrow 17 width 4 rows 272 [272] [2.23 MB] div 1 tip 2896,36 shaft 2904 end 3054,36 bend 2904..2904 route 3054,36 2904,36 skew covered
+  arrow 18 width 4 rows 272 [272] [2.23 MB] div 1 tip 3106,36 shaft 3114 end 3264,36 bend 3114..3114 route 3264,36 3114,36 skew covered
+  arrow 19 width 4 rows 272 [272] [2.23 MB] div 1 tip 3316,36 shaft 3324 end 3474,36 bend 3324..3324 route 3474,36 3324,36 skew covered
+  arrow 20 width 4 rows 272 [272] [2.23 MB] div 1 tip 3526,36 shaft 3534 end 3708,36 bend 3534..3534 route 3708,36 3534,36 skew covered
+  arrow 21 width 4 rows 272 [272] [2.23 MB] div 1 tip 3760,36 shaft 3768 end 3966,36 bend 3768..3768 route 3966,36 3768,36 skew covered
+  arrow 22 width 4 rows 272 [272] [1.18 MB] div 1 tip 4018,36 shaft 4026 end 4224,36 bend 4026..4026 route 4224,36 4026,36 skew
+  arrow 23 width 4 rows 272 [272] [126.7 KB] div 1 tip 4276,36 shaft 4284 end 4482,36 bend 4284..4284 route 4482,36 4284,36 skew covered
+  arrow 24 width 4 rows 272 [272] [6.11 KB] div 1 tip 4534,36 shaft 4542 end 4740,36 bend 4542..4542 route 4740,36 4542,36 skew covered
+  arrow 25 width 4 rows 272 [272] [6.11 KB] div 1 tip 4792,36 shaft 4800 end 4935,36 bend 4800..4800 route 4935,36 4800,36 skew
+  arrow 30 width 4 rows 272 [272] [124.84 KB] [3,536] div 1 tip 4534,36 shaft 4542 end 4740,169 bend 4554..4687 route 4740,169 4687,169 4554,36 4542,36 skew
+  arrow 31 width 4 rows 272 [272] [1.06 MB] div 1 tip 4276,36 shaft 4284 end 4482,302 bend 4296..4455 route 4482,302 4455,302 4296,36 4284,36 skew toggle 4324.211,120
+  arrow 32 width 4 rows 272 [272] [1.06 MB] div 1 tip 4534,302 shaft 4542 end 4740,302 bend 4542..4542 route 4740,302 4542,302 skew
+  arrow 33 width 4 rows 272 [272] [2.92 KB] div 1 tip 3760,36 shaft 3768 end 3966,435 bend 3780..3939 route 3966,435 3939,435 3780,36 3768,36 skew toggle 3791.474,120
+  arrow 34 width 4 rows 272 [272] [2.92 KB] div 1 tip 4018,435 shaft 4026 end 4224,435 bend 4026..4026 route 4224,435 4026,435 skew
+  arrow 35 width 4 rows 272 [272] [2.92 KB] div 1 tip 4276,435 shaft 4284 end 4482,435 bend 4284..4284 route 4482,435 4284,435 skew
+  arrow 47 width 4 rows 272 [272] [3.98 KB] div 1 tip 3526,36 shaft 3534 end 3708,568 bend 3546..3675 route 3708,568 3675,568 3546,36 3534,36 skew toggle 3544.368,120
+  arrow 48 width 4 rows 272 [272] [3.13 MB] div 1 tip 3760,568 shaft 3768 end 3966,568 bend 3768..3768 route 3966,568 3768,568 skew
+  arrow 49 width 4 rows 272 [272] [3.25 MB] div 1 tip 4018,568 shaft 4026 end 4224,568 bend 4026..4026 route 4224,568 4026,568 skew
+  arrow 51 width 4 rows 272 [272] [3.25 MB] div 1 tip 4276,568 shaft 4284 end 4482,568 bend 4284..4284 route 4482,568 4284,568 skew
+  arrow 52 width 4 rows 272 [272] [2.92 KB] div 1 tip 3316,36 shaft 3324 end 3474,701 bend 3336..3447 route 3474,701 3447,701 3336,36 3324,36 skew toggle 3328.021,120
+  arrow 53 width 4 rows 272 [272] [3.13 MB] div 1 tip 3526,701 shaft 3534 end 3708,701 bend 3534..3534 route 3708,701 3534,701 skew
+  arrow 54 width 4 rows 272 [272] [3.37 MB] div 1 tip 3760,701 shaft 3768 end 3966,701 bend 3768..3768 route 3966,701 3768,701 skew
+  arrow 56 width 4 rows 272 [272] [3.37 MB] [1,904] div 1 tip 4018,701 shaft 4026 end 4224,701 bend 4026..4026 route 4224,701 4026,701 skew
+  arrow 57 width 4 rows 272 [272] [2.92 KB] div 1 tip 3106,36 shaft 3114 end 3264,834 bend 3126..3237 route 3264,834 3237,834 3126,36 3114,36 skew toggle 3115.684,120
+  arrow 58 width 4 rows 272 [272] [3.13 MB] div 1 tip 3316,834 shaft 3324 end 3474,834 bend 3324..3324 route 3474,834 3324,834 skew
+  arrow 59 width 4 rows 272 [272] [3.37 MB] div 1 tip 3526,834 shaft 3534 end 3708,834 bend 3534..3534 route 3708,834 3534,834 skew
+  arrow 61 width 4 rows 272 [272] [3.37 MB] [3,264] div 1 tip 3760,834 shaft 3768 end 3966,834 bend 3768..3768 route 3966,834 3768,834 skew
+  arrow 62 width 4 rows 272 [272] [16.2 KB] div 1 tip 2896,36 shaft 2904 end 3054,967 bend 2916..3027 route 3054,967 3027,967 2916,36 2904,36 skew toggle 2904.015,120
+  arrow 63 width 4 rows 272 [272] [2.09 MB] div 1 tip 3106,967 shaft 3114 end 3264,967 bend 3114..3114 route 3264,967 3114,967 skew
+  arrow 64 width 4 rows 272 [272] [2.32 MB] div 1 tip 3316,967 shaft 3324 end 3474,967 bend 3324..3324 route 3474,967 3324,967 skew
+  arrow 66 width 4 rows 272 [272] [2.32 MB] [2,176] div 1 tip 3526,967 shaft 3534 end 3708,967 bend 3534..3534 route 3708,967 3534,967 skew
+  arrow 28 width 5 rows 1336 [1,336] [19.57 KB] [19,820] div 1 tip 5290,36 shaft 5299 end 5463,36 bend 5299..5299 route 5463,36 5299,36 covered
+  arrow 26 width 5 rows 1426 [1,426] [26.46 KB] div 1 tip 4987,36 shaft 4996 end 5067,36 bend 4996..4996 route 5067,36 4996,36 skew
+  arrow 27 width 5 rows 1426 [1,426] [26.46 KB] div 1 tip 5119,36 shaft 5128 end 5238,36 bend 5128..5128 route 5238,36 5128,36 skew
+  arrow 29 width 5 rows 1426 [1,426] [26.46 KB] div 0 tip 5290,36 shaft 5299 end 5463,169 bend 5311..5376 route 5463,169 5376,169 5311,36 5299,36
+  arrow 36 width 6 rows 2720 [2,720] [23.91 KB] div 0 tip 4534,435 shaft 4544 end 4740,435 bend 4544..4544 route 4740,435 4544,435
+  arrow 37 width 6 rows 2720 [2,720] [294.84 KB] div 0 tip 4792,435 shaft 4802 end 4935,435 bend 4802..4802 route 4935,435 4802,435
+  arrow 38 width 6 rows 2720 [2,720] [1.2 MB] div 0 tip 4987,435 shaft 4997 end 5067,435 bend 4997..4997 route 5067,435 4997,435 covered
+  arrow 39 width 6 rows 2720 [2,720] [1.2 MB] div 0 tip 5119,435 shaft 5129 end 5238,435 bend 5129..5129 route 5238,435 5129,435
+  arrow 40 width 6 rows 2720 [2,720] [294.84 KB] div 0 tip 4987,435 shaft 4997 end 5067,568 bend 5009..5028 route 5067,568 5028,568 5009,435 4997,435 toggle 4998,519
+  arrow 41 width 6 rows 2720 [2,720] [20.87 MB] div 0 tip 5119,568 shaft 5129 end 5238,568 bend 5129..5129 route 5238,568 5129,568
+  arrow 44 width 6 rows 2720 [2,720] [2.37 MB] div 0 tip 5690,568 shaft 5700 end 5774,568 bend 5700..5700 route 5774,568 5700,568 covered
+  arrow 45 width 6 rows 2720 [2,720] [1.2 MB] div -2 tip 5826,568 shaft 5836 end 5936,568 bend 5836..5836 route 5936,568 5836,568 skew
+  arrow 42 width 7 rows 5440 [5,440] [67.36 MB] div 0 tip 5290,568 shaft 5301 end 5463,568 bend 5301..5301 route 5463,568 5301,568
+  arrow 43 width 7 rows 5440 [5,440] [65.01 MB] div 0 tip 5515,568 shaft 5526 end 5638,568 bend 5526..5526 route 5638,568 5526,568
+  arrow 46 width 7 rows 5440 [5,440] [65.01 MB] div -2 tip 5690,568 shaft 5701 end 5774,701 bend 5713..5735 route 5774,701 5735,701 5713,568 5701,568 skew
+statement 7 skeleton: canvas 682x281, rows 148 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | SELECT |  |  | 171 ms | 171 ms |  | cost 0 io - dur - cpu - warnings 2
+  node 0 @1/0 box 110,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 171 ms | 171 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 1 @2/0 box 267,18 36x71 wide 42 lines 2 | Top | Top | 20 |  | 171 ms | 171 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 2 @3/0 box 360,18 106x71 wide 106 lines 2 | NestedLoops | Nested Loops | (Left Outer Join) |  | +1 ms = 171 ms | +1 ms = 171 ms |  | cost 0 io 0 dur 0.585 cpu 0.585 toggle
+  node stub:3 @4/0 box 492,18 184x71 wide 184 lines 3 | Collapsed | 185 operators | Nested Loops (Left Outer Join) |  | 170 ms | 170 ms | 5,144 reads | cost 64.989 io 100 dur 99.415 cpu 99.415 stub 185 toggle warnings 30
+  node stub:192 @4/1 box 546,166 76x71 wide 76 lines 2 | Collapsed | 7 operators | Filter |  | 0 ms | 0 ms |  | cost 35.011 io 0 dur 0 cpu 0 stub 7 toggle warnings 2
+  arrow 0 width 7 rows 20 [20] [86.6 KB] div 0 tip 55,36 shaft 66 end 131,36 bend 66..66 route 131,36 66,36
+  arrow 1 width 7 rows 20 [20] [86.6 KB] div 0 tip 183,36 shaft 194 end 259,36 bend 194..194 route 259,36 194,36
+  arrow 2 width 7 rows 20 [20] [86.6 KB] div 0 tip 311,36 shaft 322 end 387,36 bend 322..322 route 387,36 322,36
+  arrow stub:3 width 7 rows 20 [20] [86.6 KB] div 0 tip 439,36 shaft 450 end 558,36 bend 450..450 route 558,36 450,36 covered
+  arrow stub:192 width 7 rows 20 [20] [78.81 KB] div 0 tip 439,36 shaft 450 end 558,184 bend 462..486 route 558,184 486,184 462,36 450,36 toggle 452.122,120
+statement 8: canvas 2141x266, rows 133 133
+  node statement @0/0 box 31,18 46x56 wide 96 lines 2 | Statement | SELECT |  |  | 125 ms | +396 ms = 1.1 s |  | cost 0 io - dur - cpu - warnings 2
+  node 0 @1/0 box 164,18 36x71 wide 42 lines 2 | Top | Top | 20 |  | 125 ms | 683 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 1 @2/0 box 260,18 100x71 wide 100 lines 2 | GatherStreams | Parallelism | (Gather Streams) |  | +1 ms = 125 ms | 683 ms |  | cost 0.013 io 0 dur 0.8 cpu 0 toggle parallel
+  node 2 @3/0 box 415,18 46x56 wide 46 lines 2 | Filter | Filter |  |  | 124 ms | 683 ms |  | cost 0 io 0 dur 0 cpu 0 toggle parallel warnings 1
+  node 3 @4/0 box 519,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 124 ms | 683 ms |  | cost 0 io 0 dur 0 cpu 0 toggle parallel
+  node 4 @5/0 box 644,18 100x71 wide 100 lines 2 | Sort | Sort | d.LineTotal DESC |  | +10 ms = 124 ms | +92 ms = 683 ms |  | cost 0.634 io 0 dur 8 cpu 13.47 toggle parallel warnings 2
+  node 5 @6/0 box 770,18 106x71 wide 106 lines 2 | SequenceProject | Sequence Project | (Compute Scalar) |  | +1 ms = 114 ms | +14 ms = 591 ms |  | cost 0.001 io 0 dur 0.8 cpu 2.05 toggle parallel
+  node 6 @7/0 box 925,18 52x56 wide 96 lines 2 | Segment | Segment |  |  | +2 ms = 113 ms | +13 ms = 577 ms |  | cost 0 io 0 dur 1.6 cpu 1.903 toggle parallel
+  node 7 @8/0 box 1044,18 70x71 wide 102 lines 2 | Sort | Sort | Expr1002, … |  | +24 ms = 111 ms | +483 ms = 564 ms |  | cost 92.682 io 0 dur 19.2 cpu 70.717 toggle parallel warnings 1
+  node 8 @9/0 box 1156,18 130x71 wide 130 lines 2 | RepartitionStreams | Parallelism | (Repartition Streams) |  | +28 ms = 87 ms | +8 ms = 81 ms |  | cost 6.245 io 0 dur 22.4 cpu 1.171 toggle parallel
+  node 9 @10/0 box 1316,18 76x71 wide 84 lines 2 | HashMatch | Hash Match | (Inner Join) |  | +2 ms = 59 ms | 73 ms |  | cost 0.147 io 0 dur 1.6 cpu 0 toggle parallel warnings 1
+  node 10 @11/0 box 1435,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0 io 0 dur 0 cpu 0 toggle parallel
+  node 11 @12/0 box 1555,18 130x71 wide 130 lines 2 | RepartitionStreams | Parallelism | (Repartition Streams) |  | 0 ms | 0 ms |  | cost 0.012 io 0 dur 0 cpu 0 toggle parallel
+  node 12 @13/0 box 1711,18 166x71 wide 166 lines 2 | IndexScan | NonClustered Index Scan | [Product].[AK_Product_Name] | [p] | 0 ms | 0 ms | 7 reads beside | cost 0.002 io 1.08 dur 0 cpu 0 parallel
+  node 13 @11/1 box 1435,151 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 57 ms | 73 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle parallel
+  node 14 @12/1 box 1573,151 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 57 ms | 73 ms |  | cost 0.001 io 0 dur 0 cpu 0 toggle parallel
+  node 15 @13/1 box 1729,151 130x71 wide 130 lines 2 | RepartitionStreams | Parallelism | (Repartition Streams) |  | +49 ms = 57 ms | 73 ms |  | cost 0.073 io 0 dur 39.2 cpu 0 toggle parallel
+  node 16 @14/1 box 1903,151 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [SalesOrderDetail].[PK_SalesOrderDeta… | [d] | 8 ms | 73 ms | 641 reads beside | cost 0.19 io 98.92 dur 6.4 cpu 10.688 parallel
+  arrow 0 width 1 rows 20 [20] [156.84 KB] div 0 tip 80,36 shaft 86 end 156,36 bend 86..86 route 156,36 86,36
+  arrow 1 width 1 rows 20 [20] [157.17 KB] div 0 tip 208,36 shaft 214 end 284,36 bend 214..214 route 284,36 214,36
+  arrow 2 width 2 rows 150 [150] [1.15 MB] div 0 tip 336,36 shaft 342 end 412,36 bend 342..342 route 412,36 342,36
+  arrow 10 width 3 rows 504 [504] [1.95 MB] div 0 tip 1380,36 shaft 1387 end 1456,36 bend 1387..1387 route 1456,36 1387,36 covered
+  arrow 11 width 3 rows 504 [504] [31.99 KB] div 0 tip 1508,36 shaft 1515 end 1594,36 bend 1515..1515 route 1594,36 1515,36
+  arrow 12 width 3 rows 504 [504] [31.99 KB] div 0 tip 1646,36 shaft 1653 end 1768,36 bend 1653..1653 route 1768,36 1653,36
+  arrow 3 width 6 rows 48306 [48,306] [371.08 MB] div 3 tip 464,36 shaft 474 end 540,36 bend 474..474 route 540,36 474,36 skew
+  arrow 4 width 6 rows 48306 [48,306] [5.99 MB] div 3 tip 592,36 shaft 602 end 668,36 bend 602..602 route 668,36 602,36 skew
+  arrow 5 width 7 rows 121317 [121,317] [15.04 MB] div 0 tip 720,36 shaft 731 end 797,36 bend 731..731 route 797,36 731,36
+  arrow 6 width 7 rows 121317 [121,317] [15.04 MB] div 0 tip 849,36 shaft 860 end 925,36 bend 860..860 route 925,36 860,36
+  arrow 7 width 7 rows 121317 [121,317] [940.15 MB] div 0 tip 977,36 shaft 988 end 1053,36 bend 988..988 route 1053,36 988,36
+  arrow 8 width 7 rows 121317 [121,317] [940.15 MB] div 0 tip 1105,36 shaft 1116 end 1195,36 bend 1116..1116 route 1195,36 1116,36
+  arrow 9 width 7 rows 121317 [121,317] [940.15 MB] div 0 tip 1247,36 shaft 1258 end 1328,36 bend 1258..1258 route 1328,36 1258,36
+  arrow 13 width 7 rows 121317 [121,317] [471.58 MB] div 0 tip 1380,36 shaft 1391 end 1456,169 bend 1403..1405 route 1456,169 1405,169 1403,36 1391,36 toggle 1380.763,120
+  arrow 14 width 7 rows 121317 [121,317] [6.59 MB] div 0 tip 1508,169 shaft 1519 end 1594,169 bend 1519..1519 route 1594,169 1519,169
+  arrow 15 width 7 rows 121317 [121,317] [6.71 MB] div 0 tip 1646,169 shaft 1657 end 1768,169 bend 1657..1657 route 1768,169 1657,169
+  arrow 16 width 7 rows 121317 [121,317] [6.71 MB] div 0 tip 1820,169 shaft 1831 end 1993,169 bend 1831..1831 route 1993,169 1831,169
+statement 8 skeleton: canvas 1532x296, rows 148 148
+  node statement @0/0 box 31,18 46x56 wide 96 lines 2 | Statement | SELECT |  |  | 125 ms | +396 ms = 1.1 s |  | cost 0 io - dur - cpu - warnings 2
+  node 0 @1/0 box 164,18 36x71 wide 42 lines 2 | Top | Top | 20 |  | 125 ms | 683 ms |  | cost 0 io 0 dur 0 cpu 0 toggle
+  node 1 @2/0 box 260,18 100x71 wide 100 lines 2 | GatherStreams | Parallelism | (Gather Streams) |  | +1 ms = 125 ms | 683 ms |  | cost 0.013 io 0 dur 0.8 cpu 0 toggle parallel
+  node 2 @3/0 box 415,18 46x56 wide 46 lines 2 | Filter | Filter |  |  | 124 ms | 683 ms |  | cost 0 io 0 dur 0 cpu 0 toggle parallel warnings 1
+  node 3 @4/0 box 519,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 124 ms | 683 ms |  | cost 0 io 0 dur 0 cpu 0 toggle parallel
+  node 4 @5/0 box 644,18 100x71 wide 100 lines 2 | Sort | Sort | d.LineTotal DESC |  | +10 ms = 124 ms | +92 ms = 683 ms |  | cost 0.634 io 0 dur 8 cpu 13.47 toggle parallel warnings 2
+  node 5 @6/0 box 770,18 106x71 wide 106 lines 2 | SequenceProject | Sequence Project | (Compute Scalar) |  | +1 ms = 114 ms | +14 ms = 591 ms |  | cost 0.001 io 0 dur 0.8 cpu 2.05 toggle parallel
+  node 6 @7/0 box 925,18 52x56 wide 96 lines 2 | Segment | Segment |  |  | +2 ms = 113 ms | +13 ms = 577 ms |  | cost 0 io 0 dur 1.6 cpu 1.903 toggle parallel
+  node 7 @8/0 box 1044,18 70x71 wide 102 lines 2 | Sort | Sort | Expr1002, … |  | +24 ms = 111 ms | +483 ms = 564 ms |  | cost 92.682 io 0 dur 19.2 cpu 70.717 toggle parallel warnings 1
+  node 8 @9/0 box 1156,18 130x71 wide 130 lines 2 | RepartitionStreams | Parallelism | (Repartition Streams) |  | +28 ms = 87 ms | +8 ms = 81 ms |  | cost 6.245 io 0 dur 22.4 cpu 1.171 toggle parallel
+  node 9 @10/0 box 1316,18 76x71 wide 84 lines 2 | HashMatch | Hash Match | (Inner Join) |  | +2 ms = 59 ms | 73 ms |  | cost 0.147 io 0 dur 1.6 cpu 0 toggle parallel warnings 1
+  node stub:10 @11/0 box 1438,18 88x71 wide 88 lines 3 | Collapsed | 3 operators | Compute Scalar |  | 0 ms | 0 ms | 7 reads | cost 0.013 io 1.08 dur 0 cpu 0 stub 3 toggle
+  node stub:13 @11/1 box 1438,166 88x71 wide 88 lines 3 | Collapsed | 4 operators | Compute Scalar |  | 57 ms | 73 ms | 641 reads | cost 0.265 io 98.92 dur 45.6 cpu 10.688 stub 4 toggle
+  arrow 0 width 1 rows 20 [20] [156.84 KB] div 0 tip 80,36 shaft 86 end 156,36 bend 86..86 route 156,36 86,36
+  arrow 1 width 1 rows 20 [20] [157.17 KB] div 0 tip 208,36 shaft 214 end 284,36 bend 214..214 route 284,36 214,36
+  arrow 2 width 2 rows 150 [150] [1.15 MB] div 0 tip 336,36 shaft 342 end 412,36 bend 342..342 route 412,36 342,36
+  arrow stub:10 width 3 rows 504 [504] [1.95 MB] div 0 tip 1380,36 shaft 1387 end 1456,36 bend 1387..1387 route 1456,36 1387,36 covered
+  arrow 3 width 6 rows 48306 [48,306] [371.08 MB] div 3 tip 464,36 shaft 474 end 540,36 bend 474..474 route 540,36 474,36 skew
+  arrow 4 width 6 rows 48306 [48,306] [5.99 MB] div 3 tip 592,36 shaft 602 end 668,36 bend 602..602 route 668,36 602,36 skew
+  arrow 5 width 7 rows 121317 [121,317] [15.04 MB] div 0 tip 720,36 shaft 731 end 797,36 bend 731..731 route 797,36 731,36
+  arrow 6 width 7 rows 121317 [121,317] [15.04 MB] div 0 tip 849,36 shaft 860 end 925,36 bend 860..860 route 925,36 860,36
+  arrow 7 width 7 rows 121317 [121,317] [940.15 MB] div 0 tip 977,36 shaft 988 end 1053,36 bend 988..988 route 1053,36 988,36
+  arrow 8 width 7 rows 121317 [121,317] [940.15 MB] div 0 tip 1105,36 shaft 1116 end 1195,36 bend 1116..1116 route 1195,36 1116,36
+  arrow 9 width 7 rows 121317 [121,317] [940.15 MB] div 0 tip 1247,36 shaft 1258 end 1328,36 bend 1258..1258 route 1328,36 1258,36
+  arrow stub:13 width 7 rows 121317 [121,317] [471.58 MB] div 0 tip 1380,36 shaft 1391 end 1456,184 bend 1403..1405 route 1456,184 1405,184 1403,36 1391,36 toggle 1380.635,120
+statement 9: canvas 724x133, rows 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | SELECT |  |  | 545 ms | 545 ms |  | cost 0 io - dur - cpu - warnings 3
+  node 0 @1/0 box 122,18 70x71 wide 102 lines 2 | Sort | TopN Sort | Expr1001, … |  | +466 ms = 545 ms | +466 ms = 545 ms |  | cost 93.965 io 0 dur 85.505 cpu 85.505 toggle warnings 1
+  node 1 @2/0 box 238,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 79 ms | 79 ms |  | cost 0.121 io 0 dur 0 cpu 0 toggle warnings 1
+  node 2 @3/0 box 366,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 79 ms | 79 ms |  | cost 0.121 io 0 dur 0 cpu 0 toggle
+  node 3 @4/0 box 486,18 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [SalesOrderDetail].[PK_SalesOrderDeta… | [d] | 79 ms | 79 ms | 606 reads beside | cost 5.793 io 100 dur 14.495 cpu 14.495
+  arrow 0 width 1 rows 20 [20] [1.19 KB] div 0 tip 55,36 shaft 61 end 131,36 bend 61..61 route 131,36 61,36
+  arrow 1 width 7 rows 121317 [121,317] [7.06 MB] div 0 tip 183,36 shaft 194 end 259,36 bend 194..194 route 259,36 194,36
+  arrow 2 width 7 rows 121317 [121,317] [4.17 MB] div 0 tip 311,36 shaft 322 end 387,36 bend 322..322 route 387,36 322,36
+  arrow 3 width 7 rows 121317 [121,317] [4.28 MB] div 0 tip 439,36 shaft 450 end 576,36 bend 450..450 route 576,36 450,36
+statement 9 skeleton: canvas 724x133, rows 133
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | SELECT |  |  | 545 ms | 545 ms |  | cost 0 io - dur - cpu - warnings 3
+  node 0 @1/0 box 122,18 70x71 wide 102 lines 2 | Sort | TopN Sort | Expr1001, … |  | +466 ms = 545 ms | +466 ms = 545 ms |  | cost 93.965 io 0 dur 85.505 cpu 85.505 toggle warnings 1
+  node 1 @2/0 box 238,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 79 ms | 79 ms |  | cost 0.121 io 0 dur 0 cpu 0 toggle warnings 1
+  node 2 @3/0 box 366,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 79 ms | 79 ms |  | cost 0.121 io 0 dur 0 cpu 0 toggle
+  node 3 @4/0 box 486,18 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [SalesOrderDetail].[PK_SalesOrderDeta… | [d] | 79 ms | 79 ms | 606 reads beside | cost 5.793 io 100 dur 14.495 cpu 14.495
+  arrow 0 width 1 rows 20 [20] [1.19 KB] div 0 tip 55,36 shaft 61 end 131,36 bend 61..61 route 131,36 61,36
+  arrow 1 width 7 rows 121317 [121,317] [7.06 MB] div 0 tip 183,36 shaft 194 end 259,36 bend 194..194 route 259,36 194,36
+  arrow 2 width 7 rows 121317 [121,317] [4.17 MB] div 0 tip 311,36 shaft 322 end 387,36 bend 322..322 route 387,36 322,36
+  arrow 3 width 7 rows 121317 [121,317] [4.28 MB] div 0 tip 439,36 shaft 450 end 576,36 bend 450..450 route 576,36 450,36
+statement 10: canvas 1083x281, rows 148 133
+  node statement @0/0 box 22,18 46x56 wide 78 lines 2 | Statement | UPDATE |  |  | +1 ms = 8 ms | +1 ms = 8 ms |  | cost 0 io - dur - cpu -
+  node 1 @1/0 box 110,18 232x71 wide 232 lines 3 | ClusteredIndexUpdate | Clustered Index Update | [#ProductSales].[PK__#Product__E6B20B… |  | +4 ms = 7 ms | +4 ms = 7 ms | 4,702 reads | cost 55.829 io 99.429 dur 57.143 cpu 57.143 toggle
+  node 2 @2/0 box 368,18 58x56 wide 58 lines 2 | Collapse | Collapse |  |  | 3 ms | 3 ms |  | cost 2.428 io 0 dur 0 cpu 0 toggle
+  node 3 @3/0 box 478,18 94x71 wide 94 lines 2 | Sort | Sort | ps.ProductID, … |  | +3 ms = 3 ms | +3 ms = 3 ms |  | cost 29.756 io 0 dur 42.857 cpu 42.857 toggle
+  node 4 @4/0 box 633,18 40x56 wide 40 lines 2 | Split | Split |  |  | 0 ms | 0 ms |  | cost 1.041 io 0 dur 0 cpu 0 toggle
+  node 5 @5/0 box 743,18 76x71 wide 76 lines 2 | MergeJoin | Merge Join | (Inner Join) |  | 0 ms | 0 ms |  | cost 3.492 io 0 dur 0 cpu 0 toggle
+  node 6 @6/0 box 863,18 196x71 wide 196 lines 2 | ClusteredIndexScan | Clustered Index Scan | [Product].[PK_Product_ProductID] | [p] | 0 ms | 0 ms | 7 reads beside | cost 2.006 io 0.148 dur 0 cpu 0
+  node 7 @6/1 box 845,166 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [#ProductSales].[PK__#Product__E6B20B… | [ps] | 0 ms | 0 ms | 20 reads beside | cost 5.447 io 0.423 dur 0 cpu 0
+  arrow 6 width 4 rows 504 [504] [9.35 KB] div 0 tip 807,36 shaft 815 end 935,36 bend 815..815 route 935,36 815,36 covered
+  arrow 1 width 6 rows 2351 [2,351] [20.66 KB] div 0 tip 71,36 shaft 81 end 200,36 bend 81..81 route 200,36 81,36
+  arrow 2 width 6 rows 2351 [2,351] [137.75 KB] div 0 tip 252,36 shaft 262 end 371,36 bend 262..262 route 371,36 262,36
+  arrow 5 width 6 rows 2351 [2,351] [137.75 KB] div 0 tip 679,36 shaft 689 end 755,36 bend 689..689 route 755,36 689,36
+  arrow 7 width 6 rows 2351 [2,351] [107.91 KB] div 0 tip 807,36 shaft 817 end 935,184 bend 829..857 route 935,184 857,184 829,36 817,36
+  arrow 3 width 7 rows 4702 [4,702] [275.51 KB] div 0 tip 423,36 shaft 434 end 499,36 bend 434..434 route 499,36 434,36
+  arrow 4 width 7 rows 4702 [4,702] [275.51 KB] div 0 tip 551,36 shaft 562 end 627,36 bend 562..562 route 627,36 562,36
+statement 10 skeleton: canvas 1083x281, rows 148 133
+  node statement @0/0 box 22,18 46x56 wide 78 lines 2 | Statement | UPDATE |  |  | +1 ms = 8 ms | +1 ms = 8 ms |  | cost 0 io - dur - cpu -
+  node 1 @1/0 box 110,18 232x71 wide 232 lines 3 | ClusteredIndexUpdate | Clustered Index Update | [#ProductSales].[PK__#Product__E6B20B… |  | +4 ms = 7 ms | +4 ms = 7 ms | 4,702 reads | cost 55.829 io 99.429 dur 57.143 cpu 57.143 toggle
+  node 2 @2/0 box 368,18 58x56 wide 58 lines 2 | Collapse | Collapse |  |  | 3 ms | 3 ms |  | cost 2.428 io 0 dur 0 cpu 0 toggle
+  node 3 @3/0 box 478,18 94x71 wide 94 lines 2 | Sort | Sort | ps.ProductID, … |  | +3 ms = 3 ms | +3 ms = 3 ms |  | cost 29.756 io 0 dur 42.857 cpu 42.857 toggle
+  node 4 @4/0 box 633,18 40x56 wide 40 lines 2 | Split | Split |  |  | 0 ms | 0 ms |  | cost 1.041 io 0 dur 0 cpu 0 toggle
+  node 5 @5/0 box 743,18 76x71 wide 76 lines 2 | MergeJoin | Merge Join | (Inner Join) |  | 0 ms | 0 ms |  | cost 3.492 io 0 dur 0 cpu 0 toggle
+  node 6 @6/0 box 863,18 196x71 wide 196 lines 2 | ClusteredIndexScan | Clustered Index Scan | [Product].[PK_Product_ProductID] | [p] | 0 ms | 0 ms | 7 reads beside | cost 2.006 io 0.148 dur 0 cpu 0
+  node 7 @6/1 box 845,166 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [#ProductSales].[PK__#Product__E6B20B… | [ps] | 0 ms | 0 ms | 20 reads beside | cost 5.447 io 0.423 dur 0 cpu 0
+  arrow 6 width 4 rows 504 [504] [9.35 KB] div 0 tip 807,36 shaft 815 end 935,36 bend 815..815 route 935,36 815,36 covered
+  arrow 1 width 6 rows 2351 [2,351] [20.66 KB] div 0 tip 71,36 shaft 81 end 200,36 bend 81..81 route 200,36 81,36
+  arrow 2 width 6 rows 2351 [2,351] [137.75 KB] div 0 tip 252,36 shaft 262 end 371,36 bend 262..262 route 371,36 262,36
+  arrow 5 width 6 rows 2351 [2,351] [137.75 KB] div 0 tip 679,36 shaft 689 end 755,36 bend 689..689 route 755,36 689,36
+  arrow 7 width 6 rows 2351 [2,351] [107.91 KB] div 0 tip 807,36 shaft 817 end 935,184 bend 829..857 route 935,184 857,184 829,36 817,36
+  arrow 3 width 7 rows 4702 [4,702] [275.51 KB] div 0 tip 423,36 shaft 434 end 499,36 bend 434..434 route 499,36 434,36
+  arrow 4 width 7 rows 4702 [4,702] [275.51 KB] div 0 tip 551,36 shaft 562 end 627,36 bend 562..562 route 627,36 562,36
+statement 11: canvas 816x148, rows 148
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | INSERT |  |  | 1 ms | 1 ms |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 78,18 232x71 wide 232 lines 3 | ClusteredIndexInsert | Clustered Index Insert | [#ProductSales].[PK__#Product__E6B20B… |  | +1 ms = 1 ms | +1 ms = 1 ms | 621 reads | cost 30.669 io 52.851 dur 100 cpu 100 toggle
+  node 2 @2/0 box 336,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0.055 io 0 dur 0 cpu 0 toggle
+  node 3 @3/0 box 470,18 82x71 wide 82 lines 3 | TableSpool | Table Spool | (Eager Spool) |  | 0 ms | 0 ms | 534 reads | cost 30.415 io 45.447 dur 0 cpu 0 toggle warnings 1
+  node 4 @4/0 box 578,18 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [#ProductSales].[PK__#Product__E6B20B… | [ps] | 0 ms | 0 ms | 20 reads beside | cost 38.861 io 1.702 dur 0 cpu 0 warnings 1
+  arrow 0 width 7 rows 263 [263] [2.31 KB] div 0 tip 55,36 shaft 66 end 168,36 bend 66..66 route 168,36 66,36
+  arrow 2 width 7 rows 263 [263] [13.1 KB] div 0 tip 220,36 shaft 231 end 357,36 bend 231..231 route 357,36 231,36
+  arrow 3 width 7 rows 263 [263] [7.96 KB] div 0 tip 409,36 shaft 420 end 485,36 bend 420..420 route 485,36 420,36
+  arrow 4 width 7 rows 263 [263] [8.99 KB] [2,351] div 0 tip 537,36 shaft 548 end 668,36 bend 548..548 route 668,36 548,36
+statement 11 skeleton: canvas 816x148, rows 148
+  node statement @0/0 box 6,18 46x56 wide 46 lines 2 | Statement | INSERT |  |  | 1 ms | 1 ms |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 78,18 232x71 wide 232 lines 3 | ClusteredIndexInsert | Clustered Index Insert | [#ProductSales].[PK__#Product__E6B20B… |  | +1 ms = 1 ms | +1 ms = 1 ms | 621 reads | cost 30.669 io 52.851 dur 100 cpu 100 toggle
+  node 2 @2/0 box 336,18 94x56 wide 94 lines 2 | ComputeScalar | Compute Scalar |  |  | 0 ms | 0 ms |  | cost 0.055 io 0 dur 0 cpu 0 toggle
+  node 3 @3/0 box 470,18 82x71 wide 82 lines 3 | TableSpool | Table Spool | (Eager Spool) |  | 0 ms | 0 ms | 534 reads | cost 30.415 io 45.447 dur 0 cpu 0 toggle warnings 1
+  node 4 @4/0 box 578,18 232x71 wide 232 lines 2 | ClusteredIndexScan | Clustered Index Scan | [#ProductSales].[PK__#Product__E6B20B… | [ps] | 0 ms | 0 ms | 20 reads beside | cost 38.861 io 1.702 dur 0 cpu 0 warnings 1
+  arrow 0 width 7 rows 263 [263] [2.31 KB] div 0 tip 55,36 shaft 66 end 168,36 bend 66..66 route 168,36 66,36
+  arrow 2 width 7 rows 263 [263] [13.1 KB] div 0 tip 220,36 shaft 231 end 357,36 bend 231..231 route 357,36 231,36
+  arrow 3 width 7 rows 263 [263] [7.96 KB] div 0 tip 409,36 shaft 420 end 485,36 bend 420..420 route 485,36 420,36
+  arrow 4 width 7 rows 263 [263] [8.99 KB] [2,351] div 0 tip 537,36 shaft 548 end 668,36 bend 548..548 route 668,36 548,36

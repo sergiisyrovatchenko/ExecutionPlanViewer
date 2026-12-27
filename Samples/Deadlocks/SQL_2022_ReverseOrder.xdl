@@ -1,0 +1,53 @@
+<deadlock>
+  <victim-list>
+    <victimProcess id="process20963b20108" />
+  </victim-list>
+  <process-list>
+    <process id="process20963b20108" taskpriority="0" logused="264" waitresource="KEY: 9:72057594046382080 (8194443284a0)" waittime="3020" ownerId="3282" transactionname="user_transaction" lasttranstarted="2026-12-18T12:42:42.263" XDES="0x20956580470" lockMode="X" schedulerid="9" kpid="16728" status="suspended" spid="56" sbid="0" ecid="0" priority="0" trancount="2" lastbatchstarted="2026-12-18T12:42:42.260" lastbatchcompleted="2026-12-18T12:42:42.260" lastattention="1900-01-01T00:00:00.260" clientapp="DeadlockDemo 1-ReverseOrder" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="read committed (2)" xactid="3282" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="673316896" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DB0BE4" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0xA0BE4" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="DeadlockDemo.dbo.PayOrder" line="9" stmtstart="544" stmtend="642" sqlhandle="0x03000900b6b02e419f7bd10024b5000001000000000000000000000000000000000000000000000000000000">
+UPDATE dbo.Orders SET Status = 'Paid' WHERE Id =    </frame>
+        <frame procname="adhoc" line="1" stmtend="32" sqlhandle="0x010009000035d407205fdc630902000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.PayOrde    </frame>
+      </executionStack>
+      <inputbuf>
+EXEC dbo.PayOrder   </inputbuf>
+    </process>
+    <process id="process20963b2e8c8" taskpriority="0" logused="276" waitresource="KEY: 9:72057594046316544 (8194443284a0)" waittime="2702" ownerId="3337" transactionname="user_transaction" lasttranstarted="2026-12-18T12:42:42.580" XDES="0x20957f00470" lockMode="X" schedulerid="10" kpid="15796" status="suspended" spid="59" sbid="0" ecid="0" priority="0" trancount="2" lastbatchstarted="2026-12-18T12:42:42.580" lastbatchcompleted="2026-12-18T12:42:42.583" lastattention="1900-01-01T00:00:00.583" clientapp="DeadlockDemo 1-ReverseOrder" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="read committed (2)" xactid="3337" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="673316896" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DB0BE4" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0xA0BE4" />
+        <frame id="31" address="0xFFFFFFFFFFFFFFFE" />
+        <frame id="32" address="0x208C8DE1C70" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="DeadlockDemo.dbo.CancelOrder" line="8" stmtstart="376" stmtend="474" sqlhandle="0x03000900efd42242a07bd10024b5000001000000000000000000000000000000000000000000000000000000">
+UPDATE dbo.Accounts SET Balance += 10 WHERE Id =    </frame>
+        <frame procname="adhoc" line="1" stmtend="38" sqlhandle="0x01000900b31f9e0f60aa09620902000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.CancelOrde    </frame>
+      </executionStack>
+      <inputbuf>
+EXEC dbo.CancelOrder   </inputbuf>
+    </process>
+  </process-list>
+  <resource-list>
+    <keylock hobtid="72057594046382080" dbid="9" objectname="DeadlockDemo.dbo.Orders" indexname="PK_Orders" id="lock2094abf2980" mode="X" associatedObjectId="72057594046382080">
+      <owner-list>
+        <owner id="process20963b2e8c8" mode="X" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process20963b20108" mode="X" requestType="wait" />
+      </waiter-list>
+    </keylock>
+    <keylock hobtid="72057594046316544" dbid="9" objectname="DeadlockDemo.dbo.Accounts" indexname="PK_Accounts" id="lock2096167a600" mode="X" associatedObjectId="72057594046316544">
+      <owner-list>
+        <owner id="process20963b20108" mode="X" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process20963b2e8c8" mode="X" requestType="wait" />
+      </waiter-list>
+    </keylock>
+  </resource-list>
+</deadlock>

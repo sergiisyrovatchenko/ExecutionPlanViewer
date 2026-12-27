@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>/*TITLE*/</title>
+<!-- #view scrolls #space, as large as the diagram; #canvas draws only the visible part -->
+<style>
+html, body { margin: 0; padding: 0; height: 100%; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+#view { flex: 1 1 auto; min-height: 0; overflow: auto; outline: none; }
+#space { position: relative; }
+#canvas { position: sticky; left: 0; top: 0; display: block; }
+/* The padding parts the last row's line from the grid's own */
+#grid { flex: none; overflow: auto; background: #fff; padding-bottom: 1px; border-bottom: 1px solid #c8c8c8; user-select: none; }
+#grid table { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+#grid th { position: sticky; top: 0; z-index: 1; background: #f7f7f7; font-weight: 400; text-align: left; height: 22px; line-height: 22px;
+           padding: 0 4px; border-right: 1px solid #dcdcdc; border-bottom: 1px solid #c8c8c8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 18 px and the line */
+#grid td { position: relative; height: 18px; line-height: 18px; padding: 0 4px; border-right: 1px solid #e6e6e6; border-bottom: 1px solid #e6e6e6;
+           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; vertical-align: middle; }
+#grid td.right { text-align: right; }
+#grid td.centre { text-align: center; }
+#grid td > span { position: relative; }
+/* Share bar */
+#grid td .bar { position: absolute; left: 1px; top: 2px; bottom: 2px; box-sizing: border-box; border: 1px solid; }
+/* Statement text over its cell */
+.sqltip { position: fixed; z-index: 2; box-sizing: border-box; border: 1px solid; padding: 4px 6px; overflow: hidden;
+          white-space: pre-wrap; overflow-wrap: anywhere; pointer-events: none; box-shadow: 2px 2px 4px rgba(0,0,0,.18); }
+#grid tr.current td { background: var(--selection); }
+/* Shown when the script has not drawn the plan: hidden for a while, a page still being read is no failure */
+#blank { position: fixed; left: 16px; top: 16px; font: 14px sans-serif; opacity: 0; animation: blank 0s 3s forwards; }
+@keyframes blank { to { opacity: 1; } }
+/* Notice about fonts not installed */
+.fonts { position: fixed; z-index: 3; right: 8px; bottom: 8px; max-width: 420px; padding: 4px 8px; border: 1px solid; font: 12px sans-serif; cursor: pointer; }
+/* Tooltip, as DiagramTooltipWindow */
+.tip { position: fixed; z-index: 2; box-sizing: border-box; border: 1px solid; overflow-x: hidden; overflow-y: auto;
+       padding: 4px 6px; line-height: normal; white-space: normal; cursor: default; }
+.tip::-webkit-scrollbar { width: var(--bar-width); }
+.tip::-webkit-scrollbar-track { background: var(--bar-track); }
+.tip::-webkit-scrollbar-thumb { background: var(--bar-thumb); border-left: 2px solid var(--bar-track); border-right: 2px solid var(--bar-track); }
+.tip::-webkit-scrollbar-thumb:hover { background: var(--bar-thumb-hot); }
+.tip::-webkit-scrollbar-thumb:active { background: var(--bar-thumb-drag); }
+.tip .head { display: flex; align-items: flex-start; padding-bottom: 2px; }
+.tip .head img { width: 32px; height: 32px; margin: 1px 8px 3px 0; flex: none; }
+.tip .label { font-weight: 700; padding-bottom: 1px; }
+.tip .rule { height: 1px; }
+.tip .row { display: flex; align-items: flex-start; padding: 1px 0; }
+.tip .key, .tip .value, .tip .pct { overflow-wrap: anywhere; white-space: pre-wrap; }
+.tip .key { flex: none; }
+.tip .value { flex: 1 1 auto; min-width: 0; }
+.tip .pct { flex: none; }
+.tip .bar { flex: none; box-sizing: border-box; border: 1px solid; position: relative; margin-top: 3px; }
+.tip .bar > div { position: absolute; left: -1px; top: -1px; bottom: -1px; box-sizing: border-box; border: 1px solid; }
+.tip .check { display: inline-block; box-sizing: border-box; width: 13px; height: 13px; border: 1px solid #333; background: #fff;
+              vertical-align: -2px; position: relative; }
+.tip .check.on::after { content: ""; position: absolute; left: 3px; top: 0; width: 4px; height: 8px; border: solid #333;
+                        border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.tip .title { font-weight: 700; padding: 2px 0 3px; }
+.tip .line { padding: 1px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Warning: bullet and text */
+.tip .warn { display: flex; align-items: flex-start; }
+.tip .warn > .bullet { flex: none; }
+.tip .warn > span:last-child { flex: 1 1 auto; min-width: 0; }
+/* Right-click menu, as in the application */
+.menu { position: fixed; z-index: 3; background: #fff; border: 1px solid #a0a0a0; padding: 2px 0; min-width: 220px;
+        box-shadow: 2px 2px 4px rgba(0,0,0,.18); font: 9pt "Segoe UI", sans-serif; user-select: none; }
+.menu .item { display: flex; align-items: center; height: 24px; padding: 0 16px 0 4px; white-space: nowrap; cursor: default; }
+.menu .item.hot { background: #e5f1fb; }
+.menu .item.off { color: #a0a0a0; }
+.menu .item.off img { opacity: .4; }
+.menu .icon { width: 22px; height: 22px; margin-right: 8px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.menu .item.checked .icon { border: 1px solid #90c8f6; background: #cce4f7; }
+.menu .icon img { width: 16px; height: 16px; }
+.menu .caption { flex: 1; }
+.menu .shortcut { margin-left: 24px; }
+.menu .sep { height: 1px; background: #d7d7d7; margin: 3px 2px 3px 34px; }
+</style>
+</head>
+<body>
+<div id="blank">The plan is drawn by JavaScript in a recent browser: Chrome or Edge 80, Firefox 113, Safari 16.4 or later.</div>
+<div id="grid"></div>
+<div id="view" tabindex="-1"><div id="space"><canvas id="canvas"></canvas></div></div>
+<!-- JSON, gzipped, in base64 (WebDiagram.WritePacked) -->
+<script type="text/plain" id="plan">/*DATA*/</script>
+<script>
+/*SCRIPT*/
+</script>
+<!-- After the script, so the first drawing does not wait for the tooltips -->
+<script type="text/plain" id="tips">/*TIPS*/</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="DevExpress.Data.v25.2" name="DevExpress.Data.v25.2, Version=25.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+  <data name="_ok.ImageOptions.SvgImage" type="DevExpress.Utils.Svg.SvgImage, DevExpress.Data.v25.2" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFlEZXZFeHByZXNzLkRhdGEudjI1LjIsIFZlcnNpb249MjUuMi44
+        LjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjg4ZDE3NTRkNzAwZTQ5YQUBAAAAHURl
+        dkV4cHJlc3MuVXRpbHMuU3ZnLlN2Z0ltYWdlAQAAAAREYXRhBwICAAAACQMAAAAPAwAAAJsGAAAC77u/
+        PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjxzdmcgd2lkdGg9IjE2cHgiIGhl
+        aWdodD0iMTZweCIgdmlld0JveD0iMCAwIDE2IDE2IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAw
+        MC9zdmciIGZpbGw9Im5vbmUiPg0KICA8cGF0aCBkPSJNNi4wMTMgNi43NzUwMUM1LjUyNyA2LjI4ODAx
+        IDQuNzMyIDYuMjg4MDEgNC4yNDUgNi43NzUwMUw0LjAyNSA2Ljk5NTAxQzMuMzQ5IDcuNjcwMDEgMi45
+        ODUgOC41NjkwMSAzIDkuNTI0MDFDMy4wMTIgMTAuMjggMy4yNiAxMC45OTQgMy43MSAxMS41ODNMMS42
+        NDcgMTMuNjQ2QzEuNDUyIDEzLjg0MSAxLjQ1MiAxNC4xNTggMS42NDcgMTQuMzUzQzEuNzQ1IDE0LjQ1
+        MSAxLjg3MyAxNC40OTkgMi4wMDEgMTQuNDk5QzIuMTI5IDE0LjQ5OSAyLjI1NyAxNC40NSAyLjM1NSAx
+        NC4zNTNMNC40MjUgMTIuMjgzQzUuMDIyIDEyLjcxOCA1LjczNyAxMi45MzUgNi40NjEgMTIuOTM1Qzcu
+        Mzk5IDEyLjkzNSA4LjM0OSAxMi41NzIgOS4wNjUgMTEuODU1TDkuMTk2IDExLjcyNEM5LjY4MyAxMS4y
+        MzcgOS42ODMgMTAuNDQ0IDkuMTk2IDkuOTU2MDFMNi4wMTQgNi43NzQwMUw2LjAxMyA2Ljc3NTAxWk04
+        LjQ4OCAxMS4wMThMOC4zNTcgMTEuMTQ5QzcuMzYzIDEyLjE0NCA1Ljc2MSAxMi4yMDggNC43ODkgMTEu
+        MjkxQzQuMjkxIDEwLjgyMyA0LjAxMiAxMC4xOSA0LjAwMSA5LjUwODAxQzMuOTkxIDguODI2MDEgNC4y
+        NTEgOC4xODQwMSA0LjczMyA3LjcwMjAxTDQuOTUzIDcuNDgyMDFDNS4wMDIgNy40MzMwMSA1LjA2NSA3
+        LjQwOTAxIDUuMTMgNy40MDkwMUM1LjE5NSA3LjQwOTAxIDUuMjU4IDcuNDMzMDEgNS4zMDcgNy40ODIw
+        MUw4LjQ4OSAxMC42NjRDOC41ODcgMTAuNzYyIDguNTg3IDEwLjkyIDguNDg5IDExLjAxOEg4LjQ4OFpN
+        MTQuMzU0IDEuNjQ2MDFDMTQuMTU5IDEuNDUxMDEgMTMuODQyIDEuNDUxMDEgMTMuNjQ3IDEuNjQ2MDFM
+        MTEuNTc3IDMuNzE2MDFDMTAuMjA3IDIuNzE3MDEgOC4yMDcgMi44NzMwMSA2LjkzNyA0LjE0NDAxTDYu
+        ODA2IDQuMjc1MDFDNi4zMTkgNC43NjIwMSA2LjMxOSA1LjU1NTAxIDYuODA2IDYuMDQzMDFMOS45ODgg
+        OS4yMjUwMUMxMC4yMzEgOS40NjkwMSAxMC41NTEgOS41OTEwMSAxMC44NzIgOS41OTEwMUMxMS4xOTMg
+        OS41OTEwMSAxMS41MTMgOS40NjkwMSAxMS43NTYgOS4yMjUwMUwxMS45NzYgOS4wMDUwMUMxMi42NTIg
+        OC4zMzAwMSAxMy4wMTYgNy40MzEwMSAxMy4wMDEgNi40NzYwMUMxMi45ODkgNS43MjAwMSAxMi43NDEg
+        NS4wMDYwMSAxMi4yOTEgNC40MTcwMUwxNC4zNTQgMi4zNTQwMUMxNC41NDkgMi4xNTkwMSAxNC41NDkg
+        MS44NDEwMSAxNC4zNTQgMS42NDYwMVpNMTEuMjY4IDguMjk3MDFMMTEuMDQ4IDguNTE3MDFDMTAuOTUg
+        OC42MTUwMSAxMC43OTIgOC42MTUwMSAxMC42OTQgOC41MTcwMUw3LjUxMiA1LjMzNTAxQzcuNDE0IDUu
+        MjM3MDEgNy40MTQgNS4wNzkwMSA3LjUxMiA0Ljk4MTAxTDcuNjQzIDQuODUwMDFDOC4xNjcgNC4zMjYw
+        MSA4Ljg2IDQuMDYwMDEgOS41NCA0LjA2MDAxQzEwLjE1IDQuMDYwMDEgMTAuNzUxIDQuMjc0MDEgMTEu
+        MjExIDQuNzA4MDFDMTEuNzA5IDUuMTc2MDEgMTEuOTg4IDUuODA5MDEgMTEuOTk5IDYuNDkxMDFDMTIu
+        MDA5IDcuMTczMDEgMTEuNzUgNy44MTUwMSAxMS4yNjggOC4yOTcwMVoiIGZpbGw9IiMxNTkxOTUiIC8+
+        DQo8L3N2Zz4L
+</value>
+  </data>
+</root>

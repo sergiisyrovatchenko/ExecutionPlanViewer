@@ -1,0 +1,65 @@
+<deadlock>
+  <victim-list>
+    <victimProcess id="process2094a443848" />
+  </victim-list>
+  <process-list>
+    <process id="process2094a443848" taskpriority="0" logused="0" waitresource="KEY: 9:72057594046316544 (61a06abd401c)" waittime="2042" ownerId="86715" transactionname="user_transaction" lasttranstarted="2026-12-18T12:43:17.083" XDES="0x20962380470" lockMode="X" schedulerid="11" kpid="8040" status="suspended" spid="59" sbid="0" ecid="0" priority="0" trancount="2" lastbatchstarted="2026-12-18T12:43:17.080" lastbatchcompleted="2026-12-18T12:43:17.080" lastattention="1900-01-01T00:00:00.080" clientapp="DeadlockDemo 6-AdHocConversion" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="repeatable read (3)" xactid="86715" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="671219744" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DAD574" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0x9D574" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="adhoc" line="6" stmtstart="38" stmtend="170" sqlhandle="0x020000009f6ef638677c602d523f690945078e1e39c1dbb00000000000000000000000000000000000000000">
+unknown    </frame>
+        <frame procname="adhoc" line="6" stmtstart="306" stmtend="402" sqlhandle="0x020000002fa7330a80f84a5a1080844c41ea61dca86f115b0000000000000000000000000000000000000000">
+unknown    </frame>
+      </executionStack>
+      <inputbuf>
+SET XACT_ABORT ON;
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+BEGIN TRAN;
+SELECT Balance FROM dbo.Accounts WHERE Id = 2;
+WAITFOR DELAY '00:00:02';
+UPDATE dbo.Accounts SET Balance += 5 WHERE Id = 2;
+COMMIT;   </inputbuf>
+    </process>
+    <process id="process20963b20108" taskpriority="0" logused="0" waitresource="KEY: 9:72057594046316544 (61a06abd401c)" waittime="2363" ownerId="86653" transactionname="user_transaction" lasttranstarted="2026-12-18T12:43:16.770" XDES="0x20956580470" lockMode="X" schedulerid="9" kpid="16728" status="suspended" spid="56" sbid="0" ecid="0" priority="0" trancount="2" lastbatchstarted="2026-12-18T12:43:16.767" lastbatchcompleted="2026-12-18T12:43:16.770" lastattention="1900-01-01T00:00:00.770" clientapp="DeadlockDemo 6-AdHocConversion" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="repeatable read (3)" xactid="86653" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="671219744" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DB0BE4" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0xA0BE4" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="adhoc" line="6" stmtstart="38" stmtend="170" sqlhandle="0x02000000a654bf32d8f2ba4da159355b19b82b998995dc3a0000000000000000000000000000000000000000">
+unknown    </frame>
+        <frame procname="adhoc" line="6" stmtstart="306" stmtend="402" sqlhandle="0x0200000062ceb1280e93c3a68321a0d4e8c48c82e54ac6570000000000000000000000000000000000000000">
+unknown    </frame>
+      </executionStack>
+      <inputbuf>
+SET XACT_ABORT ON;
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+BEGIN TRAN;
+SELECT Balance FROM dbo.Accounts WHERE Id = 2;
+WAITFOR DELAY '00:00:02';
+UPDATE dbo.Accounts SET Balance -= 5 WHERE Id = 2;
+COMMIT;   </inputbuf>
+    </process>
+  </process-list>
+  <resource-list>
+    <keylock hobtid="72057594046316544" dbid="9" objectname="DeadlockDemo.dbo.Accounts" indexname="PK_Accounts" id="lock20963a65980" mode="S" associatedObjectId="72057594046316544">
+      <owner-list>
+        <owner id="process20963b20108" mode="S" />
+        <owner id="process20963b20108" mode="X" requestType="convert" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process2094a443848" mode="X" requestType="convert" />
+      </waiter-list>
+    </keylock>
+    <keylock hobtid="72057594046316544" dbid="9" objectname="DeadlockDemo.dbo.Accounts" indexname="PK_Accounts" id="lock20963a65980" mode="S" associatedObjectId="72057594046316544">
+      <owner-list>
+        <owner id="process2094a443848" mode="S" />
+        <owner id="process2094a443848" mode="X" requestType="convert" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process20963b20108" mode="X" requestType="convert" />
+      </waiter-list>
+    </keylock>
+  </resource-list>
+</deadlock>

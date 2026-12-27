@@ -1,0 +1,58 @@
+name: Build Execution Plan Viewer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - '[0-9]*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: microsoft/setup-msbuild@v3
+
+      # the application goes to Bin, the SSMS extension to Bin\SSMS, the tests are left out
+      - name: Build
+        env:
+          DevExpress_License: ${{ secrets.DEVEXPRESS_LICENSE }}
+        # DX1000/DX1001: no valid DevExpress license, the build fails instead of shipping a trial
+        run: msbuild ExecutionPlan.Viewer.sln -restore "-t:ExecutionPlan_Viewer;ExecutionPlan_SSMS" -p:Configuration=Release -m -nologo "-warnAsError:DX1000;DX1001"
+
+      # the license generator embeds TRIAL without a key and nothing at all when it is not connected
+      - name: Check DevExpress license
+        shell: powershell
+        run: |
+          $asm = [Reflection.Assembly]::LoadFrom((Resolve-Path 'Bin\ExecutionPlan.Viewer.exe'))
+          $attr = [Reflection.CustomAttributeData]::GetCustomAttributes($asm) | Where-Object { $_.AttributeType.FullName -eq 'DevExpress.Licensing.DXLicenseInformationAttribute' }
+          if (-not $attr -or $attr.ConstructorArguments[0].Value -eq 'TRIAL') { throw 'DevExpress license is not embedded' }
+          'DevExpress license is embedded'
+
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Item Bin/ExecutionPlan.Viewer.exe).VersionInfo.FileVersion
+          "value=$version" >> $env:GITHUB_OUTPUT
+
+      # the files themselves: GitHub zips every artifact once on download
+      - name: Upload application
+        uses: actions/upload-artifact@v7
+        with:
+          name: Execution Plan Viewer v${{ steps.version.outputs.value }}
+          path: |
+            Bin/*
+            !Bin/SSMS/**
+          if-no-files-found: error
+
+      - name: Upload SSMS extension
+        uses: actions/upload-artifact@v7
+        with:
+          name: Execution Plan Viewer for SSMS v${{ steps.version.outputs.value }}
+          path: Bin/SSMS/*
+          if-no-files-found: error

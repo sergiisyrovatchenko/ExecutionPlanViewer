@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <!-- The desktop application: WinForms shell (tabs, grids, panels, server dialog) on top of ExecutionPlan.Core,
+       which owns the model, the parser, the T-SQL formatter and the tokenizers, and ExecutionPlan.Render, which draws the diagram
+       (SyntaxHighlighter.cs and SyntaxRtf.cs here put the tokens into a RichTextBox). -->
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7D2A5C1E-9B3F-4E6A-8C0D-1F2E3A4B5C6D}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ExecutionPlan.Viewer</RootNamespace>
+    <AssemblyName>ExecutionPlan.Viewer</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+    <Prefer32Bit>false</Prefer32Bit>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- the exe's icon: the logo's mark, every standard size from 16 to 256 -->
+    <ApplicationIcon>Resources\AppIcon.ico</ApplicationIcon>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ExecutionPlan.Core\ExecutionPlan.Core.csproj">
+      <Project>{2F6B8E41-7C3A-4D5E-9B0F-6A1C2D3E4F50}</Project>
+      <Name>ExecutionPlan.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ExecutionPlan.Render\ExecutionPlan.Render.csproj">
+      <Project>{5A8E2C71-3D4B-4F6E-A1C9-7B0D2E3F4A51}</Project>
+      <Name>ExecutionPlan.Render</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Server\ConnectionHistory.cs" />
+    <Compile Include="Server\ExecutionStatsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Server\ExecutionStatsSource.cs" />
+    <Compile Include="Server\IndexSource.cs" />
+    <Compile Include="Grids\ExecutionStatsGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\ExecutionStatsGrid.Designer.cs">
+      <DependentUpon>ExecutionStatsGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SplashScreenBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SplashScreenBox.Designer.cs">
+      <DependentUpon>SplashScreenBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ConnectForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ConnectForm.Designer.cs">
+      <DependentUpon>ConnectForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ErrorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ErrorForm.Designer.cs">
+      <DependentUpon>ErrorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\MainForm.Windows.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainStatusBar.cs" />
+    <Compile Include="Forms\SwitchCurtain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Server\ServerBrowser.cs" />
+    <Compile Include="Resources\Icons.cs" />
+    <Compile Include="Settings\GridLayout.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Grids\RowGridControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\StatementGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\StatementGrid.Designer.cs">
+      <DependentUpon>StatementGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\DockLayout.cs" />
+    <Compile Include="Controls\DockPanelFrame.cs" />
+    <Compile Include="Controls\HeaviestHeader.cs" />
+    <Compile Include="Controls\HeaviestSteps.cs" />
+    <Compile Include="Controls\IDiagramTab.cs" />
+    <Compile Include="Controls\IPlanDiagram.cs" />
+    <Compile Include="Controls\DiagramSide.cs" />
+    <Compile Include="Controls\IZoomable.cs" />
+    <Compile Include="App\ModelSize.cs" />
+    <Compile Include="Controls\CodeTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\OverviewPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\OverviewPage.Designer.cs">
+      <DependentUpon>OverviewPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Compare\CompareTabs.cs" />
+    <Compile Include="Compare\CompareView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Compare\CompareView.Designer.cs">
+      <DependentUpon>CompareView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Compare\StatisticsDiffGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Compare\StatisticsDiffGrid.Designer.cs">
+      <DependentUpon>StatisticsDiffGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Compare\WarningDiffGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Compare\WarningDiffGrid.Designer.cs">
+      <DependentUpon>WarningDiffGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Compare\TextDiffView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Compare\StatementAlignmentView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Compare\PlanTotalsView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Deadlocks\DeadlockView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Deadlocks\DeadlockView.Designer.cs">
+      <DependentUpon>DeadlockView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Deadlocks\DeadlockGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Deadlocks\DeadlockGrid.Designer.cs">
+      <DependentUpon>DeadlockGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Deadlocks\DeadlockGraphView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Grids\OverviewGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\OverviewGrid.Designer.cs">
+      <DependentUpon>OverviewGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Grids\OperatorGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\OperatorGrid.Designer.cs">
+      <DependentUpon>OperatorGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Grids\RowGridEngine.cs" />
+    <Compile Include="Grids\ShareBar.cs" />
+    <Compile Include="Grids\TableIoGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\TableIoGrid.Designer.cs">
+      <DependentUpon>TableIoGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Grids\IndexesGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\IndexesGrid.Designer.cs">
+      <DependentUpon>IndexesGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Grids\StatsGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\StatsGrid.Designer.cs">
+      <DependentUpon>StatsGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Grids\WarningsGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\WarningsGrid.Designer.cs">
+      <DependentUpon>WarningsGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Grids\WaitsGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\WaitsGrid.Designer.cs">
+      <DependentUpon>WaitsGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Grids\MemoryGrantsGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\MemoryGrantsGrid.Designer.cs">
+      <DependentUpon>MemoryGrantsGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Grids\ParametersGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Grids\ParametersGrid.Designer.cs">
+      <DependentUpon>ParametersGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PlanView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\PlanView.Designer.cs">
+      <DependentUpon>PlanView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\PanelHeaders.cs" />
+    <Compile Include="Panels\ExecutionStatsPanel.cs" />
+    <Compile Include="Panels\QueryPanel.cs" />
+    <Compile Include="Panels\PlanPanels.cs" />
+    <Compile Include="Panels\PlanPropertyBag.cs" />
+    <Compile Include="App\CompressedText.cs" />
+    <Compile Include="App\FileAssociation.cs" />
+    <Compile Include="App\PlanPreload.cs" />
+    <Compile Include="Server\PlanSource.cs" />
+    <Compile Include="Server\ServerPlanView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="App\Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="..\Version.cs">
+      <Link>Properties\Version.cs</Link>
+    </Compile>
+    <Compile Include="Panels\SyntaxHighlighter.cs" />
+    <Compile Include="Panels\SyntaxRtf.cs" />
+    <Compile Include="Settings\RecentFiles.cs" />
+    <Compile Include="App\SingleInstance.cs" />
+    <Compile Include="App\UpdateCheck.cs" />
+    <Compile Include="Settings\UserSettings.cs" />
+    <Compile Include="Controls\HeavyOperators.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\XmlTree.cs" />
+    <Compile Include="Controls\XmlTreePanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\XmlTreePanel.Designer.cs">
+      <DependentUpon>XmlTreePanel.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the plan the startup parses, lays out and draws once on a worker thread (Program.BeginDiagramStartup) -->
+    <EmbeddedResource Include="Resources\WarmUp.sqlplan">
+      <LogicalName>WarmUp.sqlplan</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\PlanView.resx">
+      <DependentUpon>PlanView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Grids\OverviewGrid.resx">
+      <DependentUpon>OverviewGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Grids\ParametersGrid.resx">
+      <DependentUpon>ParametersGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Grids\StatementGrid.resx">
+      <DependentUpon>StatementGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Grids\IndexesGrid.resx">
+      <DependentUpon>IndexesGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Grids\StatsGrid.resx">
+      <DependentUpon>StatsGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Grids\TableIoGrid.resx">
+      <DependentUpon>TableIoGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compare\CompareView.resx">
+      <DependentUpon>CompareView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compare\StatisticsDiffGrid.resx">
+      <DependentUpon>StatisticsDiffGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compare\WarningDiffGrid.resx">
+      <DependentUpon>WarningDiffGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Deadlocks\DeadlockView.resx">
+      <DependentUpon>DeadlockView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Deadlocks\DeadlockGrid.resx">
+      <DependentUpon>DeadlockGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Grids\WaitsGrid.resx">
+      <DependentUpon>WaitsGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Grids\MemoryGrantsGrid.resx">
+      <DependentUpon>MemoryGrantsGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Grids\WarningsGrid.resx">
+      <DependentUpon>WarningsGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Grids\OperatorGrid.resx">
+      <DependentUpon>OperatorGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\XmlTreePanel.resx">
+      <DependentUpon>XmlTreePanel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Logo.svg" />
+    <None Include="..\ExecutionPlan.Render\Icons\Actual.svg">
+      <Link>Icons\Actual.svg</Link>
+    </None>
+    <EmbeddedResource Include="Icons\Eraser.svg" />
+    <None Include="Icons\Spy.svg" />
+    <None Include="Icons\KeepPlan.svg" />
+    <EmbeddedResource Include="Icons\Cancel.svg" />
+    <EmbeddedResource Include="Icons\Close.svg" />
+    <EmbeddedResource Include="Icons\CloseAll.svg" />
+    <EmbeddedResource Include="Icons\ExecutionStats.svg" />
+    <EmbeddedResource Include="Icons\Compare.svg" />
+    <EmbeddedResource Include="Icons\Open.svg" />
+    <EmbeddedResource Include="Icons\Diagram.svg" />
+    <EmbeddedResource Include="Icons\OriginalText.svg" />
+    <EmbeddedResource Include="Icons\Stop.svg" />
+    <EmbeddedResource Include="Icons\Deadlock.svg" />
+    <EmbeddedResource Include="Icons\Pause.svg" />
+    <EmbeddedResource Include="Icons\Connect.svg" />
+    <None Include="..\ExecutionPlan.Render\Icons\Compile.svg">
+      <Link>Icons\Compile.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\Cost.svg">
+      <Link>Icons\Cost.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\Cpu.svg">
+      <Link>Icons\Cpu.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\Duration.svg">
+      <Link>Icons\Duration.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\Estimated.svg">
+      <Link>Icons\Estimated.svg</Link>
+    </None>
+    <EmbeddedResource Include="Icons\Granted.svg" />
+    <EmbeddedResource Include="Icons\GroupByIndex.svg" />
+    <EmbeddedResource Include="Icons\GroupByOperator.svg" />
+    <EmbeddedResource Include="Icons\GroupByTable.svg" />
+    <EmbeddedResource Include="Icons\MissingIndexes.svg" />
+    <EmbeddedResource Include="Icons\Indexes.svg" />
+    <EmbeddedResource Include="Icons\Operators.svg" />
+    <EmbeddedResource Include="Icons\PlanSize.svg" />
+    <None Include="..\ExecutionPlan.Render\Icons\Reads.svg">
+      <Link>Icons\Reads.svg</Link>
+    </None>
+    <EmbeddedResource Include="Icons\ResetLayout.svg" />
+    <EmbeddedResource Include="Icons\Server.svg" />
+    <EmbeddedResource Include="Icons\Statements.svg" />
+    <None Include="..\ExecutionPlan.Render\Icons\Udf.svg">
+      <Link>Icons\Udf.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\Waits.svg">
+      <Link>Icons\Waits.svg</Link>
+    </None>
+    <EmbeddedResource Include="Icons\Warnings.svg" />
+    <EmbeddedResource Include="Icons\Writes.svg" />
+    <EmbeddedResource Include="Icons\Executions.svg" />
+    <EmbeddedResource Include="Icons\Procedures.svg" />
+    <EmbeddedResource Include="Icons\LastRun.svg" />
+    <EmbeddedResource Include="Icons\SortAscending.svg" />
+    <EmbeddedResource Include="Icons\SortDescending.svg" />
+    <EmbeddedResource Include="Icons\ClearSort.svg" />
+    <EmbeddedResource Include="Icons\HideColumn.svg" />
+    <EmbeddedResource Include="Icons\ColumnChooser.svg" />
+    <EmbeddedResource Include="Icons\ClearFilter.svg" />
+    <EmbeddedResource Include="Icons\Filter.svg" />
+    <EmbeddedResource Include="Icons\Float.svg" />
+    <EmbeddedResource Include="Icons\Dock.svg" />
+    <EmbeddedResource Include="Icons\AutoHide.svg" />
+    <EmbeddedResource Include="Controls\OverviewPage.resx">
+      <DependentUpon>OverviewPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ErrorForm.resx">
+      <DependentUpon>ErrorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ConnectForm.resx">
+      <DependentUpon>ConnectForm.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.manifest" />
+    <None Include="Resources\AppIcon.ico" />
+    <None Include="..\ExecutionPlan.Render\Icons\ActualSize.svg">
+      <Link>Icons\ActualSize.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\AllStatements.svg">
+      <Link>Icons\AllStatements.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\ArrowActualRows.svg">
+      <Link>Icons\ArrowActualRows.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\ArrowEstimatedRows.svg">
+      <Link>Icons\ArrowEstimatedRows.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\CumulativeCosts.svg">
+      <Link>Icons\CumulativeCosts.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\CollapseJoins.svg">
+      <Link>Icons\CollapseJoins.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\CompactPlan.svg">
+      <Link>Icons\CompactPlan.svg</Link>
+    </None>
+    <None Include="Icons\Script.svg" />
+    <None Include="Icons\Copy.svg" />
+    <None Include="Icons\CopyAll.svg" />
+    <None Include="Icons\Cut.svg" />
+    <None Include="Icons\OpenTabs.svg" />
+    <None Include="..\ExecutionPlan.Render\Icons\ExpandAll.svg">
+      <Link>Icons\ExpandAll.svg</Link>
+    </None>
+    <None Include="Icons\FormatSql.svg" />
+    <None Include="Icons\IgnoreCase.svg" />
+    <None Include="Icons\IgnoreLineBreaks.svg" />
+    <None Include="Icons\IgnoreWhiteSpace.svg" />
+    <None Include="..\ExecutionPlan.Render\Icons\HeaviestCost.svg">
+      <Link>Icons\HeaviestCost.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\HeaviestCpu.svg">
+      <Link>Icons\HeaviestCpu.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\HeaviestDuration.svg">
+      <Link>Icons\HeaviestDuration.svg</Link>
+    </None>
+    <None Include="..\ExecutionPlan.Render\Icons\HeaviestReads.svg">
+      <Link>Icons\HeaviestReads.svg</Link>
+    </None>
+    <None Include="Icons\GitHub.svg" />
+    <None Include="Icons\LinkedIn.svg" />
+    <None Include="..\ExecutionPlan.Render\Icons\OpenInBrowser.svg">
+      <Link>Icons\OpenInBrowser.svg</Link>
+    </None>
+    <None Include="Icons\OpenTime.svg" />
+    <None Include="Icons\Overview.svg" />
+    <None Include="Icons\Parameters.svg" />
+    <None Include="Icons\ParseTime.svg" />
+    <None Include="Icons\Paste.svg" />
+    <None Include="Icons\Properties.svg" />
+    <None Include="Icons\FrameTime.svg" />
+    <None Include="Icons\RenderTime.svg" />
+    <None Include="Icons\ResetPairs.svg" />
+    <None Include="Icons\SaveAs.svg" />
+    <None Include="Icons\SelectAll.svg" />
+    <None Include="Icons\StatementText.svg" />
+    <None Include="Icons\Stats.svg" />
+    <None Include="Icons\Swap.svg" />
+    <None Include="Icons\Unlink.svg" />
+    <None Include="Icons\UpdateAvailable.svg" />
+    <None Include="Icons\ViewMenu.svg" />
+    <None Include="..\ExecutionPlan.Render\Icons\Zoom.svg">
+      <Link>Icons\Zoom.svg</Link>
+    </None>
+    <!-- the PNGs of the icons and of the logo: the library's originals beside the SVGs, kept in the project, not in the exe -->
+    <None Include="Resources\Logo.png" />
+    <None Include="Resources\AppIcon\App016.png" />
+    <None Include="Resources\AppIcon\App020.png" />
+    <None Include="Resources\AppIcon\App024.png" />
+    <None Include="Resources\AppIcon\App032.png" />
+    <None Include="Resources\AppIcon\App040.png" />
+    <None Include="Resources\AppIcon\App048.png" />
+    <None Include="Resources\AppIcon\App064.png" />
+    <None Include="Resources\AppIcon\App096.png" />
+    <None Include="Resources\AppIcon\App128.png" />
+    <None Include="Resources\AppIcon\App256.png" />
+    <None Include="Icons\Eraser.png" />
+    <None Include="Icons\Writes.png" />
+    <None Include="Icons\Executions.png" />
+    <None Include="Icons\Procedures.png" />
+    <None Include="Icons\LastRun.png" />
+    <None Include="Icons\Spy.png" />
+    <None Include="Icons\KeepPlan.png" />
+    <None Include="Icons\Indexes.png" />
+    <None Include="Icons\AutoHide.png" />
+    <None Include="Icons\ClearFilter.png" />
+    <None Include="Icons\ClearSort.png" />
+    <None Include="Icons\Cancel.png" />
+    <None Include="Icons\Close.png" />
+    <None Include="Icons\CloseAll.png" />
+    <None Include="Icons\ExecutionStats.png" />
+    <None Include="Icons\Refresh.svg" />
+    <None Include="Icons\Refresh.png" />
+    <None Include="Icons\Database.svg" />
+    <None Include="Icons\Database.png" />
+    <None Include="Icons\ColumnChooser.png" />
+    <None Include="Icons\Compare.png" />
+    <None Include="Icons\Connect.png" />
+    <None Include="Icons\Copy.png" />
+    <None Include="Icons\CopyAll.png" />
+    <None Include="Icons\Cut.png" />
+    <None Include="Icons\Open.png" />
+    <None Include="Icons\OpenTabs.png" />
+    <None Include="Icons\Diagram.png" />
+    <None Include="Icons\Deadlock.png" />
+    <None Include="Icons\Pause.png" />
+    <None Include="Icons\Dock.png" />
+    <None Include="Icons\Filter.png" />
+    <None Include="Icons\Float.png" />
+    <None Include="Icons\FormatSql.png" />
+    <None Include="Icons\GitHub.png" />
+    <None Include="Icons\Granted.png" />
+    <None Include="Icons\GroupByIndex.png" />
+    <None Include="Icons\GroupByOperator.png" />
+    <None Include="Icons\GroupByTable.png" />
+    <None Include="Icons\HideColumn.png" />
+    <None Include="Icons\IgnoreCase.png" />
+    <None Include="Icons\IgnoreLineBreaks.png" />
+    <None Include="Icons\IgnoreWhiteSpace.png" />
+    <None Include="Icons\LinkedIn.png" />
+    <None Include="Icons\MissingIndexes.png" />
+    <None Include="Icons\OpenTime.png" />
+    <None Include="Icons\Operators.png" />
+    <None Include="Icons\OriginalText.png" />
+    <None Include="Icons\Overview.png" />
+    <None Include="Icons\Parameters.png" />
+    <None Include="Icons\ParseTime.png" />
+    <None Include="Icons\Stop.png" />
+    <None Include="Icons\Script.png" />
+    <None Include="Icons\Paste.png" />
+    <None Include="Icons\PlanSize.png" />
+    <None Include="Icons\Properties.png" />
+    <None Include="Icons\FrameTime.png" />
+    <None Include="Icons\RenderTime.png" />
+    <None Include="Icons\ResetLayout.png" />
+    <None Include="Icons\ResetPairs.png" />
+    <None Include="Icons\SaveAs.png" />
+    <None Include="Icons\SelectAll.png" />
+    <None Include="Icons\Server.png" />
+    <None Include="Icons\SortAscending.png" />
+    <None Include="Icons\SortDescending.png" />
+    <None Include="Icons\StatementText.png" />
+    <None Include="Icons\Statements.png" />
+    <None Include="Icons\Stats.png" />
+    <None Include="Icons\Swap.png" />
+    <None Include="Icons\Unlink.png" />
+    <None Include="Icons\UpdateAvailable.png" />
+    <None Include="Icons\ViewMenu.png" />
+    <None Include="Icons\Warnings.png" />
+  </ItemGroup>
+  <!-- the DevExpress packages -->
+  <Import Project="..\DevExpress.props" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

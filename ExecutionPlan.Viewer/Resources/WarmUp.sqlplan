@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.5" Build="16.0.1000.6"><BatchSequence><Batch><Statements>
+<StmtSimple StatementId="1" StatementText="SELECT * FROM t WHERE a LIKE 'x%'" StatementType="SELECT" StatementSubTreeCost="0.01" StatementEstRows="1">
+<QueryPlan DegreeOfParallelism="1" CachedPlanSize="16" CompileTime="1" CompileCPU="1">
+<MemoryGrantInfo GrantedMemory="1024" MaxUsedMemory="16"/>
+<QueryTimeStats ElapsedTime="2" CpuTime="1"/>
+<RelOp NodeId="0" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="1" EstimatedTotalSubtreeCost="0.01" EstimateCPU="0.001" EstimateIO="0" AvgRowSize="10" Parallel="0">
+<OutputList><ColumnReference Table="[t]" Column="b"/></OutputList>
+<Warnings NoJoinPredicate="true"/>
+<RunTimeInformation><RunTimeCountersPerThread Thread="0" ActualRows="2" ActualExecutions="1" ActualElapsedms="2" ActualCPUms="1"/></RunTimeInformation>
+<NestedLoops Optimized="false"><OuterReferences><ColumnReference Table="[t]" Column="id"/></OuterReferences>
+<RelOp NodeId="1" PhysicalOp="Index Seek" LogicalOp="Index Seek" EstimateRows="1" EstimatedTotalSubtreeCost="0.003" EstimateCPU="0.001" EstimateIO="0.002" AvgRowSize="10" Parallel="0" TableCardinality="100">
+<OutputList><ColumnReference Table="[t]" Column="id"/></OutputList>
+<RunTimeInformation><RunTimeCountersPerThread Thread="0" ActualRows="2" ActualRowsRead="2" ActualExecutions="1" ActualElapsedms="1" ActualCPUms="1" ActualLogicalReads="2"/></RunTimeInformation>
+<IndexScan Ordered="true"><DefinedValues><DefinedValue><ColumnReference Table="[t]" Column="id"/></DefinedValue></DefinedValues>
+<Object Database="[d]" Schema="[dbo]" Table="[t]" Index="[ix_a]" IndexKind="NonClustered"/>
+<SeekPredicates><SeekPredicateNew><SeekKeys><StartRange ScanType="GE"><RangeColumns><ColumnReference Table="[t]" Column="a"/></RangeColumns><RangeExpressions><ScalarOperator ScalarString="'x'"/></RangeExpressions></StartRange></SeekKeys></SeekPredicateNew></SeekPredicates>
+<Predicate><ScalarOperator ScalarString="[t].[a] like 'x%'"/></Predicate>
+</IndexScan></RelOp>
+<RelOp NodeId="2" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedTotalSubtreeCost="0.006" EstimateCPU="0.001" EstimateIO="0.003" AvgRowSize="10" Parallel="0" TableCardinality="100">
+<OutputList><ColumnReference Table="[t]" Column="b"/></OutputList>
+<RunTimeInformation><RunTimeCountersPerThread Thread="0" ActualRows="2" ActualRowsRead="2" ActualExecutions="2" ActualElapsedms="1" ActualCPUms="1" ActualLogicalReads="4"/></RunTimeInformation>
+<IndexScan Lookup="true" Ordered="true"><DefinedValues><DefinedValue><ColumnReference Table="[t]" Column="b"/></DefinedValue></DefinedValues>
+<Object Database="[d]" Schema="[dbo]" Table="[t]" Index="[pk_t]" IndexKind="Clustered"/>
+<SeekPredicates><SeekPredicateNew><SeekKeys><Prefix ScanType="EQ"><RangeColumns><ColumnReference Table="[t]" Column="id"/></RangeColumns><RangeExpressions><ScalarOperator ScalarString="[t].[id]"/></RangeExpressions></Prefix></SeekKeys></SeekPredicateNew></SeekPredicates>
+</IndexScan></RelOp>
+</NestedLoops></RelOp>
+</QueryPlan></StmtSimple>
+</Statements></Batch></BatchSequence></ShowPlanXML>

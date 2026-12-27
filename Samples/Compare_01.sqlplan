@@ -1,0 +1,1231 @@
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.4055.4">
+  <BatchSequence>
+    <Batch>
+      <Statements>
+        <StmtSimple StatementText="SELECT h.SalesOrderID, h.CustomerID, h.OrderDate, h.TotalDue, h.TerritoryID&#xA;INTO #orders&#xA;FROM Sales.SalesOrderHeader h&#xA;WHERE h.OrderDate &gt;= @from AND h.OrderDate &lt; @to" StatementId="1" StatementCompId="3" StatementType="SELECT INTO" RetrievedFromCache="true" StatementSubTreeCost="0.733988" StatementEstRows="5170.23" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0xBCFA5F33A44390B2" QueryPlanHash="0x3FB9B3AB475F1910" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="160">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false">
+          </StatementSetOptions>
+          <QueryPlan DegreeOfParallelism="1" CachedPlanSize="64" CompileTime="8" CompileCPU="7" CompileMemory="520">
+            <MissingIndexes>
+              <MissingIndexGroup Impact="72.6436">
+                <MissingIndex Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]">
+                  <ColumnGroup Usage="INEQUALITY">
+                    <Column Name="[OrderDate]" ColumnId="3">
+                    </Column>
+                  </ColumnGroup>
+                  <ColumnGroup Usage="INCLUDE">
+                    <Column Name="[CustomerID]" ColumnId="11">
+                    </Column>
+                    <Column Name="[TerritoryID]" ColumnId="13">
+                    </Column>
+                    <Column Name="[TotalDue]" ColumnId="23">
+                    </Column>
+                  </ColumnGroup>
+                </MissingIndex>
+              </MissingIndexGroup>
+            </MissingIndexes>
+            <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0">
+            </MemoryGrantInfo>
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="558088" EstimatedPagesCached="418566" EstimatedAvailableDegreeOfParallelism="6" MaxCompileMemory="24318704">
+            </OptimizerHardwareDependentProperties>
+            <QueryTimeStats ElapsedTime="10" CpuTime="10">
+            </QueryTimeStats>
+            <RelOp NodeId="0" PhysicalOp="Table Insert" LogicalOp="Insert" EstimateRows="5170.23" EstimateIO="0.152497" EstimateCPU="0.00517023" AvgRowSize="9" EstimatedTotalSubtreeCost="0.733988" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+              </OutputList>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="14182" Batches="0" ActualElapsedms="9" ActualCPUms="9" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row">
+                </RunTimeCountersPerThread>
+              </RunTimeInformation>
+              <Update DMLRequestSort="0">
+                <Object Table="[#orders]" Storage="RowStore">
+                </Object>
+                <SetPredicate>
+                  <ScalarOperator ScalarString="[#orders].[SalesOrderID] = [Expr1004],[#orders].[CustomerID] = [AdventureWorks2022].[Sales].[SalesOrderHeader].[CustomerID] as [h].[CustomerID],[#orders].[OrderDate] = [AdventureWorks2022].[Sales].[SalesOrderHeader].[OrderDate] as [h].[OrderDate],[#orders].[TotalDue] = [h].[TotalDue],[#orders].[TerritoryID] = [AdventureWorks2022].[Sales].[SalesOrderHeader].[TerritoryID] as [h].[TerritoryID]">
+                    <ScalarExpressionList>
+                      <ScalarOperator>
+                        <MultipleAssign>
+                          <Assign>
+                            <ColumnReference Table="[#orders]" Column="SalesOrderID">
+                            </ColumnReference>
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Column="Expr1004">
+                                </ColumnReference>
+                              </Identifier>
+                            </ScalarOperator>
+                          </Assign>
+                          <Assign>
+                            <ColumnReference Table="[#orders]" Column="CustomerID">
+                            </ColumnReference>
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="CustomerID">
+                                </ColumnReference>
+                              </Identifier>
+                            </ScalarOperator>
+                          </Assign>
+                          <Assign>
+                            <ColumnReference Table="[#orders]" Column="OrderDate">
+                            </ColumnReference>
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="OrderDate">
+                                </ColumnReference>
+                              </Identifier>
+                            </ScalarOperator>
+                          </Assign>
+                          <Assign>
+                            <ColumnReference Table="[#orders]" Column="TotalDue">
+                            </ColumnReference>
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Table="[h]" Column="TotalDue" ComputedColumn="1">
+                                </ColumnReference>
+                              </Identifier>
+                            </ScalarOperator>
+                          </Assign>
+                          <Assign>
+                            <ColumnReference Table="[#orders]" Column="TerritoryID">
+                            </ColumnReference>
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="TerritoryID">
+                                </ColumnReference>
+                              </Identifier>
+                            </ScalarOperator>
+                          </Assign>
+                        </MultipleAssign>
+                      </ScalarOperator>
+                    </ScalarExpressionList>
+                  </ScalarOperator>
+                </SetPredicate>
+                <RelOp NodeId="1" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="5170.23" EstimateIO="0" EstimateCPU="0.0031465" AvgRowSize="35" EstimatedTotalSubtreeCost="0.548631" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="OrderDate">
+                    </ColumnReference>
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="CustomerID">
+                    </ColumnReference>
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="TerritoryID">
+                    </ColumnReference>
+                    <ColumnReference Table="[h]" Column="TotalDue" ComputedColumn="1">
+                    </ColumnReference>
+                    <ColumnReference Column="Expr1004">
+                    </ColumnReference>
+                  </OutputList>
+                  <ComputeScalar>
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Table="[h]" Column="TotalDue" ComputedColumn="1">
+                        </ColumnReference>
+                        <ScalarOperator ScalarString="[AdventureWorks2022].[Sales].[SalesOrderHeader].[TotalDue] as [h].[TotalDue]">
+                          <Identifier>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="TotalDue" ComputedColumn="1">
+                            </ColumnReference>
+                          </Identifier>
+                        </ScalarOperator>
+                      </DefinedValue>
+                      <DefinedValue>
+                        <ColumnReference Column="Expr1004">
+                        </ColumnReference>
+                        <ScalarOperator ScalarString="setidentity([AdventureWorks2022].[Sales].[SalesOrderHeader].[SalesOrderID] as [h].[SalesOrderID],(-7),(0),N'#orders')">
+                          <Intrinsic FunctionName="setidentity">
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="SalesOrderID">
+                                </ColumnReference>
+                              </Identifier>
+                            </ScalarOperator>
+                            <ScalarOperator>
+                              <Const ConstValue="(-7)">
+                              </Const>
+                            </ScalarOperator>
+                            <ScalarOperator>
+                              <Const ConstValue="(0)">
+                              </Const>
+                            </ScalarOperator>
+                            <ScalarOperator>
+                              <Const ConstValue="N'#orders'">
+                              </Const>
+                            </ScalarOperator>
+                          </Intrinsic>
+                        </ScalarOperator>
+                      </DefinedValue>
+                    </DefinedValues>
+                    <RelOp NodeId="2" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="5170.23" EstimateIO="0" EstimateCPU="0.0031465" AvgRowSize="35" EstimatedTotalSubtreeCost="0.545484" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="SalesOrderID">
+                        </ColumnReference>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="OrderDate">
+                        </ColumnReference>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="CustomerID">
+                        </ColumnReference>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="TerritoryID">
+                        </ColumnReference>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="TotalDue" ComputedColumn="1">
+                        </ColumnReference>
+                      </OutputList>
+                      <ComputeScalar>
+                        <DefinedValues>
+                          <DefinedValue>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="TotalDue" ComputedColumn="1">
+                            </ColumnReference>
+                            <ScalarOperator ScalarString="isnull([AdventureWorks2022].[Sales].[SalesOrderHeader].[SubTotal] as [h].[SubTotal]+[AdventureWorks2022].[Sales].[SalesOrderHeader].[TaxAmt] as [h].[TaxAmt]+[AdventureWorks2022].[Sales].[SalesOrderHeader].[Freight] as [h].[Freight],($0.0000))">
+                              <Intrinsic FunctionName="isnull">
+                                <ScalarOperator>
+                                  <Arithmetic Operation="ADD">
+                                    <ScalarOperator>
+                                      <Arithmetic Operation="ADD">
+                                        <ScalarOperator>
+                                          <Identifier>
+                                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="SubTotal">
+                                            </ColumnReference>
+                                          </Identifier>
+                                        </ScalarOperator>
+                                        <ScalarOperator>
+                                          <Identifier>
+                                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="TaxAmt">
+                                            </ColumnReference>
+                                          </Identifier>
+                                        </ScalarOperator>
+                                      </Arithmetic>
+                                    </ScalarOperator>
+                                    <ScalarOperator>
+                                      <Identifier>
+                                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="Freight">
+                                        </ColumnReference>
+                                      </Identifier>
+                                    </ScalarOperator>
+                                  </Arithmetic>
+                                </ScalarOperator>
+                                <ScalarOperator>
+                                  <Const ConstValue="($0.0000)">
+                                  </Const>
+                                </ScalarOperator>
+                              </Intrinsic>
+                            </ScalarOperator>
+                          </DefinedValue>
+                        </DefinedValues>
+                        <RelOp NodeId="3" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="5170.23" EstimatedRowsRead="31465" EstimateIO="0.507569" EstimateCPU="0.0347685" AvgRowSize="51" EstimatedTotalSubtreeCost="0.542338" TableCardinality="31465" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                          <OutputList>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="SalesOrderID">
+                            </ColumnReference>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="OrderDate">
+                            </ColumnReference>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="CustomerID">
+                            </ColumnReference>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="TerritoryID">
+                            </ColumnReference>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="SubTotal">
+                            </ColumnReference>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="TaxAmt">
+                            </ColumnReference>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="Freight">
+                            </ColumnReference>
+                          </OutputList>
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="14182" Batches="0" ActualElapsedms="6" ActualCPUms="5" ActualScans="1" ActualLogicalReads="686" ActualPhysicalReads="1" ActualReadAheads="682" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="31465" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row">
+                            </RunTimeCountersPerThread>
+                          </RunTimeInformation>
+                          <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                            <DefinedValues>
+                              <DefinedValue>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="SalesOrderID">
+                                </ColumnReference>
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="OrderDate">
+                                </ColumnReference>
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="CustomerID">
+                                </ColumnReference>
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="TerritoryID">
+                                </ColumnReference>
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="SubTotal">
+                                </ColumnReference>
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="TaxAmt">
+                                </ColumnReference>
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="Freight">
+                                </ColumnReference>
+                              </DefinedValue>
+                            </DefinedValues>
+                            <Object Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Index="[PK_SalesOrderHeader_SalesOrderID]" Alias="[h]" IndexKind="Clustered" Storage="RowStore">
+                            </Object>
+                            <Predicate>
+                              <ScalarOperator ScalarString="[AdventureWorks2022].[Sales].[SalesOrderHeader].[OrderDate] as [h].[OrderDate]&gt;=[@from] AND [AdventureWorks2022].[Sales].[SalesOrderHeader].[OrderDate] as [h].[OrderDate]&lt;[@to]">
+                                <Logical Operation="AND">
+                                  <ScalarOperator>
+                                    <Compare CompareOp="GE">
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="OrderDate">
+                                          </ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Column="@from">
+                                          </ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                    </Compare>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Compare CompareOp="LT">
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderHeader]" Alias="[h]" Column="OrderDate">
+                                          </ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Column="@to">
+                                          </ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                    </Compare>
+                                  </ScalarOperator>
+                                </Logical>
+                              </ScalarOperator>
+                            </Predicate>
+                          </IndexScan>
+                        </RelOp>
+                      </ComputeScalar>
+                    </RelOp>
+                  </ComputeScalar>
+                </RelOp>
+              </Update>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@to" ParameterDataType="date" ParameterRuntimeValue="'2014-01-01'">
+              </ColumnReference>
+              <ColumnReference Column="@from" ParameterDataType="date" ParameterRuntimeValue="'2013-01-01'">
+              </ColumnReference>
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="insert [#orders_____________________________________________________________________________________________________________00000000000D] select * from [#orders_____________________________________________________________________________________________________________00000000000D]" StatementId="2" StatementCompId="10" StatementType="INSERT" RetrievedFromCache="false" StatementSubTreeCost="1.403" StatementEstRows="14182" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x9FDE341AA14CE847" QueryPlanHash="0xC356BF552998ED69" CardinalityEstimationModelVersion="160">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="1" MemoryGrant="2608" CachedPlanSize="24" CompileTime="0" CompileCPU="0" CompileMemory="128">
+            <MemoryGrantInfo SerialRequiredMemory="512" SerialDesiredMemory="2608" RequiredMemory="512" DesiredMemory="2608" RequestedMemory="2608" GrantWaitTime="0" MaxQueryMemory="5915264" GrantedMemory="2608" MaxUsedMemory="1088" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="558088" EstimatedPagesCached="418566" EstimatedAvailableDegreeOfParallelism="6" MaxCompileMemory="24318704" />
+            <QueryTimeStats ElapsedTime="8" CpuTime="8" />
+            <RelOp NodeId="0" PhysicalOp="Index Insert" LogicalOp="Insert" EstimateRows="14182" EstimateIO="0.412649" EstimateCPU="0.014182" AvgRowSize="9" EstimatedTotalSubtreeCost="1.403" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList />
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="8" ActualCPUms="8" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+              </RunTimeInformation>
+              <CreateIndex>
+                <Object Database="[tempdb]" Schema="[dbo]" Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Index="[IX_orders]" Storage="RowStore" />
+                <RelOp NodeId="1" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="14182" EstimateIO="0.0112613" EstimateCPU="0.897881" AvgRowSize="35" EstimatedTotalSubtreeCost="0.976172" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Column="RowRefSrc1006" />
+                  </OutputList>
+                  <MemoryFractions Input="1" Output="1" />
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="14182" Batches="0" ActualElapsedms="5" ActualCPUms="5" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="2416" OutputMemoryGrant="2608" UsedMemoryGrant="1088" ActualExecutionMode="Row" />
+                  </RunTimeInformation>
+                  <Sort Distinct="0">
+                    <OrderBy>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Column="CustomerID" />
+                      </OrderByColumn>
+                    </OrderBy>
+                    <RelOp NodeId="2" PhysicalOp="Table Scan" LogicalOp="Table Scan" EstimateRows="14182" EstimatedRowsRead="14182" EstimateIO="0.0512731" EstimateCPU="0.0157572" AvgRowSize="35" EstimatedTotalSubtreeCost="0.0670303" TableCardinality="14182" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Column="SalesOrderID" />
+                        <ColumnReference Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Column="CustomerID" />
+                        <ColumnReference Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Column="OrderDate" />
+                        <ColumnReference Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Column="TotalDue" />
+                        <ColumnReference Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Column="TerritoryID" />
+                      </OutputList>
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="14182" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="1" ActualLogicalReads="66" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="14182" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <TableScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                        <DefinedValues>
+                          <DefinedValue>
+                            <ColumnReference Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Column="SalesOrderID" />
+                          </DefinedValue>
+                          <DefinedValue>
+                            <ColumnReference Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Column="CustomerID" />
+                          </DefinedValue>
+                          <DefinedValue>
+                            <ColumnReference Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Column="OrderDate" />
+                          </DefinedValue>
+                          <DefinedValue>
+                            <ColumnReference Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Column="TotalDue" />
+                          </DefinedValue>
+                          <DefinedValue>
+                            <ColumnReference Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Column="TerritoryID" />
+                          </DefinedValue>
+                        </DefinedValues>
+                        <Object Database="[tempdb]" Schema="[dbo]" Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Storage="RowStore" />
+                      </TableScan>
+                    </RelOp>
+                  </Sort>
+                </RelOp>
+              </CreateIndex>
+            </RelOp>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="SELECT p.ProductID, p.Name, SUM(d.LineTotal) AS Sold&#xA;FROM #orders o&#xA;JOIN Sales.SalesOrderDetail d ON d.SalesOrderID = o.SalesOrderID&#xA;JOIN Production.Product p ON p.ProductID = d.ProductID&#xA;WHERE p.Name LIKE N'%Bike%'&#xA;GROUP BY p.ProductID, p.Name&#xA;ORDER BY Sold DESC" StatementId="3" StatementCompId="5" StatementType="SELECT" RetrievedFromCache="true" StatementSubTreeCost="1.45609" StatementEstRows="1" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x9AC69ABB7A2E3E77" QueryPlanHash="0x49D7221A5E20E405" StatementOptmEarlyAbortReason="TimeOut" CardinalityEstimationModelVersion="160">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="1" MemoryGrant="1904" CachedPlanSize="64" CompileTime="15" CompileCPU="13" CompileMemory="1200">
+            <MissingIndexes>
+              <MissingIndexGroup Impact="84.0342">
+                <MissingIndex Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]">
+                  <ColumnGroup Usage="EQUALITY">
+                    <Column Name="[ProductID]" ColumnId="5" />
+                  </ColumnGroup>
+                  <ColumnGroup Usage="INCLUDE">
+                    <Column Name="[LineTotal]" ColumnId="9" />
+                  </ColumnGroup>
+                </MissingIndex>
+              </MissingIndexGroup>
+              <MissingIndexGroup Impact="13.8148">
+                <MissingIndex Database="[tempdb]" Schema="[dbo]" Table="[#orders_____________________________________________________________________________________________________________00000000000D]">
+                  <ColumnGroup Usage="EQUALITY">
+                    <Column Name="[SalesOrderID]" ColumnId="1" />
+                  </ColumnGroup>
+                </MissingIndex>
+              </MissingIndexGroup>
+            </MissingIndexes>
+            <MemoryGrantInfo SerialRequiredMemory="1536" SerialDesiredMemory="1904" RequiredMemory="1536" DesiredMemory="1904" RequestedMemory="1904" GrantWaitTime="0" MaxQueryMemory="5915264" GrantedMemory="1904" MaxUsedMemory="680" LastRequestedMemory="0" IsMemoryGrantFeedbackAdjusted="No: First Execution" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="558088" EstimatedPagesCached="418566" EstimatedAvailableDegreeOfParallelism="6" MaxCompileMemory="24318704" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:33.31" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Product_ProductID]" Table="[Product]" Schema="[Production]" Database="[AdventureWorks2022]" />
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:34.60" ModificationCount="0" SamplingPercent="100" Statistics="[AK_SalesOrderDetail_rowguid]" Table="[SalesOrderDetail]" Schema="[Sales]" Database="[AdventureWorks2022]" />
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:34.68" ModificationCount="0" SamplingPercent="100" Statistics="[IX_SalesOrderDetail_ProductID]" Table="[SalesOrderDetail]" Schema="[Sales]" Database="[AdventureWorks2022]" />
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:34.43" ModificationCount="0" SamplingPercent="100" Statistics="[AK_Product_Name]" Table="[Product]" Schema="[Production]" Database="[AdventureWorks2022]" />
+              <StatisticsInfo LastUpdate="2026-12-08T10:04:12.63" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000001_AB721A30]" Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Schema="[dbo]" Database="[tempdb]" />
+              <StatisticsInfo LastUpdate="2026-12-06T19:15:54.98" ModificationCount="0" SamplingPercent="100" Statistics="[PK_SalesOrderDetail_SalesOrderID_SalesOrderDetailID]" Table="[SalesOrderDetail]" Schema="[Sales]" Database="[AdventureWorks2022]" />
+            </OptimizerStatsUsage>
+            <WaitStats>
+              <Wait WaitType="PAGEIOLATCH_SH" WaitTimeMs="4" WaitCount="12" />
+            </WaitStats>
+            <QueryTimeStats ElapsedTime="57" CpuTime="54" />
+            <RelOp NodeId="0" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="1" EstimateIO="0.0112613" EstimateCPU="0.000100082" AvgRowSize="82" EstimatedTotalSubtreeCost="1.45609" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Alias="[p]" Column="ProductID" />
+                <ColumnReference Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Alias="[p]" Column="Name" />
+                <ColumnReference Column="Expr1004" />
+              </OutputList>
+              <MemoryFractions Input="0.0869565" Output="1" />
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="3" Batches="0" ActualElapsedms="57" ActualCPUms="54" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="544" OutputMemoryGrant="496" UsedMemoryGrant="16" ActualExecutionMode="Row" />
+              </RunTimeInformation>
+              <Sort Distinct="0">
+                <OrderBy>
+                  <OrderByColumn Ascending="0">
+                    <ColumnReference Column="Expr1004" />
+                  </OrderByColumn>
+                </OrderBy>
+                <RelOp NodeId="2" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="1.43996" EstimateIO="0" EstimateCPU="6.0192e-06" AvgRowSize="82" EstimatedTotalSubtreeCost="1.44473" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Alias="[p]" Column="ProductID" />
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Alias="[p]" Column="Name" />
+                    <ColumnReference Column="Expr1004" />
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="3" Batches="0" ActualElapsedms="57" ActualCPUms="54" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                  </RunTimeInformation>
+                  <NestedLoops Optimized="0">
+                    <OuterReferences>
+                      <ColumnReference Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Alias="[p]" Column="ProductID" />
+                    </OuterReferences>
+                    <RelOp NodeId="3" PhysicalOp="Index Scan" LogicalOp="Index Scan" EstimateRows="1.44" EstimatedRowsRead="504" EstimateIO="0.00534722" EstimateCPU="0.0007114" AvgRowSize="65" EstimatedTotalSubtreeCost="0.00605862" TableCardinality="504" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Alias="[p]" Column="ProductID" />
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Alias="[p]" Column="Name" />
+                      </OutputList>
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="5" Batches="0" ActualElapsedms="1" ActualCPUms="0" ActualScans="1" ActualLogicalReads="6" ActualPhysicalReads="1" ActualReadAheads="11" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="504" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <IndexScan Ordered="0" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                        <DefinedValues>
+                          <DefinedValue>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Alias="[p]" Column="ProductID" />
+                          </DefinedValue>
+                          <DefinedValue>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Alias="[p]" Column="Name" />
+                          </DefinedValue>
+                        </DefinedValues>
+                        <Object Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Index="[AK_Product_Name]" Alias="[p]" IndexKind="NonClustered" Storage="RowStore" />
+                        <Predicate>
+                          <ScalarOperator ScalarString="[AdventureWorks2022].[Production].[Product].[Name] as [p].[Name] like N'%Bike%'">
+                            <Intrinsic FunctionName="like">
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Alias="[p]" Column="Name" />
+                                </Identifier>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Const ConstValue="N'%Bike%'" />
+                              </ScalarOperator>
+                            </Intrinsic>
+                          </ScalarOperator>
+                        </Predicate>
+                      </IndexScan>
+                    </RelOp>
+                    <RelOp NodeId="4" PhysicalOp="Stream Aggregate" LogicalOp="Aggregate" EstimateRows="1" EstimateIO="0" EstimateCPU="0.000127885" AvgRowSize="24" EstimatedTotalSubtreeCost="1.43822" Parallel="0" EstimateRebinds="0.44" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Column="Expr1004" />
+                      </OutputList>
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="3" Batches="0" ActualElapsedms="56" ActualCPUms="53" ActualEndOfScans="2" ActualExecutions="5" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <StreamAggregate>
+                        <DefinedValues>
+                          <DefinedValue>
+                            <ColumnReference Column="Expr1004" />
+                            <ScalarOperator ScalarString="SUM([Expr1005])">
+                              <Aggregate Distinct="0" AggType="SUM">
+                                <ScalarOperator>
+                                  <Identifier>
+                                    <ColumnReference Column="Expr1005" />
+                                  </Identifier>
+                                </ScalarOperator>
+                              </Aggregate>
+                            </ScalarOperator>
+                          </DefinedValue>
+                        </DefinedValues>
+                        <RelOp NodeId="5" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="212.308" EstimateIO="0" EstimateCPU="0.0906718" AvgRowSize="24" EstimatedTotalSubtreeCost="1.43804" Parallel="0" EstimateRebinds="0.44" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                          <OutputList>
+                            <ColumnReference Column="Expr1005" />
+                          </OutputList>
+                          <MemoryFractions Input="0.913043" Output="0.913043" />
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="1374" Batches="0" ActualElapsedms="56" ActualCPUms="53" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="5" ActualExecutions="5" InputMemoryGrant="1360" OutputMemoryGrant="1360" UsedMemoryGrant="680" ActualExecutionMode="Row" />
+                          </RunTimeInformation>
+                          <Hash>
+                            <DefinedValues />
+                            <HashKeysBuild>
+                              <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="SalesOrderID" />
+                            </HashKeysBuild>
+                            <HashKeysProbe>
+                              <ColumnReference Table="#orders" Alias="[o]" Column="SalesOrderID" />
+                            </HashKeysProbe>
+                            <RelOp NodeId="6" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="456.079" EstimateIO="0" EstimateCPU="0.0121317" AvgRowSize="32" EstimatedTotalSubtreeCost="1.14746" Parallel="0" EstimateRebinds="0" EstimateRewinds="0.44" EstimatedExecutionMode="Row">
+                              <OutputList>
+                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="SalesOrderID" />
+                                <ColumnReference Column="Expr1005" />
+                              </OutputList>
+                              <ComputeScalar>
+                                <DefinedValues>
+                                  <DefinedValue>
+                                    <ColumnReference Column="Expr1005" />
+                                    <ScalarOperator ScalarString="[AdventureWorks2022].[Sales].[SalesOrderDetail].[LineTotal] as [d].[LineTotal]">
+                                      <Identifier>
+                                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="LineTotal" ComputedColumn="1" />
+                                      </Identifier>
+                                    </ScalarOperator>
+                                  </DefinedValue>
+                                </DefinedValues>
+                                <RelOp NodeId="7" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="456.079" EstimateIO="0" EstimateCPU="0.0121317" AvgRowSize="32" EstimatedTotalSubtreeCost="1.12999" Parallel="0" EstimateRebinds="0" EstimateRewinds="0.44" EstimatedExecutionMode="Row">
+                                  <OutputList>
+                                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="SalesOrderID" />
+                                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="LineTotal" ComputedColumn="1" />
+                                  </OutputList>
+                                  <ComputeScalar>
+                                    <DefinedValues>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="LineTotal" ComputedColumn="1" />
+                                        <ScalarOperator ScalarString="isnull(CONVERT_IMPLICIT(numeric(19,4),[AdventureWorks2022].[Sales].[SalesOrderDetail].[UnitPrice] as [d].[UnitPrice],0)*((1.0)-CONVERT_IMPLICIT(numeric(19,4),[AdventureWorks2022].[Sales].[SalesOrderDetail].[UnitPriceDiscount] as [d].[UnitPriceDiscount],0))*CONVERT_IMPLICIT(numeric(5,0),[AdventureWorks2022].[Sales].[SalesOrderDetail].[OrderQty] as [d].[OrderQty],0),(0.000000))">
+                                          <Intrinsic FunctionName="isnull">
+                                            <ScalarOperator>
+                                              <Arithmetic Operation="MULT">
+                                                <ScalarOperator>
+                                                  <Arithmetic Operation="MULT">
+                                                    <ScalarOperator>
+                                                      <Convert DataType="numeric" Precision="19" Scale="4" Style="0" Implicit="1">
+                                                        <ScalarOperator>
+                                                          <Identifier>
+                                                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="UnitPrice" />
+                                                          </Identifier>
+                                                        </ScalarOperator>
+                                                      </Convert>
+                                                    </ScalarOperator>
+                                                    <ScalarOperator>
+                                                      <Arithmetic Operation="SUB">
+                                                        <ScalarOperator>
+                                                          <Const ConstValue="(1.0)" />
+                                                        </ScalarOperator>
+                                                        <ScalarOperator>
+                                                          <Convert DataType="numeric" Precision="19" Scale="4" Style="0" Implicit="1">
+                                                            <ScalarOperator>
+                                                              <Identifier>
+                                                                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="UnitPriceDiscount" />
+                                                              </Identifier>
+                                                            </ScalarOperator>
+                                                          </Convert>
+                                                        </ScalarOperator>
+                                                      </Arithmetic>
+                                                    </ScalarOperator>
+                                                  </Arithmetic>
+                                                </ScalarOperator>
+                                                <ScalarOperator>
+                                                  <Convert DataType="numeric" Precision="5" Scale="0" Style="0" Implicit="1">
+                                                    <ScalarOperator>
+                                                      <Identifier>
+                                                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="OrderQty" />
+                                                      </Identifier>
+                                                    </ScalarOperator>
+                                                  </Convert>
+                                                </ScalarOperator>
+                                              </Arithmetic>
+                                            </ScalarOperator>
+                                            <ScalarOperator>
+                                              <Const ConstValue="(0.000000)" />
+                                            </ScalarOperator>
+                                          </Intrinsic>
+                                        </ScalarOperator>
+                                      </DefinedValue>
+                                    </DefinedValues>
+                                    <RelOp NodeId="8" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="456.079" EstimatedRowsRead="121317" EstimateIO="0.920241" EstimateCPU="0.133527" AvgRowSize="33" EstimatedTotalSubtreeCost="1.11252" TableCardinality="121317" Parallel="0" EstimateRebinds="0" EstimateRewinds="0.44" EstimatedExecutionMode="Row">
+                                      <OutputList>
+                                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="SalesOrderID" />
+                                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="OrderQty" />
+                                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="UnitPrice" />
+                                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="UnitPriceDiscount" />
+                                      </OutputList>
+                                      <RunTimeInformation>
+                                        <RunTimeCountersPerThread Thread="0" ActualRows="2604" Batches="0" ActualElapsedms="44" ActualCPUms="41" ActualScans="5" ActualLogicalReads="6250" ActualPhysicalReads="3" ActualReadAheads="1302" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="606585" ActualEndOfScans="5" ActualExecutions="5" ActualExecutionMode="Row" />
+                                      </RunTimeInformation>
+                                      <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                        <DefinedValues>
+                                          <DefinedValue>
+                                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="SalesOrderID" />
+                                          </DefinedValue>
+                                          <DefinedValue>
+                                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="OrderQty" />
+                                          </DefinedValue>
+                                          <DefinedValue>
+                                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="UnitPrice" />
+                                          </DefinedValue>
+                                          <DefinedValue>
+                                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="UnitPriceDiscount" />
+                                          </DefinedValue>
+                                        </DefinedValues>
+                                        <Object Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Index="[PK_SalesOrderDetail_SalesOrderID_SalesOrderDetailID]" Alias="[d]" IndexKind="Clustered" Storage="RowStore" />
+                                        <Predicate>
+                                          <ScalarOperator ScalarString="[AdventureWorks2022].[Sales].[SalesOrderDetail].[ProductID] as [d].[ProductID]=[AdventureWorks2022].[Production].[Product].[ProductID] as [p].[ProductID]">
+                                            <Compare CompareOp="EQ">
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesOrderDetail]" Alias="[d]" Column="ProductID" />
+                                                </Identifier>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[AdventureWorks2022]" Schema="[Production]" Table="[Product]" Alias="[p]" Column="ProductID" />
+                                                </Identifier>
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                        </Predicate>
+                                      </IndexScan>
+                                    </RelOp>
+                                  </ComputeScalar>
+                                </RelOp>
+                              </ComputeScalar>
+                            </RelOp>
+                            <RelOp NodeId="9" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="14182" EstimatedRowsRead="14182" EstimateIO="0.0535739" EstimateCPU="0.0156787" AvgRowSize="11" EstimatedTotalSubtreeCost="0.0761512" TableCardinality="14182" Parallel="0" EstimateRebinds="0" EstimateRewinds="0.44" EstimatedExecutionMode="Row">
+                              <OutputList>
+                                <ColumnReference Table="#orders" Alias="[o]" Column="SalesOrderID" />
+                              </OutputList>
+                              <RunTimeInformation>
+                                <RunTimeCountersPerThread Thread="0" ActualRows="70910" Batches="0" ActualElapsedms="6" ActualCPUms="6" ActualScans="5" ActualLogicalReads="350" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="70910" ActualEndOfScans="5" ActualExecutions="5" ActualExecutionMode="Row" />
+                              </RunTimeInformation>
+                              <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                <DefinedValues>
+                                  <DefinedValue>
+                                    <ColumnReference Table="#orders" Alias="[o]" Column="SalesOrderID" />
+                                  </DefinedValue>
+                                </DefinedValues>
+                                <Object Database="[tempdb]" Schema="[dbo]" Table="[#orders]" Index="[IX_orders]" Alias="[o]" Storage="RowStore" />
+                              </IndexScan>
+                            </RelOp>
+                          </Hash>
+                        </RelOp>
+                      </StreamAggregate>
+                    </RelOp>
+                  </NestedLoops>
+                </RelOp>
+              </Sort>
+            </RelOp>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="SELECT o.CustomerID, SUM(o.TotalDue) AS Total, COUNT(*) AS Orders, MAX(o.OrderDate) AS LastOrder&#xA;FROM #orders o&#xA;GROUP BY o.CustomerID&#xA;ORDER BY Total DESC" StatementId="4" StatementCompId="6" StatementType="SELECT" RetrievedFromCache="true" StatementSubTreeCost="0.778996" StatementEstRows="11095" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x2AD5B79F212A0B73" QueryPlanHash="0xB8994D11799169FA" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="160">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="1" MemoryGrant="2064" CachedPlanSize="24" CompileTime="0" CompileCPU="0" CompileMemory="272">
+            <MemoryGrantInfo SerialRequiredMemory="512" SerialDesiredMemory="2064" RequiredMemory="512" DesiredMemory="2064" RequestedMemory="2064" GrantWaitTime="0" MaxQueryMemory="5915264" GrantedMemory="2064" MaxUsedMemory="776" LastRequestedMemory="0" IsMemoryGrantFeedbackAdjusted="No: First Execution" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="558088" EstimatedPagesCached="418566" EstimatedAvailableDegreeOfParallelism="6" MaxCompileMemory="24318704" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-08T10:04:12.62" ModificationCount="0" SamplingPercent="100" Statistics="[IX_orders]" Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Schema="[dbo]" Database="[tempdb]" />
+            </OptimizerStatsUsage>
+            <WaitStats>
+              <Wait WaitType="ASYNC_NETWORK_IO" WaitTimeMs="3" WaitCount="22" />
+            </WaitStats>
+            <QueryTimeStats ElapsedTime="12" CpuTime="8" />
+            <RelOp NodeId="0" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="11095" EstimateIO="0.0112613" EstimateCPU="0.684425" AvgRowSize="31" EstimatedTotalSubtreeCost="0.778996" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Table="#orders" Alias="[o]" Column="CustomerID" />
+                <ColumnReference Column="Expr1002" />
+                <ColumnReference Column="Expr1003" />
+                <ColumnReference Column="Expr1004" />
+              </OutputList>
+              <MemoryFractions Input="1" Output="1" />
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="11095" Batches="0" ActualElapsedms="6" ActualCPUms="6" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="2064" OutputMemoryGrant="1680" UsedMemoryGrant="776" ActualExecutionMode="Row" />
+              </RunTimeInformation>
+              <Sort Distinct="0">
+                <OrderBy>
+                  <OrderByColumn Ascending="0">
+                    <ColumnReference Column="Expr1002" />
+                  </OrderByColumn>
+                </OrderBy>
+                <RelOp NodeId="1" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="11095" EstimateIO="0" EstimateCPU="0" AvgRowSize="31" EstimatedTotalSubtreeCost="0.0833093" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Table="#orders" Alias="[o]" Column="CustomerID" />
+                    <ColumnReference Column="Expr1002" />
+                    <ColumnReference Column="Expr1003" />
+                    <ColumnReference Column="Expr1004" />
+                  </OutputList>
+                  <ComputeScalar>
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Column="Expr1003" />
+                        <ScalarOperator ScalarString="CONVERT_IMPLICIT(int,[Expr1009],0)">
+                          <Convert DataType="int" Style="0" Implicit="1">
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Column="Expr1009" />
+                              </Identifier>
+                            </ScalarOperator>
+                          </Convert>
+                        </ScalarOperator>
+                      </DefinedValue>
+                    </DefinedValues>
+                    <RelOp NodeId="2" PhysicalOp="Stream Aggregate" LogicalOp="Aggregate" EstimateRows="11095" EstimateIO="0" EstimateCPU="0.0140567" AvgRowSize="31" EstimatedTotalSubtreeCost="0.0833093" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Table="#orders" Alias="[o]" Column="CustomerID" />
+                        <ColumnReference Column="Expr1002" />
+                        <ColumnReference Column="Expr1004" />
+                        <ColumnReference Column="Expr1009" />
+                      </OutputList>
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="11095" Batches="0" ActualElapsedms="3" ActualCPUms="3" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <StreamAggregate>
+                        <DefinedValues>
+                          <DefinedValue>
+                            <ColumnReference Column="Expr1009" />
+                            <ScalarOperator ScalarString="Count(*)">
+                              <Aggregate AggType="countstar" Distinct="0" />
+                            </ScalarOperator>
+                          </DefinedValue>
+                          <DefinedValue>
+                            <ColumnReference Column="Expr1002" />
+                            <ScalarOperator ScalarString="SUM(#orders.[TotalDue] as [o].[TotalDue])">
+                              <Aggregate Distinct="0" AggType="SUM">
+                                <ScalarOperator>
+                                  <Identifier>
+                                    <ColumnReference Table="#orders" Alias="[o]" Column="TotalDue" />
+                                  </Identifier>
+                                </ScalarOperator>
+                              </Aggregate>
+                            </ScalarOperator>
+                          </DefinedValue>
+                          <DefinedValue>
+                            <ColumnReference Column="Expr1004" />
+                            <ScalarOperator ScalarString="MAX(#orders.[OrderDate] as [o].[OrderDate])">
+                              <Aggregate Distinct="0" AggType="MAX">
+                                <ScalarOperator>
+                                  <Identifier>
+                                    <ColumnReference Table="#orders" Alias="[o]" Column="OrderDate" />
+                                  </Identifier>
+                                </ScalarOperator>
+                              </Aggregate>
+                            </ScalarOperator>
+                          </DefinedValue>
+                        </DefinedValues>
+                        <GroupBy>
+                          <ColumnReference Table="#orders" Alias="[o]" Column="CustomerID" />
+                        </GroupBy>
+                        <RelOp NodeId="3" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="14182" EstimatedRowsRead="14182" EstimateIO="0.0534954" EstimateCPU="0.0157572" AvgRowSize="27" EstimatedTotalSubtreeCost="0.0692526" TableCardinality="14182" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                          <OutputList>
+                            <ColumnReference Table="#orders" Alias="[o]" Column="CustomerID" />
+                            <ColumnReference Table="#orders" Alias="[o]" Column="OrderDate" />
+                            <ColumnReference Table="#orders" Alias="[o]" Column="TotalDue" />
+                          </OutputList>
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="14182" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="1" ActualLogicalReads="71" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="14182" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                          </RunTimeInformation>
+                          <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                            <DefinedValues>
+                              <DefinedValue>
+                                <ColumnReference Table="#orders" Alias="[o]" Column="CustomerID" />
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Table="#orders" Alias="[o]" Column="OrderDate" />
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Table="#orders" Alias="[o]" Column="TotalDue" />
+                              </DefinedValue>
+                            </DefinedValues>
+                            <Object Database="[tempdb]" Schema="[dbo]" Table="[#orders]" Index="[IX_orders]" Alias="[o]" Storage="RowStore" />
+                          </IndexScan>
+                        </RelOp>
+                      </StreamAggregate>
+                    </RelOp>
+                  </ComputeScalar>
+                </RelOp>
+              </Sort>
+            </RelOp>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="SELECT p.BusinessEntityID, p.FirstName, p.LastName, e.EmailAddress&#xA;FROM Person.Person p&#xA;JOIN Person.EmailAddress e ON e.BusinessEntityID = p.BusinessEntityID&#xA;WHERE p.LastName = N'Smith'" StatementId="5" StatementCompId="7" StatementType="SELECT" RetrievedFromCache="true" StatementSubTreeCost="0.272557" StatementEstRows="103" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x646E63A601AC883C" QueryPlanHash="0x11C94EFF22D56AE7" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="160">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="1" MemoryGrant="1024" CachedPlanSize="32" CompileTime="2" CompileCPU="1" CompileMemory="464">
+            <MemoryGrantInfo SerialRequiredMemory="512" SerialDesiredMemory="544" RequiredMemory="512" DesiredMemory="544" RequestedMemory="1024" GrantWaitTime="0" MaxQueryMemory="5915264" GrantedMemory="1024" MaxUsedMemory="16" LastRequestedMemory="0" IsMemoryGrantFeedbackAdjusted="No: First Execution" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="558088" EstimatedPagesCached="418566" EstimatedAvailableDegreeOfParallelism="6" MaxCompileMemory="24318704" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:34.39" ModificationCount="0" SamplingPercent="100" Statistics="[AK_Person_rowguid]" Table="[Person]" Schema="[Person]" Database="[AdventureWorks2022]" />
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:33.17" ModificationCount="0" SamplingPercent="100" Statistics="[PK_EmailAddress_BusinessEntityID_EmailAddressID]" Table="[EmailAddress]" Schema="[Person]" Database="[AdventureWorks2022]" />
+              <StatisticsInfo LastUpdate="2026-12-06T19:15:54.90" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Person_BusinessEntityID]" Table="[Person]" Schema="[Person]" Database="[AdventureWorks2022]" />
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:34.37" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Person_LastName_FirstName_MiddleName]" Table="[Person]" Schema="[Person]" Database="[AdventureWorks2022]" />
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:34.29" ModificationCount="0" SamplingPercent="100" Statistics="[IX_EmailAddress_EmailAddress]" Table="[EmailAddress]" Schema="[Person]" Database="[AdventureWorks2022]" />
+            </OptimizerStatsUsage>
+            <QueryTimeStats ElapsedTime="4" CpuTime="3" />
+            <RelOp NodeId="0" PhysicalOp="Merge Join" LogicalOp="Inner Join" EstimateRows="103" EstimateIO="0" EstimateCPU="0.0477678" AvgRowSize="130" EstimatedTotalSubtreeCost="0.272557" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="BusinessEntityID" />
+                <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="FirstName" />
+                <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="LastName" />
+                <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="EmailAddress" />
+              </OutputList>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="103" Batches="0" ActualElapsedms="4" ActualCPUms="3" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+              </RunTimeInformation>
+              <Merge ManyToMany="0">
+                <InnerSideJoinColumns>
+                  <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="BusinessEntityID" />
+                </InnerSideJoinColumns>
+                <OuterSideJoinColumns>
+                  <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="BusinessEntityID" />
+                </OuterSideJoinColumns>
+                <Residual>
+                  <ScalarOperator ScalarString="[AdventureWorks2022].[Person].[Person].[BusinessEntityID] as [p].[BusinessEntityID]=[AdventureWorks2022].[Person].[EmailAddress].[BusinessEntityID] as [e].[BusinessEntityID]">
+                    <Compare CompareOp="EQ">
+                      <ScalarOperator>
+                        <Identifier>
+                          <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="BusinessEntityID" />
+                        </Identifier>
+                      </ScalarOperator>
+                      <ScalarOperator>
+                        <Identifier>
+                          <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="BusinessEntityID" />
+                        </Identifier>
+                      </ScalarOperator>
+                    </Compare>
+                  </ScalarOperator>
+                </Residual>
+                <RelOp NodeId="1" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="103" EstimateIO="0.0112613" EstimateCPU="0.00117446" AvgRowSize="78" EstimatedTotalSubtreeCost="0.015831" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="BusinessEntityID" />
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="FirstName" />
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="LastName" />
+                  </OutputList>
+                  <MemoryFractions Input="1" Output="1" />
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="103" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="1024" OutputMemoryGrant="640" UsedMemoryGrant="16" ActualExecutionMode="Row" />
+                  </RunTimeInformation>
+                  <Sort Distinct="0">
+                    <OrderBy>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="BusinessEntityID" />
+                      </OrderByColumn>
+                    </OrderBy>
+                    <RelOp NodeId="2" PhysicalOp="Index Seek" LogicalOp="Index Seek" EstimateRows="103" EstimatedRowsRead="103" EstimateIO="0.003125" EstimateCPU="0.0002703" AvgRowSize="78" EstimatedTotalSubtreeCost="0.0033953" TableCardinality="19972" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="BusinessEntityID" />
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="FirstName" />
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="LastName" />
+                      </OutputList>
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="103" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="3" ActualPhysicalReads="1" ActualReadAheads="8" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="103" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                        <DefinedValues>
+                          <DefinedValue>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="BusinessEntityID" />
+                          </DefinedValue>
+                          <DefinedValue>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="FirstName" />
+                          </DefinedValue>
+                          <DefinedValue>
+                            <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="LastName" />
+                          </DefinedValue>
+                        </DefinedValues>
+                        <Object Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Index="[IX_Person_LastName_FirstName_MiddleName]" Alias="[p]" IndexKind="NonClustered" Storage="RowStore" />
+                        <SeekPredicates>
+                          <SeekPredicateNew>
+                            <SeekKeys>
+                              <Prefix ScanType="EQ">
+                                <RangeColumns>
+                                  <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="LastName" />
+                                </RangeColumns>
+                                <RangeExpressions>
+                                  <ScalarOperator ScalarString="N'Smith'">
+                                    <Const ConstValue="N'Smith'" />
+                                  </ScalarOperator>
+                                </RangeExpressions>
+                              </Prefix>
+                            </SeekKeys>
+                          </SeekPredicateNew>
+                        </SeekPredicates>
+                      </IndexScan>
+                    </RelOp>
+                  </Sort>
+                </RelOp>
+                <RelOp NodeId="3" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="19972" EstimatedRowsRead="19972" EstimateIO="0.186829" EstimateCPU="0.0221262" AvgRowSize="65" EstimatedTotalSubtreeCost="0.208955" TableCardinality="19972" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="BusinessEntityID" />
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="EmailAddress" />
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="19358" Batches="0" ActualElapsedms="2" ActualCPUms="2" ActualScans="1" ActualLogicalReads="243" ActualPhysicalReads="1" ActualReadAheads="249" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="19358" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Row" />
+                  </RunTimeInformation>
+                  <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="BusinessEntityID" />
+                      </DefinedValue>
+                      <DefinedValue>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="EmailAddress" />
+                      </DefinedValue>
+                    </DefinedValues>
+                    <Object Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Index="[PK_EmailAddress_BusinessEntityID_EmailAddressID]" Alias="[e]" IndexKind="Clustered" Storage="RowStore" />
+                  </IndexScan>
+                </RelOp>
+              </Merge>
+            </RelOp>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="SELECT p.BusinessEntityID, p.FirstName, p.LastName, e.EmailAddress&#xA;FROM Person.Person p&#xA;JOIN Person.EmailAddress e ON e.BusinessEntityID = p.BusinessEntityID&#xA;WHERE e.EmailAddress LIKE N'smith%' AND p.LastName &lt;&gt; N'Smith'" StatementId="6" StatementCompId="8" StatementType="SELECT" RetrievedFromCache="true" StatementSubTreeCost="0.00826087" StatementEstRows="1.97113" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x9248A44701FFC81B" QueryPlanHash="0x32E46825A6D0C9C7" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="160">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="1" CachedPlanSize="32" CompileTime="1" CompileCPU="1" CompileMemory="584">
+            <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="558088" EstimatedPagesCached="418566" EstimatedAvailableDegreeOfParallelism="6" MaxCompileMemory="24318704" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:33.17" ModificationCount="0" SamplingPercent="100" Statistics="[PK_EmailAddress_BusinessEntityID_EmailAddressID]" Table="[EmailAddress]" Schema="[Person]" Database="[AdventureWorks2022]" />
+              <StatisticsInfo LastUpdate="2026-12-06T19:15:54.90" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Person_BusinessEntityID]" Table="[Person]" Schema="[Person]" Database="[AdventureWorks2022]" />
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:34.37" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Person_LastName_FirstName_MiddleName]" Table="[Person]" Schema="[Person]" Database="[AdventureWorks2022]" />
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:34.29" ModificationCount="0" SamplingPercent="100" Statistics="[IX_EmailAddress_EmailAddress]" Table="[EmailAddress]" Schema="[Person]" Database="[AdventureWorks2022]" />
+            </OptimizerStatsUsage>
+            <QueryTimeStats ElapsedTime="0" CpuTime="0" />
+            <RelOp NodeId="0" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="1.97113" EstimateIO="0" EstimateCPU="8.28204e-06" AvgRowSize="130" EstimatedTotalSubtreeCost="0.00826087" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="BusinessEntityID" />
+                <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="FirstName" />
+                <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="LastName" />
+                <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="EmailAddress" />
+              </OutputList>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+              </RunTimeInformation>
+              <NestedLoops Optimized="0">
+                <OuterReferences>
+                  <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="BusinessEntityID" />
+                </OuterReferences>
+                <RelOp NodeId="1" PhysicalOp="Index Seek" LogicalOp="Index Seek" EstimateRows="1.98135" EstimatedRowsRead="1.98135" EstimateIO="0.003125" EstimateCPU="0.000159179" AvgRowSize="65" EstimatedTotalSubtreeCost="0.00328418" TableCardinality="19972" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="BusinessEntityID" />
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="EmailAddress" />
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="3" ActualPhysicalReads="2" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                  </RunTimeInformation>
+                  <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="BusinessEntityID" />
+                      </DefinedValue>
+                      <DefinedValue>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="EmailAddress" />
+                      </DefinedValue>
+                    </DefinedValues>
+                    <Object Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Index="[IX_EmailAddress_EmailAddress]" Alias="[e]" IndexKind="NonClustered" Storage="RowStore" />
+                    <SeekPredicates>
+                      <SeekPredicateNew>
+                        <SeekKeys>
+                          <StartRange ScanType="GE">
+                            <RangeColumns>
+                              <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="EmailAddress" />
+                            </RangeColumns>
+                            <RangeExpressions>
+                              <ScalarOperator ScalarString="N'smith'">
+                                <Const ConstValue="N'smith'" />
+                              </ScalarOperator>
+                            </RangeExpressions>
+                          </StartRange>
+                          <EndRange ScanType="LT">
+                            <RangeColumns>
+                              <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="EmailAddress" />
+                            </RangeColumns>
+                            <RangeExpressions>
+                              <ScalarOperator ScalarString="N'smitI'">
+                                <Const ConstValue="N'smitI'" />
+                              </ScalarOperator>
+                            </RangeExpressions>
+                          </EndRange>
+                        </SeekKeys>
+                      </SeekPredicateNew>
+                    </SeekPredicates>
+                    <Predicate>
+                      <ScalarOperator ScalarString="[AdventureWorks2022].[Person].[EmailAddress].[EmailAddress] as [e].[EmailAddress] like N'smith%'">
+                        <Intrinsic FunctionName="like">
+                          <ScalarOperator>
+                            <Identifier>
+                              <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="EmailAddress" />
+                            </Identifier>
+                          </ScalarOperator>
+                          <ScalarOperator>
+                            <Const ConstValue="N'smith%'" />
+                          </ScalarOperator>
+                        </Intrinsic>
+                      </ScalarOperator>
+                    </Predicate>
+                  </IndexScan>
+                </RelOp>
+                <RelOp NodeId="2" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="78" EstimatedTotalSubtreeCost="0.00496571" TableCardinality="19972" Parallel="0" EstimateRebinds="0.981349" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="BusinessEntityID" />
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="FirstName" />
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="LastName" />
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="0" ActualExecutionMode="Row" />
+                  </RunTimeInformation>
+                  <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="BusinessEntityID" />
+                      </DefinedValue>
+                      <DefinedValue>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="FirstName" />
+                      </DefinedValue>
+                      <DefinedValue>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="LastName" />
+                      </DefinedValue>
+                    </DefinedValues>
+                    <Object Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Index="[PK_Person_BusinessEntityID]" Alias="[p]" IndexKind="Clustered" Storage="RowStore" />
+                    <SeekPredicates>
+                      <SeekPredicateNew>
+                        <SeekKeys>
+                          <Prefix ScanType="EQ">
+                            <RangeColumns>
+                              <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="BusinessEntityID" />
+                            </RangeColumns>
+                            <RangeExpressions>
+                              <ScalarOperator ScalarString="[AdventureWorks2022].[Person].[EmailAddress].[BusinessEntityID] as [e].[BusinessEntityID]">
+                                <Identifier>
+                                  <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[EmailAddress]" Alias="[e]" Column="BusinessEntityID" />
+                                </Identifier>
+                              </ScalarOperator>
+                            </RangeExpressions>
+                          </Prefix>
+                        </SeekKeys>
+                      </SeekPredicateNew>
+                    </SeekPredicates>
+                    <Predicate>
+                      <ScalarOperator ScalarString="[AdventureWorks2022].[Person].[Person].[LastName] as [p].[LastName]&lt;&gt;N'Smith'">
+                        <Compare CompareOp="NE">
+                          <ScalarOperator>
+                            <Identifier>
+                              <ColumnReference Database="[AdventureWorks2022]" Schema="[Person]" Table="[Person]" Alias="[p]" Column="LastName" />
+                            </Identifier>
+                          </ScalarOperator>
+                          <ScalarOperator>
+                            <Const ConstValue="N'Smith'" />
+                          </ScalarOperator>
+                        </Compare>
+                      </ScalarOperator>
+                    </Predicate>
+                  </IndexScan>
+                </RelOp>
+              </NestedLoops>
+            </RelOp>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="SELECT t.Name, COUNT(*) AS Orders, SUM(o.TotalDue) AS Total&#xA;FROM #orders o&#xA;JOIN Sales.SalesTerritory t ON t.TerritoryID = o.TerritoryID&#xA;GROUP BY t.Name" StatementId="7" StatementCompId="9" StatementType="SELECT" RetrievedFromCache="true" StatementSubTreeCost="0.18667" StatementEstRows="10" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x90B1A59C5E09BE0F" QueryPlanHash="0x7A12AB3A0E68E6C2" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="160">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="1" MemoryGrant="1040" CachedPlanSize="40" CompileTime="7" CompileCPU="7" CompileMemory="376">
+            <MemoryGrantInfo SerialRequiredMemory="1024" SerialDesiredMemory="1040" RequiredMemory="1024" DesiredMemory="1040" RequestedMemory="1040" GrantWaitTime="0" MaxQueryMemory="5915264" GrantedMemory="1040" MaxUsedMemory="320" LastRequestedMemory="0" IsMemoryGrantFeedbackAdjusted="No: First Execution" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="558088" EstimatedPagesCached="418566" EstimatedAvailableDegreeOfParallelism="6" MaxCompileMemory="24318704" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-08T10:04:12.72" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000005_AB721A30]" Table="[#orders_____________________________________________________________________________________________________________00000000000D]" Schema="[dbo]" Database="[tempdb]" />
+              <StatisticsInfo LastUpdate="2023-05-08T12:07:33.58" ModificationCount="0" SamplingPercent="100" Statistics="[PK_SalesTerritory_TerritoryID]" Table="[SalesTerritory]" Schema="[Sales]" Database="[AdventureWorks2022]" />
+            </OptimizerStatsUsage>
+            <QueryTimeStats ElapsedTime="3" CpuTime="2" />
+            <RelOp NodeId="1" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="10" EstimateIO="0" EstimateCPU="4.18e-05" AvgRowSize="73" EstimatedTotalSubtreeCost="0.18667" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesTerritory]" Alias="[t]" Column="Name" />
+                <ColumnReference Column="Expr1003" />
+                <ColumnReference Column="Expr1004" />
+              </OutputList>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="10" Batches="0" ActualElapsedms="3" ActualCPUms="2" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+              </RunTimeInformation>
+              <NestedLoops Optimized="0">
+                <OuterReferences>
+                  <ColumnReference Table="#orders" Alias="[o]" Column="TerritoryID" />
+                </OuterReferences>
+                <RelOp NodeId="2" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="10" EstimateIO="0" EstimateCPU="0" AvgRowSize="23" EstimatedTotalSubtreeCost="0.181922" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Table="#orders" Alias="[o]" Column="TerritoryID" />
+                    <ColumnReference Column="Expr1003" />
+                    <ColumnReference Column="Expr1004" />
+                  </OutputList>
+                  <ComputeScalar>
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Column="Expr1003" />
+                        <ScalarOperator ScalarString="CONVERT_IMPLICIT(int,[Expr1008],0)">
+                          <Convert DataType="int" Style="0" Implicit="1">
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Column="Expr1008" />
+                              </Identifier>
+                            </ScalarOperator>
+                          </Convert>
+                        </ScalarOperator>
+                      </DefinedValue>
+                    </DefinedValues>
+                    <RelOp NodeId="3" PhysicalOp="Hash Match" LogicalOp="Aggregate" EstimateRows="10" EstimateIO="0" EstimateCPU="0.112669" AvgRowSize="23" EstimatedTotalSubtreeCost="0.181922" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Table="#orders" Alias="[o]" Column="TerritoryID" />
+                        <ColumnReference Column="Expr1004" />
+                        <ColumnReference Column="Expr1008" />
+                      </OutputList>
+                      <MemoryFractions Input="1" Output="1" />
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="10" Batches="0" ActualElapsedms="2" ActualCPUms="2" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="1040" OutputMemoryGrant="1040" UsedMemoryGrant="320" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <Hash>
+                        <DefinedValues>
+                          <DefinedValue>
+                            <ColumnReference Column="Expr1008" />
+                            <ScalarOperator ScalarString="COUNT(*)">
+                              <Aggregate Distinct="0" AggType="COUNT*" />
+                            </ScalarOperator>
+                          </DefinedValue>
+                          <DefinedValue>
+                            <ColumnReference Column="Expr1004" />
+                            <ScalarOperator ScalarString="SUM(#orders.[TotalDue] as [o].[TotalDue])">
+                              <Aggregate Distinct="0" AggType="SUM">
+                                <ScalarOperator>
+                                  <Identifier>
+                                    <ColumnReference Table="#orders" Alias="[o]" Column="TotalDue" />
+                                  </Identifier>
+                                </ScalarOperator>
+                              </Aggregate>
+                            </ScalarOperator>
+                          </DefinedValue>
+                        </DefinedValues>
+                        <HashKeysBuild>
+                          <ColumnReference Table="#orders" Alias="[o]" Column="TerritoryID" />
+                        </HashKeysBuild>
+                        <BuildResidual>
+                          <ScalarOperator ScalarString="#orders.[TerritoryID] as [o].[TerritoryID] = #orders.[TerritoryID] as [o].[TerritoryID]">
+                            <Compare CompareOp="IS">
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Table="#orders" Alias="[o]" Column="TerritoryID" />
+                                </Identifier>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Table="#orders" Alias="[o]" Column="TerritoryID" />
+                                </Identifier>
+                              </ScalarOperator>
+                            </Compare>
+                          </ScalarOperator>
+                        </BuildResidual>
+                        <RelOp NodeId="4" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="14182" EstimatedRowsRead="14182" EstimateIO="0.0534954" EstimateCPU="0.0157572" AvgRowSize="19" EstimatedTotalSubtreeCost="0.0692526" TableCardinality="14182" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                          <OutputList>
+                            <ColumnReference Table="#orders" Alias="[o]" Column="TotalDue" />
+                            <ColumnReference Table="#orders" Alias="[o]" Column="TerritoryID" />
+                          </OutputList>
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="14182" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="1" ActualLogicalReads="70" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="14182" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                          </RunTimeInformation>
+                          <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                            <DefinedValues>
+                              <DefinedValue>
+                                <ColumnReference Table="#orders" Alias="[o]" Column="TotalDue" />
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Table="#orders" Alias="[o]" Column="TerritoryID" />
+                              </DefinedValue>
+                            </DefinedValues>
+                            <Object Database="[tempdb]" Schema="[dbo]" Table="[#orders]" Index="[IX_orders]" Alias="[o]" Storage="RowStore" />
+                          </IndexScan>
+                        </RelOp>
+                      </Hash>
+                    </RelOp>
+                  </ComputeScalar>
+                </RelOp>
+                <RelOp NodeId="5" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="61" EstimatedTotalSubtreeCost="0.004706" TableCardinality="10" Parallel="0" EstimateRebinds="9" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesTerritory]" Alias="[t]" Column="Name" />
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="10" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="20" ActualPhysicalReads="1" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="10" ActualEndOfScans="0" ActualExecutions="10" ActualExecutionMode="Row" />
+                  </RunTimeInformation>
+                  <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesTerritory]" Alias="[t]" Column="Name" />
+                      </DefinedValue>
+                    </DefinedValues>
+                    <Object Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesTerritory]" Index="[PK_SalesTerritory_TerritoryID]" Alias="[t]" IndexKind="Clustered" Storage="RowStore" />
+                    <SeekPredicates>
+                      <SeekPredicateNew>
+                        <SeekKeys>
+                          <Prefix ScanType="EQ">
+                            <RangeColumns>
+                              <ColumnReference Database="[AdventureWorks2022]" Schema="[Sales]" Table="[SalesTerritory]" Alias="[t]" Column="TerritoryID" />
+                            </RangeColumns>
+                            <RangeExpressions>
+                              <ScalarOperator ScalarString="#orders.[TerritoryID] as [o].[TerritoryID]">
+                                <Identifier>
+                                  <ColumnReference Table="#orders" Alias="[o]" Column="TerritoryID" />
+                                </Identifier>
+                              </ScalarOperator>
+                            </RangeExpressions>
+                          </Prefix>
+                        </SeekKeys>
+                      </SeekPredicateNew>
+                    </SeekPredicates>
+                  </IndexScan>
+                </RelOp>
+              </NestedLoops>
+            </RelOp>
+          </QueryPlan>
+        </StmtSimple>
+      </Statements>
+    </Batch>
+  </BatchSequence>
+</ShowPlanXML>

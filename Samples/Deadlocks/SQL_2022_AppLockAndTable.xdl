@@ -1,0 +1,55 @@
+<deadlock>
+  <victim-list>
+    <victimProcess id="process20963b20108" />
+  </victim-list>
+  <process-list>
+    <process id="process20963b20108" taskpriority="5" logused="188" waitresource="OBJECT: 9:1685581043:0 " waittime="2409" ownerId="86198" transactionname="user_transaction" lasttranstarted="2026-12-18T12:43:09.210" XDES="0x20956580470" lockMode="IX" schedulerid="9" kpid="16728" status="suspended" spid="56" sbid="0" ecid="0" priority="-5" trancount="2" lastbatchstarted="2026-12-18T12:43:09.200" lastbatchcompleted="2026-12-18T12:43:09.203" lastattention="1900-01-01T00:00:00.203" clientapp="DeadlockDemo 5-AppLockAndTable" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="read committed (2)" xactid="86198" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="673316896" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DB0BE4" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0xA0BE4" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="DeadlockDemo.dbo.ImportData" line="11" stmtstart="854" stmtend="942" sqlhandle="0x030009000c8ae746a17bd10024b5000001000000000000000000000000000000000000000000000000000000">
+UPDATE dbo.Report SET Total += 1 WHERE Id =    </frame>
+        <frame procname="adhoc" line="1" stmtend="36" sqlhandle="0x01000900d8a75f0120dea44a0902000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.ImportDat    </frame>
+      </executionStack>
+      <inputbuf>
+EXEC dbo.ImportData   </inputbuf>
+    </process>
+    <process id="process20963b2e8c8" taskpriority="0" logused="144" waitresource="APPLICATION: 9:0:[NightlyImport]:(7cc06a49)" waittime="2091" ownerId="86214" transactionname="user_transaction" lasttranstarted="2026-12-18T12:43:09.530" XDES="0x20957f00470" lockMode="X" schedulerid="10" kpid="15796" status="suspended" spid="59" sbid="0" ecid="0" priority="0" trancount="1" lastbatchstarted="2026-12-18T12:43:09.527" lastbatchcompleted="2026-12-18T12:43:09.527" lastattention="1900-01-01T00:00:00.527" clientapp="DeadlockDemo 5-AppLockAndTable" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="read committed (2)" xactid="86214" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="673316896" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DB0BE4" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0xA0BE4" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="mssqlsystemresource.sys.xp_userlock" line="1" stmtstart="-1" sqlhandle="0x0400ff7f8ed587d8010000000000000000000000000000000000000000000000000000000000000000000000">
+xp_userlock    </frame>
+        <frame procname="mssqlsystemresource.sys.sp_getapplock" line="56" stmtstart="2762" stmtend="2946" sqlhandle="0x0300ff7fbb63b9f6ec627d0114b5000001000000000000000000000000000000000000000000000000000000">
+exec @result = sys.xp_userlock 0, @dbid, @DbPrincipal, @Resource, @mode, @owner, @LockTimeou    </frame>
+        <frame procname="DeadlockDemo.dbo.RebuildReport" line="8" stmtstart="364" stmtend="504" sqlhandle="0x0300090045aedb47a27bd10024b5000001000000000000000000000000000000000000000000000000000000">
+EXEC sp_getapplock @Resource = 'NightlyImport', @LockMode = 'Exclusive    </frame>
+        <frame procname="adhoc" line="1" stmtend="42" sqlhandle="0x010009005d74f51960aa09620902000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.RebuildRepor    </frame>
+      </executionStack>
+      <inputbuf>
+EXEC dbo.RebuildReport   </inputbuf>
+    </process>
+  </process-list>
+  <resource-list>
+    <objectlock lockPartition="0" objid="1685581043" subresource="FULL" dbid="9" objectname="DeadlockDemo.dbo.Report" id="lock20963a65780" mode="X" associatedObjectId="1685581043">
+      <owner-list>
+        <owner id="process20963b2e8c8" mode="X" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process20963b20108" mode="IX" requestType="wait" />
+      </waiter-list>
+    </objectlock>
+    <applicationlock hash="NightlyImport7cc06a49" databasePrincipalId="0" dbid="9" id="lock2096167a780" mode="X">
+      <owner-list>
+        <owner id="process20963b20108" mode="X" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process20963b2e8c8" mode="X" requestType="wait" />
+      </waiter-list>
+    </applicationlock>
+  </resource-list>
+</deadlock>

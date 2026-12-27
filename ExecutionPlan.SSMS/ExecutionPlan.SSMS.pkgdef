@@ -1,0 +1,28 @@
+[$RootKey$\Packages\{3f0c7a52-8d1e-4b6f-a2c4-91e5d7b80c36}]
+@="Execution Plan Viewer"
+"InprocServer32"="$WinDir$\SYSTEM32\MSCOREE.DLL"
+"Class"="ExecutionPlan.SSMS.SsmsPackage"
+"CodeBase"="$PackageFolder$\ExecutionPlan.SSMS.dll"
+"AllowsBackgroundLoad"=dword:00000001
+
+; loaded once the shell is ready (ShellInitialized), in the background
+[$RootKey$\AutoLoadPackages\{e80ef1cb-6d64-4609-8faa-feacfd3bc89f}]
+"{3f0c7a52-8d1e-4b6f-a2c4-91e5d7b80c36}"=dword:00000002
+
+; opens .sqlplan files, ahead of SSMS's editor (0x32)
+[$RootKey$\Editors\{8b1f6d0e-2c47-4a95-b3d8-5e90c7a1f264}]
+@="Execution Plan Viewer"
+"DisplayName"="Execution Plan Viewer"
+"Package"="{3f0c7a52-8d1e-4b6f-a2c4-91e5d7b80c36}"
+
+[$RootKey$\Editors\{8b1f6d0e-2c47-4a95-b3d8-5e90c7a1f264}\Extensions]
+"sqlplan"=dword:00000064
+
+[$RootKey$\Editors\{8b1f6d0e-2c47-4a95-b3d8-5e90c7a1f264}\LogicalViews]
+"{7651A701-06E5-11D1-8EBD-00A0C90F26EA}"=""
+"{7651A702-06E5-11D1-8EBD-00A0C90F26EA}"=""
+"{7651A703-06E5-11D1-8EBD-00A0C90F26EA}"=""
+
+; where ExecutionPlan.Core and ExecutionPlan.Render are looked for
+[$RootKey$\BindingPaths\{3f0c7a52-8d1e-4b6f-a2c4-91e5d7b80c36}]
+"$PackageFolder$"=""

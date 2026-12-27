@@ -1,0 +1,53 @@
+<deadlock>
+  <victim-list>
+    <victimProcess id="process2094a443848" />
+  </victim-list>
+  <process-list>
+    <process id="process2094a443848" taskpriority="0" logused="280" waitresource="KEY: 9:72057594046644224 (0e714e3837b3)" waittime="895" ownerId="85310" transactionname="user_transaction" lasttranstarted="2026-12-18T12:42:55.683" XDES="0x20962380470" lockMode="RangeI-N" schedulerid="11" kpid="8040" status="suspended" spid="59" sbid="0" ecid="0" priority="0" trancount="2" lastbatchstarted="2026-12-18T12:42:55.683" lastbatchcompleted="2026-12-18T12:42:55.683" lastattention="1900-01-01T00:00:00.683" clientapp="DeadlockDemo 3-SerializableInsert" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="serializable (4)" xactid="85310" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="673316896" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DAD574" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0x9D574" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="DeadlockDemo.dbo.AddCustomer" line="11" stmtstart="762" stmtend="848" sqlhandle="0x030009009a41ff44a07bd10024b5000001000000000000000000000000000000000000000000000000000000">
+INSERT dbo.Customers (Email) VALUES (@email    </frame>
+        <frame procname="adhoc" line="1" stmtend="82" sqlhandle="0x01000900dd277301906388670902000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.AddCustomer 'user502@example.com    </frame>
+      </executionStack>
+      <inputbuf>
+EXEC dbo.AddCustomer 'user502@example.com'   </inputbuf>
+    </process>
+    <process id="process20963b20108" taskpriority="0" logused="280" waitresource="KEY: 9:72057594046644224 (0e714e3837b3)" waittime="1213" ownerId="85305" transactionname="user_transaction" lasttranstarted="2026-12-18T12:42:55.360" XDES="0x20956580470" lockMode="RangeI-N" schedulerid="9" kpid="16728" status="suspended" spid="56" sbid="0" ecid="0" priority="0" trancount="2" lastbatchstarted="2026-12-18T12:42:55.360" lastbatchcompleted="2026-12-18T12:42:55.360" lastattention="1900-01-01T00:00:00.360" clientapp="DeadlockDemo 3-SerializableInsert" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="serializable (4)" xactid="85305" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="673316896" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DB0BE4" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0xA0BE4" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="DeadlockDemo.dbo.AddCustomer" line="11" stmtstart="762" stmtend="848" sqlhandle="0x030009009a41ff44a07bd10024b5000001000000000000000000000000000000000000000000000000000000">
+INSERT dbo.Customers (Email) VALUES (@email    </frame>
+        <frame procname="adhoc" line="1" stmtend="82" sqlhandle="0x01000900e45b8037e05cdc630902000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.AddCustomer 'user501@example.com    </frame>
+      </executionStack>
+      <inputbuf>
+EXEC dbo.AddCustomer 'user501@example.com'   </inputbuf>
+    </process>
+  </process-list>
+  <resource-list>
+    <keylock hobtid="72057594046644224" dbid="9" objectname="DeadlockDemo.dbo.Customers" indexname="UQ_Customers_Email" id="lock2096167a780" mode="RangeS-S" associatedObjectId="72057594046644224">
+      <owner-list>
+        <owner id="process20963b20108" mode="RangeS-S" />
+        <owner id="process20963b20108" mode="RangeI-N" requestType="convert" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process2094a443848" mode="RangeI-N" requestType="convert" />
+      </waiter-list>
+    </keylock>
+    <keylock hobtid="72057594046644224" dbid="9" objectname="DeadlockDemo.dbo.Customers" indexname="UQ_Customers_Email" id="lock2096167a780" mode="RangeS-S" associatedObjectId="72057594046644224">
+      <owner-list>
+        <owner id="process2094a443848" mode="RangeS-S" />
+        <owner id="process2094a443848" mode="RangeI-N" requestType="convert" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process20963b20108" mode="RangeI-N" requestType="convert" />
+      </waiter-list>
+    </keylock>
+  </resource-list>
+</deadlock>

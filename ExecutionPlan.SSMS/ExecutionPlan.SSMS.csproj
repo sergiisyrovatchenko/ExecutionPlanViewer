@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B0A2C1D7-5E64-4F1B-9A38-6D2C7E915F04}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ExecutionPlan.SSMS</RootNamespace>
+    <AssemblyName>ExecutionPlan.SSMS</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+    <WarningLevel>4</WarningLevel>
+    <!-- a folder of its own: this is what goes into SSMS's Extensions -->
+    <OutputPath>$(OutputPath)SSMS\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <!-- version 17 on purpose: every SSMS 22 puts its own newer assemblies in place of older ones, never the reverse -->
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualStudio.Interop">
+      <HintPath>Libs\Microsoft.VisualStudio.Interop.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Shell.15.0">
+      <HintPath>Libs\Microsoft.VisualStudio.Shell.15.0.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Shell.Framework">
+      <HintPath>Libs\Microsoft.VisualStudio.Shell.Framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Threading">
+      <HintPath>Libs\Microsoft.VisualStudio.Threading.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ExecutionPlan.Core\ExecutionPlan.Core.csproj">
+      <Project>{2F6B8E41-7C3A-4D5E-9B0F-6A1C2D3E4F50}</Project>
+      <Name>ExecutionPlan.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ExecutionPlan.Render\ExecutionPlan.Render.csproj">
+      <Project>{5A8E2C71-3D4B-4F6E-A1C9-7B0D2E3F4A51}</Project>
+      <Name>ExecutionPlan.Render</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App\SsmsPackage.cs" />
+    <Compile Include="App\UpdateCheck.cs" />
+    <Compile Include="App\ViewerProgram.cs" />
+    <Compile Include="Controls\PlanPane.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\PlanPane.Designer.cs">
+      <DependentUpon>PlanPane.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PlanView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\PlanView.Designer.cs">
+      <DependentUpon>PlanView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ZoomSlider.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Grids\StatementGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Shell\PlanEditor.cs" />
+    <Compile Include="Shell\PlanHook.cs" />
+    <Compile Include="Shell\QueryPlans.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="..\Version.cs">
+      <Link>Properties\Version.cs</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Icons\Diagram.png" />
+    <None Include="Icons\GitHub.png" />
+    <None Include="Icons\MissingIndexes.png" />
+    <None Include="Icons\Server.png" />
+    <None Include="Icons\Statements.png" />
+    <None Include="Icons\UpdateAvailable.png" />
+    <None Include="Icons\Warnings.png" />
+    <None Include="InstallExtension.ps1">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="ExecutionPlan.SSMS.pkgdef">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="extension.vsixmanifest">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

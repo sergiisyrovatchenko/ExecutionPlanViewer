@@ -1,0 +1,16 @@
+statement 0: canvas 378x206, rows 103 103
+  node statement @0/0 box 6,18 46x56 wide 46 lines 0 | Statement | SELECT |  |  |  |  |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 116,18 82x71 wide 82 lines 0 | NestedLoops | Nested Loops | (Inner Join) |  |  |  |  | cost 0.155 io - dur - cpu - toggle
+  node 3 @2/0 box 224,18 148x71 wide 148 lines 0 | IndexSeek | NonClustered Index Seek | [Users].[IX_DisplayName] |  |  |  |  | cost 0.185 io - dur - cpu - warnings 1
+  node 5 @2/1 box 233,121 130x71 wide 130 lines 0 | KeyLookup | Key Lookup | [Users].[PK_Users_Id] |  |  |  |  | cost 99.66 io - dur - cpu - warnings 1
+  arrow 0 width 7 rows 1416.87 [1,417] [6.04 MB] div 0 tip 55,36 shaft 66 end 131,36 bend 66..66 route 131,36 66,36
+  arrow 3 width 7 rows 1416.87 [1,417] [76.1 KB] div 0 tip 183,36 shaft 194 end 272,36 bend 194..194 route 272,36 194,36 covered
+  arrow 5 width 7 rows 1416.87 [1,417] [5.98 MB] div 0 tip 183,36 shaft 194 end 272,139 bend 206..218 route 272,139 218,139 206,36 194,36
+statement 0 skeleton: canvas 378x206, rows 103 103
+  node statement @0/0 box 6,18 46x56 wide 46 lines 0 | Statement | SELECT |  |  |  |  |  | cost 0 io - dur - cpu -
+  node 0 @1/0 box 116,18 82x71 wide 82 lines 0 | NestedLoops | Nested Loops | (Inner Join) |  |  |  |  | cost 0.155 io - dur - cpu - toggle
+  node 3 @2/0 box 224,18 148x71 wide 148 lines 0 | IndexSeek | NonClustered Index Seek | [Users].[IX_DisplayName] |  |  |  |  | cost 0.185 io - dur - cpu - warnings 1
+  node 5 @2/1 box 233,121 130x71 wide 130 lines 0 | KeyLookup | Key Lookup | [Users].[PK_Users_Id] |  |  |  |  | cost 99.66 io - dur - cpu - warnings 1
+  arrow 0 width 7 rows 1416.87 [1,417] [6.04 MB] div 0 tip 55,36 shaft 66 end 131,36 bend 66..66 route 131,36 66,36
+  arrow 3 width 7 rows 1416.87 [1,417] [76.1 KB] div 0 tip 183,36 shaft 194 end 272,36 bend 194..194 route 272,36 194,36 covered
+  arrow 5 width 7 rows 1416.87 [1,417] [5.98 MB] div 0 tip 183,36 shaft 194 end 272,139 bend 206..218 route 272,139 218,139 206,36 194,36

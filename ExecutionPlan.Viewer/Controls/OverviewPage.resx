@@ -1,0 +1,285 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="DevExpress.Data.v25.2" name="DevExpress.Data.v25.2, Version=25.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+  <data name="_openButton.ImageOptions.SvgImage" type="DevExpress.Utils.Svg.SvgImage, DevExpress.Data.v25.2" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFlEZXZFeHByZXNzLkRhdGEudjI1LjIsIFZlcnNpb249MjUuMi44
+        LjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjg4ZDE3NTRkNzAwZTQ5YQUBAAAAHURl
+        dkV4cHJlc3MuVXRpbHMuU3ZnLlN2Z0ltYWdlAQAAAAREYXRhBwICAAAACQMAAAAPAwAAANAKAAAC77u/
+        PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjxzdmcgd2lkdGg9IjE2cHgiIGhl
+        aWdodD0iMTZweCIgdmlld0JveD0iMCAwIDE2IDE2IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAw
+        MC9zdmciIGZpbGw9Im5vbmUiPg0KICA8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfNzIwMl84MzUzNSki
+        Pg0KICAgIDxwYXRoIGQ9Ik04LjAzNjIxIDRINy4yMDcxMUw1LjY0NjQ1IDIuNDM5MzRDNS4zNjUxNCAy
+        LjE1ODA0IDQuOTgzNjEgMiA0LjU4NTc5IDJIMy41QzIuMTE5MjkgMiAxIDMuMTE5MjkgMSA0LjVWMTEu
+        NUMxIDEyLjg4MDcgMi4xMTkyOSAxNCAzLjUgMTRIN0M3LjAyMzM5IDE0IDcuMDQ2NDEgMTMuOTk4NCA3
+        LjA2ODk1IDEzLjk5NTNIMTAuNDc4NUMxMS41NTAzIDEzLjk5NTMgMTIuNTQwNyAxMy40MjM1IDEzLjA3
+        NjYgMTIuNDk1M0wxNC42NjE2IDkuNzVDMTUuNTQ0MyA4LjIyMTA2IDE0LjYwNSA2LjM0MTQ4IDEyLjk1
+        OCA2LjA0MTI3QzEyLjk0ODYgNS45OTA1MyAxMi45Mzc3IDUuOTQwMzMgMTIuOTI1MiA1Ljg5MDcxQzEy
+        Ljg0NjkgNS44NTgzIDEyLjc3MSA1LjgxOTEzIDEyLjY5ODQgNS43NzM0MUMxMi40MTAzIDUuNTkxNzMg
+        MTIuMTkyNSA1LjMxNzM2IDEyLjA4MSA0Ljk5NTQ1QzEyLjAyNTMgNC44MzQ1MyAxMS45OTc4IDQuNjY2
+        NTMgMTEuOTk4NCA0LjQ5ODYzQzExLjc2MjEgNC4zMjE0NCAxMS40OTM0IDQuMTg1MTIgMTEuMjAyOCA0
+        LjEwMDE1QzExLjE4MyA0LjExNDgyIDExLjE2NDEgNC4xMzEwMyAxMS4xNDY0IDQuMTQ4NzFDMTEuMDUy
+        NyA0LjI0MjQ3IDExIDQuMzY5NjUgMTEgNC41MDIyNlY1LjA4NTM1QzExLjQyNjIgNS4yMzYgMTEuNzY0
+        IDUuNTczNzkgMTEuOTE0NiA2SDEwLjkxNUMxMC44NDEyIDYuMjA5ODMgMTAuNzIwOSA2LjQwMjY0IDEw
+        LjU2MDcgNi41NjI5MkMxMC4yOTg4IDYuODI0NzYgOS45NTAxNCA2Ljk3OTggOS41ODIzMSA3SDEyLjQ5
+        NjVDMTMuNjUxMiA3IDE0LjM3MjkgOC4yNSAxMy43OTU1IDkuMjVMMTIuMjEwNSAxMS45OTUzQzExLjg1
+        MzMgMTIuNjE0MSAxMS4xOTMgMTIuOTk1MyAxMC40Nzg1IDEyLjk5NTNMMy41MDM5NiAxMi45OTUzQzIu
+        MzQ5MjYgMTIuOTk1MyAxLjYyNzU3IDExLjc0NTMgMi4yMDQ5MiAxMC43NDUzTDMuNzg5OTEgOEM0LjE0
+        NzE4IDcuMzgxMiA0LjgwNzQzIDcgNS41MjE5NiA3TDkuNDE3NjkgN0M5LjA0OTg2IDYuOTc5OCA4Ljcw
+        MTE4IDYuODI0NzYgOC40MzkzNCA2LjU2MjkyQzguMjc5MDYgNi40MDI2NCA4LjE1ODggNi4yMDk4MyA4
+        LjA4NDk5IDZINS41MjE5NkM0LjQ1MDE3IDYgMy40NTk3OSA2LjU3MTggMi45MjM4OSA3LjVMMiA5LjEw
+        MDIyVjQuNUMyIDMuNjcxNTcgMi42NzE1NyAzIDMuNSAzSDQuNTg1NzlDNC43MTgzOSAzIDQuODQ1NTcg
+        My4wNTI2OCA0LjkzOTM0IDMuMTQ2NDVMNi42NDY0NSA0Ljg1MzU1QzYuNzQwMjEgNC45NDczMiA2Ljg2
+        NzM5IDUgNyA1SDhWNC41MDIyNkM4IDQuMzMzMTggOC4wMTIyMyA0LjE2NTM3IDguMDM2MjEgNFoiIGZp
+        bGw9IiNCMjdDMDAiIC8+DQogICAgPHBhdGggZD0iTTEzLjg1NCAwLjE0ODI1OEwxNS44NTQgMi4xNDgy
+        NkMxNS45MDA2IDIuMTk0NyAxNS45Mzc1IDIuMjQ5ODggMTUuOTYyNyAyLjMxMDYyQzE1Ljk4NzkgMi4z
+        NzEzNyAxNi4wMDA5IDIuNDM2NDkgMTYuMDAwOSAyLjUwMjI2QzE2LjAwMDkgMi41NjgwMyAxNS45ODc5
+        IDIuNjMzMTUgMTUuOTYyNyAyLjY5Mzg5QzE1LjkzNzUgMi43NTQ2NCAxNS45MDA2IDIuODA5ODEgMTUu
+        ODU0IDIuODU2MjZMMTMuODU0IDQuODU2MjZDMTMuNzYwMSA0Ljk1MDE1IDEzLjYzMjggNS4wMDI4OSAx
+        My41IDUuMDAyODlDMTMuMzY3MiA1LjAwMjg5IDEzLjIzOTkgNC45NTAxNSAxMy4xNDYgNC44NTYyNkMx
+        My4wNTIxIDQuNzYyMzcgMTIuOTk5NCA0LjYzNTAzIDEyLjk5OTQgNC41MDIyNkMxMi45OTk0IDQuMzY5
+        NDggMTMuMDUyMSA0LjI0MjE1IDEzLjE0NiA0LjE0ODI2TDE0LjI5MyAzLjAwMjI2TDExLjUgMy4wMDIy
+        NkMxMS4xMDIyIDMuMDAyMjYgMTAuNzIwNiAzLjE2MDI5IDEwLjQzOTMgMy40NDE2QzEwLjE1OCAzLjcy
+        MjkgMTAgNC4xMDQ0MyAxMCA0LjUwMjI2TDEwIDUuNTAyMjZDMTAgNS42MzQ4NyA5Ljk0NzMyIDUuNzYy
+        MDQgOS44NTM1NSA1Ljg1NTgxQzkuNzU5NzkgNS45NDk1OCA5LjYzMjYxIDYuMDAyMjYgOS41IDYuMDAy
+        MjZDOS4zNjczOSA2LjAwMjI2IDkuMjQwMjEgNS45NDk1OCA5LjE0NjQ1IDUuODU1ODFDOS4wNTI2OCA1
+        Ljc2MjA0IDkgNS42MzQ4NyA5IDUuNTAyMjZMOSA0LjUwMjI2QzkgMy44MzkyMiA5LjI2MzM5IDMuMjAz
+        MzMgOS43MzIyMyAyLjczNDQ5QzEwLjIwMTEgMi4yNjU2NSAxMC44MzcgMi4wMDIyNiAxMS41IDIuMDAy
+        MjZMMTQuMjkzIDIuMDAyMjZMMTMuMTQ2IDAuODU2MjU5QzEzLjA1MjEgMC43NjIzNzIgMTIuOTk5NCAw
+        LjYzNTAzNCAxMi45OTk0IDAuNTAyMjU4QzEyLjk5OTQgMC4zNjk0ODMgMTMuMDUyMSAwLjI0MjE0NSAx
+        My4xNDYgMC4xNDgyNThDMTMuMjM5OSAwLjA1NDM3MTggMTMuMzY3MiAwLjAwMTYyNjY4IDEzLjUgMC4w
+        MDE2MjY2OUMxMy42MzI4IDAuMDAxNjI2NjkgMTMuNzYwMSAwLjA1NDM3MTggMTMuODU0IDAuMTQ4MjU4
+        VjAuMTQ4MjU4WiIgZmlsbD0iIzAwNkNCRiIgLz4NCiAgPC9nPg0KICA8ZGVmcz4NCiAgICA8Y2xpcFBh
+        dGggaWQ9ImNsaXAwXzcyMDJfODM1MzUiPg0KICAgICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE2
+        IiBoZWlnaHQ9IjE2IiBmaWxsPSJ3aGl0ZSIgLz4NCiAgICA8L2NsaXBQYXRoPg0KICA8L2RlZnM+DQo8
+        L3N2Zz4L
+</value>
+  </data>
+  <data name="_pasteButton.ImageOptions.SvgImage" type="DevExpress.Utils.Svg.SvgImage, DevExpress.Data.v25.2" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFlEZXZFeHByZXNzLkRhdGEudjI1LjIsIFZlcnNpb249MjUuMi44
+        LjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjg4ZDE3NTRkNzAwZTQ5YQUBAAAAHURl
+        dkV4cHJlc3MuVXRpbHMuU3ZnLlN2Z0ltYWdlAQAAAAREYXRhBwICAAAACQMAAAAPAwAAAAgFAAAC77u/
+        PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjxzdmcgd2lkdGg9IjE2cHgiIGhl
+        aWdodD0iMTZweCIgdmlld0JveD0iMCAwIDE2IDE2IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAw
+        MC9zdmciIGZpbGw9Im5vbmUiPg0KICA8c3R5bGUgdHlwZT0idGV4dC9jc3MiPi5CbGFja3tmaWxsOiMy
+        MDIwMjA7fTwvc3R5bGU+DQogIDxwYXRoIGQ9Ik00LjA4NTM1IDJIMy41QzMuMTAyMTggMiAyLjcyMDY0
+        IDIuMTU4MDQgMi40MzkzNCAyLjQzOTM0QzIuMTU4MDQgMi43MjA2NCAyIDMuMTAyMTggMiAzLjVWMTMu
+        NUMyIDEzLjg5NzggMi4xNTgwNCAxNC4yNzk0IDIuNDM5MzQgMTQuNTYwN0MyLjcyMDY0IDE0Ljg0MiAz
+        LjEwMjE3IDE1IDMuNSAxNUg2LjExMTVWMTRIMy41QzMuMzY3MzkgMTQgMy4yNDAyMSAxMy45NDczIDMu
+        MTQ2NDUgMTMuODUzNkMzLjA1MjY4IDEzLjc1OTggMyAxMy42MzI2IDMgMTMuNVYzLjVDMyAzLjM2NzM5
+        IDMuMDUyNjggMy4yNDAyMSAzLjE0NjQ1IDMuMTQ2NDVDMy4yNDAyMSAzLjA1MjY4IDMuMzY3MzkgMyAz
+        LjUgM0g0LjA4NTM1QzQuMjkxMjcgMy41ODI2IDQuODQ2ODkgNCA1LjUgNEg4LjVDOS4xNTMxMSA0IDku
+        NzA4NzMgMy41ODI2IDkuOTE0NjUgM0gxMC41QzEwLjYzMjYgMyAxMC43NTk4IDMuMDUyNjggMTAuODUz
+        NiAzLjE0NjQ1QzEwLjk0NzMgMy4yNDAyMiAxMSAzLjM2NzM5IDExIDMuNVY1SDEyVjMuNUMxMiAzLjEw
+        MjE3IDExLjg0MiAyLjcyMDY0IDExLjU2MDcgMi40MzkzNEMxMS4yNzk0IDIuMTU4MDQgMTAuODk3OCAy
+        IDEwLjUgMkg5LjkxNDY1QzkuNzA4NzMgMS40MTc0IDkuMTUzMTEgMSA4LjUgMUg1LjVDNC44NDY4OSAx
+        IDQuMjkxMjcgMS40MTc0IDQuMDg1MzUgMlpNNSAyLjVDNSAyLjIyMzg2IDUuMjIzODYgMiA1LjUgMkg4
+        LjVDOC43NzYxNCAyIDkgMi4yMjM4NiA5IDIuNUM5IDIuNzc2MTQgOC43NzYxNCAzIDguNSAzSDUuNUM1
+        LjIyMzg2IDMgNSAyLjc3NjE0IDUgMi41Wk04LjUgNkM3LjY3MTU3IDYgNyA2LjY3MTU3IDcgNy41VjEz
+        LjVDNyAxNC4zMjg0IDcuNjcxNTcgMTUgOC41IDE1SDEyLjVDMTMuMzI4NCAxNSAxNCAxNC4zMjg0IDE0
+        IDEzLjVWNy41QzE0IDYuNjcxNTcgMTMuMzI4NCA2IDEyLjUgNkg4LjVaTTggNy41QzggNy4yMjM4NiA4
+        LjIyMzg2IDcgOC41IDdIMTIuNUMxMi43NzYxIDcgMTMgNy4yMjM4NiAxMyA3LjVWMTMuNUMxMyAxMy43
+        NzYxIDEyLjc3NjEgMTQgMTIuNSAxNEg4LjVDOC4yMjM4NiAxNCA4IDEzLjc3NjEgOCAxMy41VjcuNVoi
+        IGNsYXNzPSJCbGFjayIgLz4NCjwvc3ZnPgs=
+</value>
+  </data>
+  <data name="_serverButton.ImageOptions.SvgImage" type="DevExpress.Utils.Svg.SvgImage, DevExpress.Data.v25.2" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFlEZXZFeHByZXNzLkRhdGEudjI1LjIsIFZlcnNpb249MjUuMi44
+        LjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjg4ZDE3NTRkNzAwZTQ5YQUBAAAAHURl
+        dkV4cHJlc3MuVXRpbHMuU3ZnLlN2Z0ltYWdlAQAAAAREYXRhBwICAAAACQMAAAAPAwAAAJsGAAAC77u/
+        PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjxzdmcgd2lkdGg9IjE2cHgiIGhl
+        aWdodD0iMTZweCIgdmlld0JveD0iMCAwIDE2IDE2IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAw
+        MC9zdmciIGZpbGw9Im5vbmUiPg0KICA8cGF0aCBkPSJNNi4wMTMgNi43NzUwMUM1LjUyNyA2LjI4ODAx
+        IDQuNzMyIDYuMjg4MDEgNC4yNDUgNi43NzUwMUw0LjAyNSA2Ljk5NTAxQzMuMzQ5IDcuNjcwMDEgMi45
+        ODUgOC41NjkwMSAzIDkuNTI0MDFDMy4wMTIgMTAuMjggMy4yNiAxMC45OTQgMy43MSAxMS41ODNMMS42
+        NDcgMTMuNjQ2QzEuNDUyIDEzLjg0MSAxLjQ1MiAxNC4xNTggMS42NDcgMTQuMzUzQzEuNzQ1IDE0LjQ1
+        MSAxLjg3MyAxNC40OTkgMi4wMDEgMTQuNDk5QzIuMTI5IDE0LjQ5OSAyLjI1NyAxNC40NSAyLjM1NSAx
+        NC4zNTNMNC40MjUgMTIuMjgzQzUuMDIyIDEyLjcxOCA1LjczNyAxMi45MzUgNi40NjEgMTIuOTM1Qzcu
+        Mzk5IDEyLjkzNSA4LjM0OSAxMi41NzIgOS4wNjUgMTEuODU1TDkuMTk2IDExLjcyNEM5LjY4MyAxMS4y
+        MzcgOS42ODMgMTAuNDQ0IDkuMTk2IDkuOTU2MDFMNi4wMTQgNi43NzQwMUw2LjAxMyA2Ljc3NTAxWk04
+        LjQ4OCAxMS4wMThMOC4zNTcgMTEuMTQ5QzcuMzYzIDEyLjE0NCA1Ljc2MSAxMi4yMDggNC43ODkgMTEu
+        MjkxQzQuMjkxIDEwLjgyMyA0LjAxMiAxMC4xOSA0LjAwMSA5LjUwODAxQzMuOTkxIDguODI2MDEgNC4y
+        NTEgOC4xODQwMSA0LjczMyA3LjcwMjAxTDQuOTUzIDcuNDgyMDFDNS4wMDIgNy40MzMwMSA1LjA2NSA3
+        LjQwOTAxIDUuMTMgNy40MDkwMUM1LjE5NSA3LjQwOTAxIDUuMjU4IDcuNDMzMDEgNS4zMDcgNy40ODIw
+        MUw4LjQ4OSAxMC42NjRDOC41ODcgMTAuNzYyIDguNTg3IDEwLjkyIDguNDg5IDExLjAxOEg4LjQ4OFpN
+        MTQuMzU0IDEuNjQ2MDFDMTQuMTU5IDEuNDUxMDEgMTMuODQyIDEuNDUxMDEgMTMuNjQ3IDEuNjQ2MDFM
+        MTEuNTc3IDMuNzE2MDFDMTAuMjA3IDIuNzE3MDEgOC4yMDcgMi44NzMwMSA2LjkzNyA0LjE0NDAxTDYu
+        ODA2IDQuMjc1MDFDNi4zMTkgNC43NjIwMSA2LjMxOSA1LjU1NTAxIDYuODA2IDYuMDQzMDFMOS45ODgg
+        OS4yMjUwMUMxMC4yMzEgOS40NjkwMSAxMC41NTEgOS41OTEwMSAxMC44NzIgOS41OTEwMUMxMS4xOTMg
+        OS41OTEwMSAxMS41MTMgOS40NjkwMSAxMS43NTYgOS4yMjUwMUwxMS45NzYgOS4wMDUwMUMxMi42NTIg
+        OC4zMzAwMSAxMy4wMTYgNy40MzEwMSAxMy4wMDEgNi40NzYwMUMxMi45ODkgNS43MjAwMSAxMi43NDEg
+        NS4wMDYwMSAxMi4yOTEgNC40MTcwMUwxNC4zNTQgMi4zNTQwMUMxNC41NDkgMi4xNTkwMSAxNC41NDkg
+        MS44NDEwMSAxNC4zNTQgMS42NDYwMVpNMTEuMjY4IDguMjk3MDFMMTEuMDQ4IDguNTE3MDFDMTAuOTUg
+        OC42MTUwMSAxMC43OTIgOC42MTUwMSAxMC42OTQgOC41MTcwMUw3LjUxMiA1LjMzNTAxQzcuNDE0IDUu
+        MjM3MDEgNy40MTQgNS4wNzkwMSA3LjUxMiA0Ljk4MTAxTDcuNjQzIDQuODUwMDFDOC4xNjcgNC4zMjYw
+        MSA4Ljg2IDQuMDYwMDEgOS41NCA0LjA2MDAxQzEwLjE1IDQuMDYwMDEgMTAuNzUxIDQuMjc0MDEgMTEu
+        MjExIDQuNzA4MDFDMTEuNzA5IDUuMTc2MDEgMTEuOTg4IDUuODA5MDEgMTEuOTk5IDYuNDkxMDFDMTIu
+        MDA5IDcuMTczMDEgMTEuNzUgNy44MTUwMSAxMS4yNjggOC4yOTcwMVoiIGZpbGw9IiMxNTkxOTUiIC8+
+        DQo8L3N2Zz4L
+</value>
+  </data>
+  <data name="_statsButton.ImageOptions.SvgImage" type="DevExpress.Utils.Svg.SvgImage, DevExpress.Data.v25.2" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFlEZXZFeHByZXNzLkRhdGEudjI1LjIsIFZlcnNpb249MjUuMi44
+        LjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjg4ZDE3NTRkNzAwZTQ5YQUBAAAAHURl
+        dkV4cHJlc3MuVXRpbHMuU3ZnLlN2Z0ltYWdlAQAAAAREYXRhBwICAAAACQMAAAAPAwAAADEFAAAC77u/
+        PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjxzdmcgd2lkdGg9IjE2cHgiIGhl
+        aWdodD0iMTZweCIgdmlld0JveD0iMCAwIDE2IDE2IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAw
+        MC9zdmciIGZpbGw9Im5vbmUiPg0KICA8c3R5bGUgdHlwZT0idGV4dC9jc3MiPi5CbGFja3tmaWxsOiMy
+        MDIwMjA7fTwvc3R5bGU+DQogIDxwYXRoIGQ9Ik0xMy45ODUgMy45OTlDMTMuOTg1IDIuODk1IDEzLjA5
+        MSAyIDExLjk4NyAySDMuOTk4QzIuODk0IDIgMiAyLjg5NSAyIDMuOTk5VjYuNDk4SDIuOTk5VjMuOTk5
+        QzIuOTk5IDMuNDQ3IDMuNDQ2IDMgMy45OTggM0gxMS45ODhDMTIuNTQgMyAxMi45ODcgMy40NDcgMTIu
+        OTg3IDMuOTk5VjYuNDk4SDEzLjk4NlYzLjk5OUgxMy45ODVaIiBjbGFzcz0iQmxhY2siIC8+DQogIDxw
+        YXRoIGQ9Ik0xMy45ODUgMTAuMjQ1VjExLjk5MkMxMy45ODUgMTMuMDk2IDEzLjA5MSAxMy45OTEgMTEu
+        OTg3IDEzLjk5MUg5Ljk4NFYxNEg4Ljk4NVYxMy45OTFINi45OVYxNEg1Ljk5MVYxMy45OTFIMy45OThD
+        Mi44OTUgMTMuOTkxIDIgMTMuMDk2IDIgMTEuOTkyVjEwLjI0NUgyLjk5OVYxMS45OTJDMi45OTkgMTIu
+        NTQ0IDMuNDQ2IDEyLjk5MSAzLjk5OCAxMi45OTFIMTEuOTg4QzEyLjU0IDEyLjk5MSAxMi45ODcgMTIu
+        NTQ0IDEyLjk4NyAxMS45OTJWMTAuMjQ1SDEzLjk4NkgxMy45ODVaIiBjbGFzcz0iQmxhY2siIC8+DQog
+        IDxwYXRoIGQ9Ik05Ljk2OSA0Ljk5OUM5Ljc3MyA1LjAwNyA5LjU5OSA1LjEzIDkuNTI2IDUuMzEzTDcu
+        OTQxIDkuMjc3TDYuNDQxIDYuMjc1QzYuMzU2IDYuMTA2IDYuMTgzIDUuOTk5IDUuOTk0IDUuOTk5QzUu
+        ODA1IDUuOTk5IDUuNjMyIDYuMTA2IDUuNTQ3IDYuMjc1TDQuNjg2IDcuOTk3SDIuNDk5QzIuMjI0IDcu
+        OTk3IDIgOC4yMiAyIDguNDk2QzIgOC43NzIgMi4yMjQgOC45OTYgMi40OTkgOC45OTZINC45OTZDNS4x
+        ODUgOC45OTYgNS4zNTggOC44ODkgNS40NDMgOC43Mkw1Ljk5NSA3LjYxNUw3LjU0NiAxMC43MThDNy42
+        MzQgMTAuODk0IDcuODE3IDExLjAwMiA4LjAxMyAxMC45OTRDOC4yMDkgMTAuOTg2IDguMzgzIDEwLjg2
+        MyA4LjQ1NiAxMC42OEwxMC4wNDEgNi43MTZMMTEuMDQyIDguNzE5QzExLjEyNyA4Ljg4OCAxMS4zIDgu
+        OTk1IDExLjQ4OSA4Ljk5NUgxMy41MDFDMTMuNzc3IDguOTk1IDE0IDguNzcxIDE0IDguNDk1QzE0IDgu
+        MjE5IDEzLjc3NiA3Ljk5NSAxMy41MDEgNy45OTVIMTEuNzk3TDEwLjQzNyA1LjI3M0MxMC4zNDkgNS4w
+        OTcgMTAuMTY2IDQuOTg5IDkuOTcgNC45OTdMOS45NjkgNC45OTlaIiBmaWxsPSIjMTE5MTBEIiAvPg0K
+        PC9zdmc+Cw==
+</value>
+  </data>
+  <data name="_recentClear.ImageOptions.SvgImage" type="DevExpress.Utils.Svg.SvgImage, DevExpress.Data.v25.2" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFlEZXZFeHByZXNzLkRhdGEudjI1LjIsIFZlcnNpb249MjUuMi44
+        LjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjg4ZDE3NTRkNzAwZTQ5YQUBAAAAHURl
+        dkV4cHJlc3MuVXRpbHMuU3ZnLlN2Z0ltYWdlAQAAAAREYXRhBwICAAAACQMAAAAPAwAAAHcEAAAC77u/
+        PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjxzdmcgd2lkdGg9IjE2cHgiIGhl
+        aWdodD0iMTZweCIgdmlld0JveD0iMCAwIDE2IDE2IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAw
+        MC9zdmciIGZpbGw9Im5vbmUiPg0KICA8c3R5bGUgdHlwZT0idGV4dC9jc3MiPi5CbGFja3tmaWxsOiMy
+        MDIwMjA7fTwvc3R5bGU+DQogIDxwYXRoIGQ9Ik0xNCA2LjQ5OTlDMTQgNi4wOTk5IDEzLjg0NCA1Ljcy
+        MjkgMTMuNTYxIDUuNDM4OUwxMC41NjEgMi40Mzg5QzkuOTk0OTggMS44NzI5IDkuMDA1OTggMS44NzI5
+        IDguNDM5OTggMi40Mzg5TDIuNDM5OTggOC40Mzg5QzIuMTU2OTggOC43MjE5IDIuMDAwOTggOS4wOTg5
+        IDIuMDAwOTggOS40OTk5QzIuMDAwOTggOS45MDA5IDIuMTU2OTggMTAuMjc2OSAyLjQzOTk4IDEwLjU2
+        MDlMNS40Mzk5OCAxMy41NjA5QzUuNzIyOTggMTMuODQzOSA2LjA5OTk4IDEzLjk5OTkgNi41MDA5OCAx
+        My45OTk5SDExLjUwMUMxMS43NzcgMTMuOTk5OSAxMi4wMDEgMTMuNzc1OSAxMi4wMDEgMTMuNDk5OUMx
+        Mi4wMDEgMTMuMjIzOSAxMS43NzcgMTIuOTk5OSAxMS41MDEgMTIuOTk5OUg4LjEyMTk4TDEzLjU2MSA3
+        LjU2MDlDMTMuODQ0IDcuMjc3OSAxNCA2LjkwMDkgMTQgNi40OTk5Wk0zLjE0NTk4IDkuODUzOUMzLjA1
+        MDk4IDkuNzU4OSAyLjk5OTk4IDkuNjMzOSAyLjk5OTk4IDkuNDk5OUMyLjk5OTk4IDkuMzY1OSAzLjA1
+        MTk4IDkuMjQwOSAzLjE0NTk4IDkuMTQ1OUw0LjI5MTk4IDcuOTk5OUw3Ljk5ODk4IDExLjcwNjlMNi44
+        NTI5OCAxMi44NTI5QzYuNjYzOTggMTMuMDQxOSA2LjMzNDk4IDEzLjA0MTkgNi4xNDU5OCAxMi44NTI5
+        TDMuMTQ1OTggOS44NTI5VjkuODUzOVpNMTIuODUzIDYuODUzOUw4LjcwNjk4IDEwLjk5OTlMNC45OTk5
+        OCA3LjI5MjlMOS4xNDU5OCAzLjE0NjlDOS4yNDA5OCAzLjA1MTkgOS4zNjU5OCAzLjAwMDkgOS40OTk5
+        OCAzLjAwMDlDOS42MzM5OCAzLjAwMDkgOS43NTg5OCAzLjA1MjkgOS44NTM5OCAzLjE0NjlMMTIuODU0
+        IDYuMTQ2OUMxMi45NDkgNi4yNDE5IDEzIDYuMzY2OSAxMyA2LjUwMDlDMTMgNi42MzQ5IDEyLjk0OCA2
+        Ljc1OTkgMTIuODU0IDYuODU0OUwxMi44NTMgNi44NTM5WiIgY2xhc3M9IkJsYWNrIiAvPg0KPC9zdmc+
+        Cw==
+</value>
+  </data>
+  <metadata name="_recentTips.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <data name="_gitHub.ImageOptions.SvgImage" type="DevExpress.Utils.Svg.SvgImage, DevExpress.Data.v25.2" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFlEZXZFeHByZXNzLkRhdGEudjI1LjIsIFZlcnNpb249MjUu
+        Mi44LjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjg4ZDE3NTRkNzAwZTQ5YQUB
+        AAAAHURldkV4cHJlc3MuVXRpbHMuU3ZnLlN2Z0ltYWdlAQAAAAREYXRhBwICAAAACQMAAAAPAwAA
+        AH4DAAAC77u/PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjxzdmcgd2lk
+        dGg9IjE2cHgiIGhlaWdodD0iMTZweCIgdmlld0JveD0iMCAwIDI0IDI0IiB4bWxucz0iaHR0cDov
+        L3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiPg0KICA8cGF0aCBkPSJNMTIgLjI5N2Mt
+        Ni42MyAwLTEyIDUuMzczLTEyIDEyIDAgNS4zMDMgMy40MzggOS44IDguMjA1IDExLjM4NS42LjEx
+        My44Mi0uMjU4LjgyLS41NzcgMC0uMjg1LS4wMS0xLjA0LS4wMTUtMi4wNC0zLjMzOC43MjQtNC4w
+        NDItMS42MS00LjA0Mi0xLjYxQzQuNDIyIDE4LjA3IDMuNjMzIDE3LjcgMy42MzMgMTcuN2MtMS4w
+        ODctLjc0NC4wODQtLjcyOS4wODQtLjcyOSAxLjIwNS4wODQgMS44MzggMS4yMzYgMS44MzggMS4y
+        MzYgMS4wNyAxLjgzNSAyLjgwOSAxLjMwNSAzLjQ5NS45OTguMTA4LS43NzYuNDE3LTEuMzA1Ljc2
+        LTEuNjA1LTIuNjY1LS4zLTUuNDY2LTEuMzMyLTUuNDY2LTUuOTMgMC0xLjMxLjQ2NS0yLjM4IDEu
+        MjM1LTMuMjItLjEzNS0uMzAzLS41NC0xLjUyMy4xMDUtMy4xNzYgMCAwIDEuMDA1LS4zMjIgMy4z
+        IDEuMjMuOTYtLjI2NyAxLjk4LS4zOTkgMy0uNDA1IDEuMDIuMDA2IDIuMDQuMTM4IDMgLjQwNSAy
+        LjI4LTEuNTUyIDMuMjg1LTEuMjMgMy4yODUtMS4yMy42NDUgMS42NTMuMjQgMi44NzMuMTIgMy4x
+        NzYuNzY1Ljg0IDEuMjMgMS45MSAxLjIzIDMuMjIgMCA0LjYxLTIuODA1IDUuNjI1LTUuNDc1IDUu
+        OTIuNDIuMzYuODEgMS4wOTYuODEgMi4yMiAwIDEuNjA2LS4wMTUgMi44OTYtLjAxNSAzLjI4NiAw
+        IC4zMTUuMjEuNjkuODI1LjU3QzIwLjU2NSAyMi4wOTIgMjQgMTcuNTkyIDI0IDEyLjI5N2MwLTYu
+        NjI3LTUuMzczLTEyLTEyLTEyIiBmaWxsPSIjMTgxNzE3IiAvPg0KPC9zdmc+Cw==
+</value>
+  </data>
+  <data name="_linkedIn.ImageOptions.SvgImage" type="DevExpress.Utils.Svg.SvgImage, DevExpress.Data.v25.2" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFlEZXZFeHByZXNzLkRhdGEudjI1LjIsIFZlcnNpb249MjUu
+        Mi44LjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjg4ZDE3NTRkNzAwZTQ5YQUB
+        AAAAHURldkV4cHJlc3MuVXRpbHMuU3ZnLlN2Z0ltYWdlAQAAAAREYXRhBwICAAAACQMAAAAPAwAA
+        AOYCAAAC77u/PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjxzdmcgd2lk
+        dGg9IjE2cHgiIGhlaWdodD0iMTZweCIgdmlld0JveD0iMCAwIDI0IDI0IiB4bWxucz0iaHR0cDov
+        L3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiPg0KICA8cmVjdCB4PSIyIiB5PSIyIiB3
+        aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiNGRkZGRkYiIC8+DQogIDxwYXRoIGQ9Ik0yMC40
+        NDcgMjAuNDUyaC0zLjU1NHYtNS41NjljMC0xLjMyOC0uMDI3LTMuMDM3LTEuODUyLTMuMDM3LTEu
+        ODUzIDAtMi4xMzYgMS40NDUtMi4xMzYgMi45Mzl2NS42NjdIOS4zNTFWOWgzLjQxNHYxLjU2MWgu
+        MDQ2Yy40NzctLjkgMS42MzctMS44NSAzLjM3LTEuODUgMy42MDEgMCA0LjI2NyAyLjM3IDQuMjY3
+        IDUuNDU1djYuMjg2ek01LjMzNyA3LjQzM2MtMS4xNDQgMC0yLjA2My0uOTI2LTIuMDYzLTIuMDY1
+        IDAtMS4xMzguOTItMi4wNjMgMi4wNjMtMi4wNjMgMS4xNCAwIDIuMDY0LjkyNSAyLjA2NCAyLjA2
+        MyAwIDEuMTM5LS45MjUgMi4wNjUtMi4wNjQgMi4wNjV6bTEuNzgyIDEzLjAxOUgzLjU1NVY5aDMu
+        NTY0djExLjQ1MnpNMjIuMjI1IDBIMS43NzFDLjc5MiAwIDAgLjc3NCAwIDEuNzI5djIwLjU0MkMw
+        IDIzLjIyNy43OTIgMjQgMS43NzEgMjRoMjAuNDUxQzIzLjIgMjQgMjQgMjMuMjI3IDI0IDIyLjI3
+        MVYxLjcyOUMyNCAuNzc0IDIzLjIgMCAyMi4yMjIgMGguMDAzeiIgZmlsbD0iIzBBNjZDMiIgLz4N
+        Cjwvc3ZnPgs=
+</value>
+  </data>
+</root>

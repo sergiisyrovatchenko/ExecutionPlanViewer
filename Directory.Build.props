@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Imported by every project of the solution (MSBuild picks this file up from the solution root through
+     Microsoft.Common.props). One output folder for all of them: the compiled dlls and the exe land in Bin\ at the
+     root of the repository (Bin\Debug\ for a Debug build), the intermediate files in obj\<project>\ at the root.
+     The project folders hold sources only, no bin or obj. -->
+<Project>
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SolutionRoot>$(MSBuildThisFileDirectory)</SolutionRoot>
+    <BaseIntermediateOutputPath>$(SolutionRoot)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <OutputPath Condition=" '$(Configuration)' == 'Debug' ">$(SolutionRoot)Bin\Debug\</OutputPath>
+    <OutputPath Condition=" '$(Configuration)' != 'Debug' ">$(SolutionRoot)Bin\</OutputPath>
+  </PropertyGroup>
+</Project>

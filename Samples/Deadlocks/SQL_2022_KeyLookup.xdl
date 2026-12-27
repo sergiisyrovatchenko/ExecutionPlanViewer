@@ -1,0 +1,51 @@
+<deadlock>
+  <victim-list>
+    <victimProcess id="process20963b204e8" />
+  </victim-list>
+  <process-list>
+    <process id="process20963b204e8" taskpriority="0" logused="0" waitresource="KEY: 9:72057594046447616 (c07b8c04b989)" waittime="1617" ownerId="43762" transactionname="SELECT" lasttranstarted="2026-12-18T12:42:50.693" XDES="0x2095ba6e188" lockMode="S" schedulerid="9" kpid="15372" status="suspended" spid="56" sbid="0" ecid="0" priority="0" trancount="0" lastbatchstarted="2026-12-18T12:42:50.367" lastbatchcompleted="2026-12-18T12:42:50.367" lastattention="1900-01-01T00:00:00.367" clientapp="DeadlockDemo 2-KeyLookup" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="read committed (2)" xactid="43762" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="673185824" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DB0BE4" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0xA0BE4" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="DeadlockDemo.dbo.ReadCategory" line="9" stmtstart="858" stmtend="1084" sqlhandle="0x0300090028f91643a07bd10024b5000001000000000000000000000000000000000000000000000000000000">
+SELECT @name = Name, @price = Price FROM dbo.Products WITH (INDEX (IX_Products_CategoryId)) WHERE CategoryId = 50    </frame>
+        <frame procname="adhoc" line="1" stmtend="40" sqlhandle="0x01000900de742a10205cdc630902000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.ReadCategor    </frame>
+      </executionStack>
+      <inputbuf>
+EXEC dbo.ReadCategory   </inputbuf>
+    </process>
+    <process id="process20963b2e8c8" taskpriority="0" logused="244" waitresource="KEY: 9:72057594046513152 (0c4b455b3dcd)" waittime="1618" ownerId="43757" transactionname="UPDATE" lasttranstarted="2026-12-18T12:42:50.693" XDES="0x20957f00470" lockMode="X" schedulerid="10" kpid="15796" status="suspended" spid="59" sbid="0" ecid="0" priority="0" trancount="2" lastbatchstarted="2026-12-18T12:42:50.683" lastbatchcompleted="2026-12-18T12:42:50.683" lastattention="1900-01-01T00:00:00.683" clientapp="DeadlockDemo 2-KeyLookup" hostname="DEMO" hostpid="15980" loginname="PC\PC" isolationlevel="read committed (2)" xactid="43757" currentdb="9" currentdbname="DeadlockDemo" lockTimeout="4294967295" clientoption1="673185824" clientoption2="128056">
+      <stackFrames>
+        <frame id="00" address="0x7FF949DB0BE4" pdb="ntdll.pdb" age="1" guid="E84AF4A1-E3CD-FABC-99A4-1209581EB686" module="ntdll" rva="0xA0BE4" />
+      </stackFrames>
+      <executionStack>
+        <frame procname="DeadlockDemo.dbo.MoveProduct" line="7" stmtstart="346" stmtend="484" sqlhandle="0x03000900611d0b44a07bd10024b5000001000000000000000000000000000000000000000000000000000000">
+UPDATE dbo.Products SET CategoryId = 20500 - CategoryId WHERE Id = 50    </frame>
+        <frame procname="adhoc" line="1" stmtend="38" sqlhandle="0x01000900ad14bc1860aa09620902000000000000000000000000000000000000000000000000000000000000">
+EXEC dbo.MoveProduc    </frame>
+      </executionStack>
+      <inputbuf>
+EXEC dbo.MoveProduct   </inputbuf>
+    </process>
+  </process-list>
+  <resource-list>
+    <keylock hobtid="72057594046447616" dbid="9" objectname="DeadlockDemo.dbo.Products" indexname="PK_Products" id="lock2094abea080" mode="X" associatedObjectId="72057594046447616">
+      <owner-list>
+        <owner id="process20963b2e8c8" mode="X" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process20963b204e8" mode="S" requestType="wait" />
+      </waiter-list>
+    </keylock>
+    <keylock hobtid="72057594046513152" dbid="9" objectname="DeadlockDemo.dbo.Products" indexname="IX_Products_CategoryId" id="lock2096167a880" mode="S" associatedObjectId="72057594046513152">
+      <owner-list>
+        <owner id="process20963b204e8" mode="S" />
+      </owner-list>
+      <waiter-list>
+        <waiter id="process20963b2e8c8" mode="X" requestType="wait" />
+      </waiter-list>
+    </keylock>
+  </resource-list>
+</deadlock>
