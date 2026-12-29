@@ -71,7 +71,7 @@ namespace ExecutionPlan.Viewer
                 Clipboard.SetText(_details.Text);
                 _copy.Text = @"Copied";
             }
-            catch (ExternalException) { _copy.Text = @"Clipboard is busy. Try again..."; }
+            catch (ExternalException) { _copy.Text = @"Clipboard is busy"; }
         }
 
         // In the default browser

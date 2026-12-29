@@ -1,7 +1,6 @@
 using System.Reflection;
 
-// The one place the version lives; linked into every project of the solution
-// The About box reads AssemblyVersion at runtime
-[assembly: AssemblyVersion("1.0.11.0")]
-[assembly: AssemblyFileVersion("1.0.11.0")]
-[assembly: AssemblyInformationalVersion("1.0.11.0")]
+// The one place of the version, linked into every project and read at runtime
+[assembly: AssemblyVersion("1.0.12.0")]
+[assembly: AssemblyFileVersion("1.0.12.0")]
+[assembly: AssemblyInformationalVersion("1.0.12.0")]

@@ -575,6 +575,13 @@
     <None Include="Icons\ViewMenu.png" />
     <None Include="Icons\Warnings.png" />
   </ItemGroup>
+  <!-- goes next to the exe: it makes native images of the DevExpress assemblies of its own folder -->
+  <ItemGroup>
+    <None Include="..\Tools\DevExpress.NGen.cmd">
+      <Link>DevExpress.NGen.cmd</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
   <!-- the DevExpress packages -->
   <Import Project="..\DevExpress.props" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

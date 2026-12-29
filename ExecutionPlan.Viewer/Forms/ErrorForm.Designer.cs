@@ -58,7 +58,7 @@ namespace ExecutionPlan.Viewer
             this._copy.Location = new System.Drawing.Point(0, 14);
             this._copy.Name = "_copy";
             this._copy.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
-            this._copy.Size = new System.Drawing.Size(200, 26);
+            this._copy.Size = new System.Drawing.Size(136, 26);
             this._copy.TabIndex = 0;
             this._copy.Text = "&Copy details";
             this._copy.Click += new System.EventHandler(this.OnCopyClick);
@@ -67,7 +67,7 @@ namespace ExecutionPlan.Viewer
             // 
             this._report.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("_report.ImageOptions.SvgImage")));
             this._report.ImageOptions.SvgImageSize = new System.Drawing.Size(16, 16);
-            this._report.Location = new System.Drawing.Point(208, 14);
+            this._report.Location = new System.Drawing.Point(142, 14);
             this._report.Name = "_report";
             this._report.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
             this._report.Size = new System.Drawing.Size(130, 26);

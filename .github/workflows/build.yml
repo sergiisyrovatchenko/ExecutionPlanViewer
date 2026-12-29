@@ -37,7 +37,7 @@ jobs:
         id: version
         shell: pwsh
         run: |
-          $version = (Get-Item Bin/ExecutionPlan.Viewer.exe).VersionInfo.FileVersion
+          $version = ([version](Get-Item Bin/ExecutionPlan.Viewer.exe).VersionInfo.FileVersion).ToString(3)
           "value=$version" >> $env:GITHUB_OUTPUT
 
       # the files themselves: GitHub zips every artifact once on download

@@ -181,6 +181,7 @@ Every plan is checked automatically for 40+ common issues:
 * Visual Studio 2022/2026, DevExpress WinForms v25.2.8, SSMS 22 for `ExecutionPlan.SSMS`
 * DevExpress itself does not need to be installed: the build takes its packages from nuget.org
 * DevExpress license key in `%AppData%\DevExpress\DevExpress_License.txt` without it the app is built as a trial
+* Run `DevExpress.NGen.cmd` once as administrator to make the application start faster
 
 ## Tests
 
@@ -194,6 +195,7 @@ Every plan is checked automatically for 40+ common issues:
 
 ## Future plans
 
+* Sign the application, the SSMS extension and the libraries with a certificate by [SignPath Foundation](https://signpath.org)
 * Move to `Microsoft.Data.SqlClient` instead of `System.Data.SqlClient` for strict encryption and Entra MFA
 * View up-to-date stats objects directly from the server while analyzing an execution plan
 * Code signing for the application, the SSMS extension and the libraries
